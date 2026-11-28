@@ -55,7 +55,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       adArea:'Жарнама аймагы', adSide:'Жарнама<br>(Капталда)',
       footerAbout:'Кыргызстандын эң тез браузер оюн борбору. Каттоосуз, акысыз 36000+ оюн.',
       footerCategories:'Категориялар', footerPopular:'Популярдуу', footerNew:'Жаңылар',
-      footerEmail:'Электрондук почта', footerInfo:'Маалымат', footerAboutUs:'Биз жөнүндө', footerContact:'WhatsApp',
+      footerEmail:'Электрондук почта', footerFollow:'Бизге жазылыңыз', footerFollowText:'Жаңы оюндарды жана жаңылыктарды өткөрүп жибербөө үчүн бизге жазылыңыз.', footerContactTitle:'Байланыш', footerInfo:'Маалымат', footerAboutUs:'Биз жөнүндө', footerContact:'WhatsApp',
       footerPrivacy:'Купуялуулук', footerTerms:'Шарттар',
       privacyCounter:'Канча адам ойноп жатканын билүү үчүн браузериңизге кокус номер берилет; күнүнө бир жолу ушул номер жана сиз ачкан оюндун аталышы гана жөнөтүлөт. Атыңыз жана электрондук почтаңыз жөнөтүлбөйт.',
       gamesProvidedBy:'Оюндарды камсыздаган',gamesRights:'Бардык оюндар алардын иштеп чыгуучуларынын менчиги',footerTagline:'Бардык оюндар HTML5, мобилге шайкеш',
@@ -86,7 +86,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       adArea:'Реклама', adSide:'Реклама<br>(Боковая)',
       footerAbout:'Самый быстрый игровой портал в Кыргызстане. 36000+ бесплатных игр.',
       footerCategories:'Категории', footerPopular:'Популярное', footerNew:'Новинки',
-      footerEmail:'Эл. почта', footerInfo:'Информация', footerAboutUs:'О нас', footerContact:'WhatsApp',
+      footerEmail:'Эл. почта', footerFollow:'Подписывайтесь на нас', footerFollowText:'Подписывайтесь, чтобы не пропустить новые игры и обновления.', footerContactTitle:'Контакты', footerInfo:'Информация', footerAboutUs:'О нас', footerContact:'WhatsApp',
       footerPrivacy:'Конфиденциальность', footerTerms:'Условия',
       privacyCounter:'Чтобы знать, сколько людей играет, браузеру присваивается случайный номер; раз в день отправляется только этот номер и название игры, которую вы открыли. Ваше имя и электронная почта не передаются.',
       gamesProvidedBy:'Игры предоставлены',gamesRights:'Все игры принадлежат их разработчикам',footerTagline:'Все игры HTML5, для мобильных',
@@ -117,7 +117,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       adArea:'Reklam Alanı', adSide:'Reklam<br>(Kenar)',
       footerAbout:'Türkiye ve Orta Asyanın en hızlı tarayıcı oyun merkezi. 36000+ ücretsiz oyun.',
       footerCategories:'Kategoriler', footerPopular:'Popüler', footerNew:'Yeniler',
-      footerEmail:'E-posta', footerInfo:'Bilgi', footerAboutUs:'Hakkımızda', footerContact:'WhatsApp',
+      footerEmail:'E-posta', footerFollow:'Bizi takip edin', footerFollowText:'Yeni oyunlardan ve gelişmelerden haberdar olmak için bizi takip etmeyi unutmayın.', footerContactTitle:'İletişim', footerInfo:'Bilgi', footerAboutUs:'Hakkımızda', footerContact:'WhatsApp',
       footerPrivacy:'Gizlilik', footerTerms:'Kullanım',
       privacyCounter:'Kaç kişinin oynadığını bilmek için tarayıcınıza rastgele bir numara verilir; günde bir kez yalnızca bu numara ve açtığınız oyunun adı gönderilir. Adınız ve e-postanız gönderilmez.',
       gamesProvidedBy:'Oyunları sağlayan',gamesRights:'Tüm oyunlar ilgili geliştiricilerin malıdır',footerTagline:'Tüm oyunlar HTML5, mobil uyumlu',
@@ -148,7 +148,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       adArea:'Ad Space', adSide:'Ad<br>(Sidebar)',
       footerAbout:'The fastest browser gaming hub in Central Asia. 36000+ free games.',
       footerCategories:'Categories', footerPopular:'Popular', footerNew:'New',
-      footerEmail:'Email', footerInfo:'Info', footerAboutUs:'About', footerContact:'WhatsApp',
+      footerEmail:'Email', footerFollow:'Follow us', footerFollowText:'Follow us so you don\'t miss new games and updates.', footerContactTitle:'Contact', footerInfo:'Info', footerAboutUs:'About', footerContact:'WhatsApp',
       footerPrivacy:'Privacy', footerTerms:'Terms',
       privacyCounter:'To count how many people play, your browser is given a random number. Once a day, only that number and the name of the game you opened are sent. Your name and email are never sent.',
       gamesProvidedBy:'Games provided by',gamesRights:'All games property of their respective developers',footerTagline:'All games HTML5, mobile friendly',
@@ -286,7 +286,9 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
     var linkler = document.querySelectorAll('a.vmt-mail');
     for (var i = 0; i < linkler.length; i++) {
       linkler[i].href = 'mailto:' + adres;
-      if (!linkler[i].hasAttribute('data-i18n')) linkler[i].textContent = adres;
+      var metin = linkler[i].querySelector('.vmt-mail-text');
+      if (metin) metin.textContent = adres;
+      else if (!linkler[i].hasAttribute('data-i18n')) linkler[i].textContent = adres;
     }
   }
 
@@ -514,6 +516,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
         '<p>Games on VuMaTech are provided through our partnership with <a href="https://gamemonetize.com" target="_blank" rel="noopener">GameMonetize.com</a>, one of the world\'s leading HTML5 game distribution platforms. All games remain the intellectual property of their respective developers.</p>' +
         '<h2>📞 Contact</h2>' +
         '<p>Have questions, suggestions, or feedback? Reach us on WhatsApp at <a href="https://wa.me/996999101444" target="_blank" rel="noopener">+996 999 101 444</a> or by email at <a class="vmt-mail" href="mailto:contact@vumatech.net">contact@vumatech.net</a>.</p>' +
+        '<p>Follow us for new games and updates: <a href="https://www.instagram.com/vumatechnet/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/vumatech" target="_blank" rel="noopener">Facebook</a></p>' +
         '<p>Parent Company: <a href="https://vumatech.net" target="_blank" rel="noopener">VuMaTech.net</a> · Location: Bishkek, Kyrgyzstan</p>' +
         '<h2>📜 Legal</h2>' +
         '<p><a href="?page=privacy" onclick="return vmtGotoPage(\'privacy\', event)">Privacy Policy</a> · <a href="?page=terms" onclick="return vmtGotoPage(\'terms\', event)">Terms of Service</a></p>'

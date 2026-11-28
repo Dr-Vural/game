@@ -2737,3 +2737,23 @@ body {
 :root[data-theme="dark"] .vmt-similar-info h4 { color: var(--ink); }
 :root[data-theme="dark"] .vmt-similar-info p,
 :root[data-theme="dark"] .vmt-similar-info span { color: var(--dim); }
+
+/* Alt bilgi: sosyal medya ve iletişim */
+.vmt-follow-text { font-size: 13px; color: var(--ink-2); line-height: 1.5; margin: 0 0 12px; }
+.vmt-social { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.vmt-social-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: #fff !important; text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.vmt-social-btn svg { width: 18px; height: 18px; flex: none; }
+.vmt-social-btn.ig { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+.vmt-social-btn.fb { background: #1877f2; }
+.vmt-social-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.18); color: #fff !important; }
+.vmt-footer ul.vmt-contact-list { display: block; }
+.vmt-contact-list li { margin-bottom: 4px; }
+.vmt-contact-list a { display: inline-flex !important; align-items: center; gap: 8px; }
+.vmt-contact-list svg { width: 16px; height: 16px; flex: none; color: var(--blue); }
+.vmt-contact-title { margin-top: 4px !important; }
+:root[data-theme="dark"] .vmt-footer-credits { background: var(--surface-2); }
