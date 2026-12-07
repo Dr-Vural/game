@@ -10,7 +10,7 @@
     ky: {
       sayfaBasligi: 'Мангала', anaSayfa: 'Башкы бет', turkDunyasi: 'Түрк дүйнөсүнүн оюндары',
       baslik: 'Мангала', altBaslik: 'Анадолунун салттуу таш оюну. Жарнамасыз жана акысыз.',
-      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)',
+      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)', modCevrimici: 'Онлайн (чыныгы адам менен)',
       seviye: 'Деңгээл', kolay: 'Жеңил', orta: 'Орто', zor: 'Оор',
       yeniOyun: 'Жаңы оюн', kurallar: 'Эрежелер',
       sen: 'Сиз', bilgisayar: 'Компьютер', oyuncu1: '1-оюнчу', oyuncu2: '2-оюнчу',
@@ -29,7 +29,7 @@
     ru: {
       sayfaBasligi: 'Мангала', anaSayfa: 'Главная', turkDunyasi: 'Игры тюркского мира',
       baslik: 'Мангала', altBaslik: 'Традиционная анатолийская игра с камнями. Без рекламы и бесплатно.',
-      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)',
+      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)', modCevrimici: 'Онлайн (с живым соперником)',
       seviye: 'Уровень', kolay: 'Лёгкий', orta: 'Средний', zor: 'Сложный',
       yeniOyun: 'Новая игра', kurallar: 'Правила',
       sen: 'Вы', bilgisayar: 'Компьютер', oyuncu1: 'Игрок 1', oyuncu2: 'Игрок 2',
@@ -48,7 +48,7 @@
     tr: {
       sayfaBasligi: 'Mangala', anaSayfa: 'Ana sayfa', turkDunyasi: 'Türk Dünyası Oyunları',
       baslik: 'Mangala', altBaslik: 'Anadolu\'nun geleneksel taş oyunu. Reklamsız ve ücretsiz.',
-      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)',
+      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)', modCevrimici: 'Çevrim içi (gerçek rakip)',
       seviye: 'Seviye', kolay: 'Kolay', orta: 'Orta', zor: 'Zor',
       yeniOyun: 'Yeni oyun', kurallar: 'Kurallar',
       sen: 'Sen', bilgisayar: 'Bilgisayar', oyuncu1: '1. oyuncu', oyuncu2: '2. oyuncu',
@@ -67,7 +67,7 @@
     en: {
       sayfaBasligi: 'Mangala', anaSayfa: 'Home', turkDunyasi: 'Games of the Turkic World',
       baslik: 'Mangala', altBaslik: 'The traditional Anatolian stone game. No ads, free to play.',
-      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)',
+      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)', modCevrimici: 'Online (real opponent)',
       seviye: 'Level', kolay: 'Easy', orta: 'Medium', zor: 'Hard',
       yeniOyun: 'New game', kurallar: 'Rules',
       sen: 'You', bilgisayar: 'Computer', oyuncu1: 'Player 1', oyuncu2: 'Player 2',
@@ -183,8 +183,26 @@
   var mesgul = false, sonHamle = -1, sonDusen = -1, mesaj = '', oyunNo = 0;
   var $ = function (id) { return document.getElementById(id); };
   function mod() { return $('mod').value; }
+  var cv = window.Cevrimici;
+  var gonderildi = false;
+  function cevrimici() { return mod() === 'cevrimici'; }
+  function gorus(d, koltuk) {
+    if (!koltuk) return kopya(d);
+    var c = [];
+    for (var i = 0; i < 14; i++) c.push(d.c[(i + 7) % 14]);
+    return { c: c, sira: 1 - d.sira, bitti: d.bitti };
+  }
+  function avatarMetni(p) {
+    if (!cevrimici()) return '';
+    var s = cv.son, o = s && s.oyuncular ? s.oyuncular[p === 0 ? s.koltuk : 1 - s.koltuk] : null;
+    return o ? cv.avatar(o.av) + ' ' : '';
+  }
   function seviye() { return parseInt($('seviye').value, 10); }
   function oyuncuAdi(p) {
+    if (cevrimici()) {
+      var s = cv.son, o = s && s.oyuncular ? s.oyuncular[p === 0 ? s.koltuk : 1 - s.koltuk] : null;
+      return o ? o.ad : (p === 0 ? O.t('sen') : '...');
+    }
     if (mod() === 'ai') return p === 0 ? O.t('sen') : O.t('bilgisayar');
     return p === 0 ? O.t('oyuncu1') : O.t('oyuncu2');
   }
@@ -198,7 +216,8 @@
   function kuyuHtml(i) {
     var n = gorunen.c[i];
     var oynanabilir = !mesgul && !durum.bitti && sahibi(i) === durum.sira && durum.c[i] > 0 &&
-      !(mod() === 'ai' && durum.sira === 1);
+      !(mod() === 'ai' && durum.sira === 1) &&
+      !(cevrimici() && (gonderildi || durum.sira !== 0 || !cv.benimSiram()));
     var sinif = 'mg-kuyu' + (oynanabilir ? ' oynanir' : '') + (i === sonHamle ? ' son-hamle' : '') + (i === sonDusen ? ' son-dusen' : '');
     return '<button class="' + sinif + '" data-i="' + i + '"' + (oynanabilir ? '' : ' tabindex="-1"') +
       ' aria-label="' + n + '"><span class="mg-taslar">' + taslar(n, 24) + '</span><b>' + n + '</b></button>';
@@ -215,7 +234,7 @@
       hz.querySelector('.mg-taslar').innerHTML = taslar(n, TOPLAM);
       hz.classList.toggle('son-dusen', sonDusen === HAZINE[p]);
     }
-    $('adUst').textContent = oyuncuAdi(1); $('adAlt').textContent = oyuncuAdi(0);
+    $('adUst').textContent = avatarMetni(1) + oyuncuAdi(1); $('adAlt').textContent = avatarMetni(0) + oyuncuAdi(0);
     var aktif = durum.bitti ? -1 : durum.sira;
     $('siraUst').className = 'tk-sira' + (aktif === 1 ? ' aktif' : '');
     $('siraAlt').className = 'tk-sira' + (aktif === 0 ? ' aktif' : '');
@@ -223,6 +242,14 @@
   }
 
   function durumMetni() {
+    if (cevrimici()) {
+      var s = cv.son;
+      if (!s || !s.durum) return '';
+      if (s.sonuc && s.sonuc.neden === 'teslim') {
+        return bicim(O.t('cvTeslimOldu'), { ad: oyuncuAdi(s.sonuc.kazanan === s.koltuk ? 1 : 0) });
+      }
+      if (!durum.bitti) return durum.sira === 0 ? O.t('siraSende') : bicim(O.t('cvSiraRakipte'), { ad: oyuncuAdi(1) });
+    }
     if (durum.bitti) {
       var a = durum.c[6], b = durum.c[13];
       if (a === b) return O.t('berabere');
@@ -233,7 +260,7 @@
     return bicim(O.t('siraOyuncu'), { ad: oyuncuAdi(durum.sira) });
   }
 
-  function hamleYap(i) {
+  function hamleYap(i, bitince) {
     if (mesgul || durum.bitti) return;
     mesgul = true;
     var buOyun = oyunNo, kayit = [], oynayan = durum.sira;
@@ -253,6 +280,7 @@
         gorunen = kopya(durum);
         if (olay.tekrar && !durum.bitti) mesaj = bicim(O.t('tekrar'), { ad: oyuncuAdi(oynayan) });
         mesgul = false; ciz();
+        if (bitince) bitince();
         if (mesaj) setTimeout(function () { if (buOyun === oyunNo) { mesaj = ''; ciz(); } }, 1400);
         siraKontrol();
       }, olay.alinan ? 320 : 80);
@@ -276,6 +304,29 @@
     durum = baslangic(); gorunen = kopya(durum);
     mesgul = false; sonHamle = -1; sonDusen = -1; mesaj = '';
     $('seviyeKutu').style.display = mod() === 'ai' ? '' : 'none';
+    $('cevrimici').hidden = !cevrimici();
+    $('yeni').style.display = cevrimici() ? 'none' : '';
+    if (cevrimici() && !cv.aktif) cv.ciz();
+    if (!cevrimici() && cv.aktif) cv.ayril();
+    ciz();
+  }
+
+  function cvMesaj(m, once) {
+    gonderildi = false;
+    if (!m) { if (cevrimici()) { oyunNo++; durum = baslangic(); gorunen = kopya(durum); mesgul = false; sonHamle = sonDusen = -1; ciz(); } return; }
+    if (!m.durum) { ciz(); return; }
+    var hedef = gorus(m.durum, m.koltuk);
+    if (m.tip === 'hamle' && once && once.durum && once.hamleNo === m.hamleNo - 1 && !mesgul) {
+      oyunNo++;
+      durum = gorus(once.durum, m.koltuk);
+      gorunen = kopya(durum);
+      hamleYap((m.i + 7 * m.koltuk) % 14, function () { durum = hedef; gorunen = kopya(durum); ciz(); });
+      return;
+    }
+    if (mesgul) return;
+    oyunNo++;
+    durum = hedef; gorunen = kopya(durum);
+    if (m.yeniOyun) { sonHamle = -1; sonDusen = -1; }
     ciz();
   }
 
@@ -287,7 +338,15 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.mg-kuyu.oynanir');
-    if (b) hamleYap(parseInt(b.getAttribute('data-i'), 10));
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-i'), 10);
+    if (cevrimici()) {
+      var s = cv.son;
+      gonderildi = true; ciz();
+      cv.gonder({ tip: 'hamle', i: (i + 7 * s.koltuk) % 14, hamleNo: s.hamleNo });
+      return;
+    }
+    hamleYap(i);
   });
   $('yeni').addEventListener('click', yeniOyun);
   $('mod').addEventListener('change', yeniOyun);
@@ -296,9 +355,18 @@
     if (!k.hidden) k.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  cv.metinEkle(METIN);
+  cv.kur({ oyun: 'mangala', O: O, panel: $('cevrimici'), mesaj: cvMesaj });
   O.dilDegisince(function () { kurallariCiz(); ciz(); });
   O.kur(METIN);
+  var davet = cv.davetKodu();
+  if (davet) $('mod').value = 'cevrimici';
   yeniOyun();
+  if (davet) {
+    var adKutusu = document.getElementById('cvAd');
+    if (adKutusu && adKutusu.value) cv.katil(davet);
+    else { var kk = document.getElementById('cvKod'); if (kk) kk.value = davet; }
+  }
 
   window.MangalaKural = { baslangic: baslangic, oyna: oyna, yasalHamleler: yasalHamleler, enIyiHamle: enIyiHamle, kopya: kopya };
 })();
