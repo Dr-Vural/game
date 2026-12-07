@@ -40,6 +40,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
   // ==================== ÇEVİRİLER ====================
   var I18N = {
     ky: {
+      turkTag:'Биздин оюндар · Жарнамасыз', turkTitle:'Түрк дүйнөсүнүн оюндары', turkSub:'Салттуу оюндарды жарнамасыз, акысыз ойноңуз.', toguzName:'Тогуз коргоол', toguzDesc:'Кыргыз элинин салттуу акыл оюну. Компьютерге каршы же эки киши.', noAds:'Жарнамасыз',
       online:'оюнчу онлайн', searchPlaceholder:'Оюн издөө...',
       heroTag:'<b>36000+</b> акысыз оюн · Каттоосуз · Дароо ойноо',
       heroTitle:'Браузериңизде <span class="accent">сонун оюндар</span><br/>сизди күтүүдө',
@@ -71,6 +72,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       similar:'Окшош оюндар', controls:'Башкаруу', gameInfo:'Оюн жөнүндө'
     },
     ru: {
+      turkTag:'Наши игры · Без рекламы', turkTitle:'Игры тюркского мира', turkSub:'Традиционные игры без рекламы и бесплатно.', toguzName:'Тогуз коргоол', toguzDesc:'Традиционная кыргызская логическая игра. Против компьютера или вдвоём.', noAds:'Без рекламы',
       online:'игроков онлайн', searchPlaceholder:'Поиск игр...',
       heroTag:'<b>36000+</b> бесплатных игр · Без регистрации · Играй сразу',
       heroTitle:'В твоём браузере <span class="accent">отличные игры</span><br/>уже ждут тебя',
@@ -102,6 +104,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       similar:'Похожие игры', controls:'Управление', gameInfo:'Об игре'
     },
     tr: {
+      turkTag:'Kendi oyunlarımız · Reklamsız', turkTitle:'Türk Dünyası Oyunları', turkSub:'Geleneksel oyunları reklamsız ve ücretsiz oyna.', toguzName:'Toguz Korgool', toguzDesc:'Kırgızların geleneksel akıl oyunu. Bilgisayara karşı ya da iki kişi.', noAds:'Reklamsız',
       online:'oyuncu çevrimiçi', searchPlaceholder:'Oyun ara...',
       heroTag:'<b>36000+</b> ücretsiz oyun · Kayıt gerekmez · Anında oyna',
       heroTitle:'Tarayıcında <span class="accent">harika oyunlar</span><br/>seni bekliyor',
@@ -133,6 +136,7 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
       similar:'Benzer Oyunlar', controls:'Kontroller', gameInfo:'Oyun Hakkında'
     },
     en: {
+      turkTag:'Our own games · No ads', turkTitle:'Games of the Turkic World', turkSub:'Traditional games, free and without ads.', toguzName:'Toguz Korgool', toguzDesc:'The traditional Kyrgyz strategy game. Play the computer or a friend.', noAds:'No ads',
       online:'players online', searchPlaceholder:'Search games...',
       heroTag:'<b>36000+</b> free games · No signup · Play instantly',
       heroTitle:'Amazing games <span class="accent">in your browser</span><br/>are waiting for you',
@@ -1112,11 +1116,6 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
     {id:'36884',title:'LabBuster',description:'Lab survival shooting adventure.',instructions:'Click and drag to play',url:'https://html5.gamemonetize.co/4bi896jnadqe2ti5xjrozs6po0ic4dhf/',category:'Adventure',tags:'Adventure, Robot',thumb:'https://img.gamemonetize.com/4bi896jnadqe2ti5xjrozs6po0ic4dhf/512x384.jpg'},
     {id:'36883',title:'Ladderrex',description:'Racing with ladder building.',instructions:'Run and collect logs to build ladders',url:'https://html5.gamemonetize.co/ct6sqlvw5bv8uvrca4350sl4ums0aqd7/',category:'Racing',tags:'Race, Bridge, Hypercasual',thumb:'https://img.gamemonetize.com/ct6sqlvw5bv8uvrca4350sl4ums0aqd7/512x384.jpg'},
     {id:'36882',title:'Untangle Snake Frenzy',description:'Untangle snakes puzzle.',instructions:'Tap free snakes to remove',url:'https://html5.gamemonetize.co/niuis76wxbzncmx7ob58jy6l4ua0gesu/',category:'Puzzles',tags:'Snake, Puzzle, Brain',thumb:'https://img.gamemonetize.com/niuis76wxbzncmx7ob58jy6l4ua0gesu/512x384.jpg'},
-    {id:'fl1',title:'Subway Surfers',description:'Classic endless runner game.',instructions:'Swipe to dodge',url:'https://html5.gamemonetize.co/td7r994z5ls02swod3lm0gk9h2jl2jmi/',category:'Action',tags:'Running, Action',thumb:'https://img.gamemonetize.com/td7r994z5ls02swod3lm0gk9h2jl2jmi/512x384.jpg'},
-    {id:'fl2',title:'Moto X3M',description:'Motorbike stunt racing.',instructions:'Arrow keys to drive',url:'https://html5.gamemonetize.co/96i3099giub4zocl0g8kbltqscfyox5k/',category:'Racing',tags:'Bike, Racing',thumb:'https://img.gamemonetize.com/96i3099giub4zocl0g8kbltqscfyox5k/512x384.jpg'},
-    {id:'fl3',title:'2048',description:'Classic number puzzle.',instructions:'Arrow keys to combine tiles',url:'https://html5.gamemonetize.co/r7iwhsbsh5tucjj5u1884nhz7ndz2o6r/',category:'Puzzles',tags:'Numbers, Brain',thumb:'https://img.gamemonetize.com/r7iwhsbsh5tucjj5u1884nhz7ndz2o6r/512x384.jpg'},
-    {id:'fl4',title:'Snake.io',description:'Multiplayer snake game.',instructions:'Mouse to move',url:'https://html5.gamemonetize.co/niuis76wxbzncmx7ob58jy6l4ua0gesu/',category:'.IO',tags:'Snake, IO, Multiplayer',thumb:'https://img.gamemonetize.com/niuis76wxbzncmx7ob58jy6l4ua0gesu/512x384.jpg'},
-    {id:'fl5',title:'Stickman Fighter',description:'2-player stickman fighting.',instructions:'WASD player 1, Arrows player 2',url:'https://html5.gamemonetize.co/k9olx1kojzty3mcb3zst7m3l0bc789d6/',category:'2 Player',tags:'Fighting, Stickman',thumb:'https://img.gamemonetize.com/k9olx1kojzty3mcb3zst7m3l0bc789d6/512x384.jpg'}
   ];
 
   // Tek oyun bilgisi al (API'den)
@@ -1217,6 +1216,19 @@ console.log('VuMaTech v7: Dinamik API sistemi yükleniyor');
           '<a href="https://vumatech.net" target="_blank" rel="noopener" class="vmt-promo-btn">' + t.promoBtn + ' →</a>' +
         '</div>' +
       '</div>' +
+      '<section class="vmt-turk">' +
+        '<div class="vmt-turk-bas">' +
+          '<span class="vmt-turk-tag">' + t.turkTag + '</span>' +
+          '<h2>' + t.turkTitle + '</h2>' +
+          '<p>' + t.turkSub + '</p>' +
+        '</div>' +
+        '<a class="vmt-turk-kart" href="/oyunlar/toguz-korgool/">' +
+          '<span class="vmt-turk-gorsel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+          '<span class="vmt-turk-metin"><b>' + t.toguzName + '</b><small>' + t.toguzDesc + '</small></span>' +
+          '<span class="vmt-turk-rozet">' + t.noAds + '</span>' +
+          '<span class="vmt-turk-oyna">\u25B6 ' + t.playNow + '</span>' +
+        '</a>' +
+      '</section>' +
       '<div class="vmt-tabs-wrap" id="vmt-tabs-wrap">' +
             '<button class="vmt-tab-arrow prev" onclick="vmtTabScroll(-1)" aria-label="Sol">‹</button>' +
             '<div class="vmt-tabs" id="vmt-tabs">' + tabsHtml() + '</div>' +

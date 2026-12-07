@@ -1,0 +1,91 @@
+/* Тогуз коргоол tahtası */
+.tk-ayar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+.tk-ayar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--soluk); text-transform: uppercase; letter-spacing: .4px; }
+
+.tk-tahta-kap { max-width: 980px; margin: 0 auto; }
+.tk-oyuncu { display: flex; align-items: center; gap: 8px; font-weight: 800; padding: 6px 4px; }
+.tk-sira { width: 10px; height: 10px; border-radius: 50%; background: var(--cizgi); display: inline-block; }
+.tk-sira.aktif { background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, .2); animation: tk-nabiz 1.2s infinite; }
+@keyframes tk-nabiz { 50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, .08); } }
+
+.tk-tahta {
+  --tahta: #a0612a;
+  --tahta-koyu: #6f3c13;
+  --cukur: #5a2f0e;
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .04) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, var(--tahta), var(--tahta-koyu));
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), inset 0 -4px 0 rgba(0, 0, 0, .25), var(--golge);
+  position: relative;
+  border: 3px solid #4a250a;
+}
+/* Kenar süsü: basit koçboynuzu esintili şerit */
+.tk-tahta::before, .tk-tahta::after {
+  content: ''; position: absolute; left: 24px; right: 24px; height: 6px;
+  background: radial-gradient(circle at 6px 3px, #e8c27a 2.2px, transparent 2.6px) 0 0 / 14px 6px repeat-x;
+  opacity: .55;
+}
+.tk-tahta::before { top: 4px; }
+.tk-tahta::after { bottom: 4px; }
+
+.tk-sira-cukur { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+
+.tk-cukur {
+  position: relative; border: 0; cursor: default; font: inherit;
+  background: radial-gradient(ellipse at 50% 35%, #3d1f08, var(--cukur) 70%);
+  border-radius: 40px / 46px;
+  min-height: 150px;
+  padding: 22px 4px 26px;
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .15);
+  color: #fdf3e1;
+  transition: transform .15s, box-shadow .15s;
+}
+.tk-cukur.oynanir { cursor: pointer; }
+.tk-cukur.oynanir:hover, .tk-cukur.oynanir:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 3px #fbbf24;
+  outline: none;
+}
+.tk-cukur.son-hamle { box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 2px rgba(251, 191, 36, .55); }
+.tk-cukur.son-dusen { box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 3px #38bdf8; }
+.tk-cukur.tuz { background: radial-gradient(ellipse at 50% 40%, #7f1d1d, #450a0a 75%); }
+
+.tk-no { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; opacity: .6; }
+.tk-sayi { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 16px; font-weight: 900; }
+.tk-taslar { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; height: 100%; }
+.tk-taslar i, .tk-kazan-taslar i {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0, #e9dcc3 55%, #b9a581);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+  display: block;
+}
+.tk-tuz-isaret { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 34px; color: #fca5a5; font-weight: 900; }
+
+.tk-kazanlar { display: grid; gap: 8px; margin: 12px 0; }
+.tk-kazan {
+  display: flex; align-items: center; gap: 12px;
+  background: radial-gradient(ellipse at 50% 30%, #3d1f08, var(--cukur) 75%);
+  border-radius: 30px; padding: 10px 18px; min-height: 48px; color: #fdf3e1;
+  box-shadow: inset 0 5px 10px rgba(0, 0, 0, .5);
+}
+.tk-kazan-ad { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; opacity: .7; min-width: 52px; }
+.tk-kazan-taslar { flex: 1; display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-kazan-taslar i { width: 7px; height: 7px; }
+.tk-kazan-sayi { font-size: 22px; font-weight: 900; min-width: 36px; text-align: right; }
+
+.tk-durum { text-align: center; font-weight: 700; font-size: 16px; min-height: 24px; margin: 14px 0 0; }
+
+@media (max-width: 720px) {
+  .tk-tahta { padding: 12px 8px; border-radius: 16px; }
+  .tk-sira-cukur { gap: 4px; }
+  .tk-cukur { min-height: 118px; padding: 18px 2px 22px; border-radius: 20px / 26px; }
+  .tk-taslar { gap: 2px; }
+  .tk-taslar i { width: 7px; height: 7px; }
+  .tk-sayi { font-size: 13px; }
+  .tk-kazan { padding: 8px 12px; }
+  .tk-kazan-ad { display: none; }
+  .tk-kazan-taslar i { width: 5px; height: 5px; }
+  .oy-sayfa h1 { font-size: 24px; }
+}

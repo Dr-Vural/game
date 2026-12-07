@@ -2153,13 +2153,6 @@ body, .vmt-header, .vmt-footer, .vmt-tab, .vmt-card, .vmt-feat-card,
   }
 }
 
-/* Attribution - tamamen gizli */
-.Attribution { display: none !important; }
-.widget.Attribution { display: none !important; }
-#footer_attribution { display: none !important; }
-.blogger { display: none !important; }
-.widget-content .blogger { display: none !important; }
-
 /* ============================================
    TABLET (640px+)
    ============================================ */
@@ -2757,3 +2750,23 @@ body {
 .vmt-contact-list svg { width: 16px; height: 16px; flex: none; color: var(--blue); }
 .vmt-contact-title { margin-top: 4px !important; }
 :root[data-theme="dark"] .vmt-footer-credits { background: var(--surface-2); }
+
+/* Türk dünyası oyunları (kendi oyunlarımız) */
+.vmt-turk { max-width: 1400px; margin: 18px auto 6px; padding: 0 20px; display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 18px; align-items: center; }
+.vmt-turk-bas h2 { margin: 6px 0 4px; font-size: 22px; font-weight: 900; color: var(--ink); }
+.vmt-turk-bas p { margin: 0; color: var(--dim); font-size: 14px; }
+.vmt-turk-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #c2410c; background: rgba(234, 88, 12, .1); padding: 4px 9px; border-radius: 999px; }
+.vmt-turk-kart { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 16px; text-decoration: none; color: #fdf3e1; background: repeating-linear-gradient(92deg, rgba(255,255,255,.04) 0 3px, transparent 3px 11px), linear-gradient(135deg, #a0612a, #6f3c13); border: 2px solid #4a250a; box-shadow: 0 8px 24px rgba(60, 35, 10, .25); transition: transform .15s; }
+.vmt-turk-kart:hover { transform: translateY(-2px); }
+.vmt-turk-gorsel { display: grid; grid-template-columns: repeat(9, 9px); gap: 4px; padding: 10px; background: #5a2f0e; border-radius: 12px; box-shadow: inset 0 4px 8px rgba(0,0,0,.5); flex-shrink: 0; }
+.vmt-turk-gorsel i { width: 9px; height: 26px; border-radius: 6px; background: repeating-linear-gradient(180deg, #f3e7cf 0 4px, transparent 4px 6px); opacity: .9; }
+.vmt-turk-metin { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vmt-turk-metin b { font-size: 18px; font-weight: 900; }
+.vmt-turk-metin small { font-size: 13px; opacity: .85; }
+.vmt-turk-rozet { font-size: 11px; font-weight: 800; background: #16a34a; color: #fff; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.vmt-turk-oyna { font-weight: 800; background: #fbbf24; color: #3b1d06; padding: 9px 14px; border-radius: 10px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .vmt-turk { grid-template-columns: 1fr; padding: 0 14px; }
+  .vmt-turk-gorsel, .vmt-turk-rozet { display: none; }
+  .vmt-turk-kart { padding: 12px 14px; }
+}
