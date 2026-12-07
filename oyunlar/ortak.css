@@ -64,3 +64,22 @@ a { color: var(--vurgu2); }
 .oy-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 18px 22px; margin-top: 20px; box-shadow: var(--golge); line-height: 1.6; }
 .oy-kart h2 { margin-top: 0; font-size: 20px; }
 .oy-alt-bilgi { text-align: center; padding: 18px; font-size: 13px; color: var(--soluk); border-top: 1px solid var(--cizgi); }
+
+/* Çevrim içi paneli */
+.cv-panel { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 18px; margin: 0 auto 18px; max-width: 980px; box-shadow: var(--golge); }
+.cv-panel h3 { margin: 0 0 10px; font-size: 16px; }
+.cv-satir { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+.cv-satir label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--soluk); }
+.cv-satir input { background: var(--zemin); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; min-width: 160px; }
+.cv-davet { align-items: center; }
+.cv-davet input { flex: 1; min-width: 220px; }
+.cv-kod { font-size: 26px; letter-spacing: 4px; font-weight: 900; color: var(--vurgu); }
+.cv-kod-kucuk { font-weight: 800; letter-spacing: 2px; color: var(--soluk); align-self: center; }
+.cv-uyari { color: #dc2626; font-weight: 700; }
+.cv-bilgi { margin: 0; color: var(--soluk); font-size: 13px; min-height: 1em; }
+.cv-donen { width: 14px; height: 14px; border: 3px solid var(--cizgi); border-top-color: var(--vurgu); border-radius: 50%; display: inline-block; animation: cv-don 0.8s linear infinite; align-self: center; }
+@keyframes cv-don { to { transform: rotate(360deg); } }
+.cv-avatarlar { align-items: center; gap: 6px; }
+.cv-avatarlar > span { font-size: 12px; font-weight: 700; color: var(--soluk); width: 100%; }
+.cv-av { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--cizgi); background: var(--zemin); font-size: 22px; cursor: pointer; line-height: 1; }
+.cv-av.secili { border-color: var(--vurgu); box-shadow: 0 0 0 3px rgba(234, 88, 12, .2); }

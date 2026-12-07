@@ -1,0 +1,15 @@
+name = "game-online"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "ODA"
+class_name = "Oda"
+
+[[durable_objects.bindings]]
+name = "LOBI"
+class_name = "Lobi"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Oda", "Lobi"]

@@ -4,7 +4,7 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: connect-src 'self' https://sayac.vumatech.net
+  Content-Security-Policy: connect-src 'self' https://sayac.vumatech.net https://game-online.vuraloglu.workers.dev wss://game-online.vuraloglu.workers.dev
 
 # Statik dosyalar için uzun önbellek (sürümlü yüklenirler)
 /assets/*
