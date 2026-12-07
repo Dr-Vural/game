@@ -1,0 +1,49 @@
+/* Mangala tahtası (ortak ayar/durum stilleri Toguz sayfasından gelir) */
+.mg-tahta {
+  display: grid; grid-template-columns: 90px 1fr 90px; gap: 12px; align-items: stretch;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, #0f766e, #134e4a);
+  border: 3px solid #0b3b37; border-radius: 26px; padding: 16px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .15), inset 0 -4px 0 rgba(0, 0, 0, .25), var(--golge);
+}
+.mg-orta { display: grid; gap: 14px; }
+.mg-sira { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+.mg-kuyu, .mg-hazine {
+  position: relative; border: 0; font: inherit; color: #ecfeff;
+  background: radial-gradient(circle at 50% 38%, #052e2b, #0b3b37 70%);
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .15);
+}
+.mg-kuyu { aspect-ratio: 1; border-radius: 50%; padding: 14px 10px 20px; cursor: default; transition: transform .15s, box-shadow .15s; }
+.mg-kuyu.oynanir { cursor: pointer; }
+.mg-kuyu.oynanir:hover, .mg-kuyu.oynanir:focus-visible {
+  transform: translateY(-2px); outline: none;
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 3px #fbbf24;
+}
+.mg-kuyu.son-hamle { box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 2px rgba(251, 191, 36, .55); }
+.mg-kuyu.son-dusen, .mg-hazine.son-dusen { box-shadow: inset 0 6px 12px rgba(0, 0, 0, .55), 0 0 0 3px #38bdf8; }
+.mg-kuyu b, .mg-hazine b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-weight: 900; font-size: 15px; }
+.mg-hazine { border-radius: 45px; padding: 14px 10px 30px; display: flex; }
+.mg-hazine b { font-size: 22px; bottom: 8px; }
+
+.mg-taslar { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; width: 100%; height: 100%; }
+.mg-taslar i { width: 11px; height: 11px; border-radius: 50%; display: block; box-shadow: 0 1px 1px rgba(0, 0, 0, .5); }
+.mg-hazine .mg-taslar i { width: 8px; height: 8px; }
+.mg-taslar i.r0 { background: radial-gradient(circle at 35% 30%, #fff, #f87171 60%, #b91c1c); }
+.mg-taslar i.r1 { background: radial-gradient(circle at 35% 30%, #fff, #60a5fa 60%, #1d4ed8); }
+.mg-taslar i.r2 { background: radial-gradient(circle at 35% 30%, #fff, #fbbf24 60%, #b45309); }
+.mg-taslar i.r3 { background: radial-gradient(circle at 35% 30%, #fff, #4ade80 60%, #15803d); }
+
+@media (max-width: 720px) {
+  .mg-tahta { grid-template-columns: 46px 1fr 46px; gap: 6px; padding: 10px 6px; border-radius: 18px; }
+  .mg-sira { gap: 5px; }
+  .mg-orta { gap: 8px; }
+  .mg-kuyu { padding: 6px 3px 14px; }
+  .mg-taslar { gap: 2px; }
+  .mg-taslar i { width: 6px; height: 6px; }
+  .mg-hazine .mg-taslar i { width: 4px; height: 4px; }
+  .mg-kuyu b { font-size: 12px; bottom: 1px; }
+  .mg-hazine { padding: 8px 4px 24px; border-radius: 24px; }
+  .mg-hazine b { font-size: 16px; }
+}
