@@ -1,42 +1,25 @@
 # game.vumatech.net
 
-VuMaTech Game — tarayıcı tabanlı ücretsiz HTML5 oyun portalı.
+VuMaTech Game: Türk dünyasının geleneksel oyunları, reklamsız ve ücretsiz.
 
-## Mimari
-
-- **Statik site** (vanilla HTML/CSS/JS) — Cloudflare Pages üzerinde yayınlanır
-- **Oyun verisi** GameMonetize RSS feed'inden çekilir
-- **CORS proxy** olarak kendi Cloudflare Worker'ımız kullanılır: `vumatech-proxy.vuraloglu.workers.dev`
-
-## Dosya yapısı
+## Yapı
 
 ```
 /
-├── index.html          # Ana sayfa (SPA — tek sayfa uygulaması)
-├── favicon.svg         # Logo
-├── ads.txt             # AdSense + GameMonetize publisher onayı
-├── robots.txt          # Arama motoru yönergeleri
-├── sitemap.xml         # Site haritası
-├── _redirects          # Cloudflare Pages SPA fallback
-├── _headers            # Cloudflare Pages güvenlik + önbellek başlıkları
-└── assets/
-    ├── style.css       # Tüm stil (karanlık tema dahil)
-    └── app.js          # Tüm uygulama mantığı
+├── index.html            Ana sayfa (oyun kartları, bilgi sayfaları)
+├── assets/site.js|css    Ana sayfa metinleri (KY, RU, TR, EN) ve stili
+├── oyunlar/ortak.*       Oyun sayfalarının ortak iskeleti (dil, tema)
+└── oyunlar/<oyun>/       Her oyun: index.html, oyun.js, stil.css
 ```
 
 ## Geliştirme
 
 ```bash
-# Yerel sunucu
 python3 -m http.server 8000
-# http://localhost:8000
 ```
 
-## Yayına alma
+## Yayın
 
-Repo'ya push yapmak Cloudflare Pages'in otomatik deploy'unu tetikler.
-Live URL: https://game.vumatech.net
-
-## Lisans
+`main` dalına push, Cloudflare Pages'i tetikler. Canlı adres: https://game.vumatech.net
 
 VuMaTech © 2026

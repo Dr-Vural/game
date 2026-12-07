@@ -1,249 +1,158 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="ky">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-  <meta name="theme-color" content="#2563eb">
-  <title>VuMaTech Game — Ücretsiz HTML5 Oyunlar</title>
-  <meta name="description" content="Tarayıcında ücretsiz oyna. 36.000+ aksiyon, yarış, bulmaca ve daha fazlası. Kayıt gerekmez, anında oyna.">
-  <meta name="keywords" content="ücretsiz oyun, html5 oyun, tarayıcı oyun, online oyun, aksiyon, yarış, bulmaca">
+  <meta name="theme-color" content="#7a3e12">
+  <title>VuMaTech Game | Түрк дүйнөсүнүн оюндары, жарнамасыз</title>
+  <meta name="description" content="Түрк дүйнөсүнүн салттуу оюндары: Тогуз коргоол жана башкалар. Жарнамасыз, акысыз, каттоосуз. Türk dünyasının geleneksel oyunları, reklamsız ve ücretsiz.">
   <meta name="author" content="VuMaTech">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VuMaTech Game">
-  <meta property="og:title" content="VuMaTech Game — Ücretsiz HTML5 Oyunlar">
-  <meta property="og:description" content="36.000+ ücretsiz oyun. Kayıt gerekmez, anında oyna.">
+  <meta property="og:title" content="VuMaTech Game | Түрк дүйнөсүнүн оюндары">
+  <meta property="og:description" content="Салттуу оюндар, жарнамасыз жана акысыз.">
   <meta property="og:url" content="https://game.vumatech.net/">
   <meta property="og:image" content="https://game.vumatech.net/favicon.svg">
-  <meta property="og:locale" content="tr_TR">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VuMaTech Game — Ücretsiz HTML5 Oyunlar">
-  <meta name="twitter:description" content="36.000+ ücretsiz oyun. Kayıt gerekmez, anında oyna.">
-  <meta name="twitter:image" content="https://game.vumatech.net/favicon.svg">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
-
-  <!-- Canonical -->
   <link rel="canonical" href="https://game.vumatech.net/">
-
-  <!-- Preconnect -->
-  <link rel="preconnect" href="https://img.gamemonetize.com">
-  <link rel="preconnect" href="https://vumatech-proxy.vuraloglu.workers.dev">
-  <link rel="dns-prefetch" href="https://html5.gamemonetize.co">
-
-  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "VuMaTech Game",
     "url": "https://game.vumatech.net/",
+    "description": "Түрк дүйнөсүнүн салттуу оюндары, жарнамасыз жана акысыз.",
     "publisher": {
       "@type": "Organization",
       "name": "VuMaTech",
       "url": "https://vumatech.net",
       "telephone": "+996999101444",
       "sameAs": ["https://www.instagram.com/vumatechnet/", "https://www.facebook.com/vumatech"]
-    },
-    "description": "36.000+ ücretsiz HTML5 oyun. Kayıt gerekmez, anında oyna.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://game.vumatech.net/?q={search_term_string}",
-      "query-input": "required name=search_term_string"
     }
   }
   </script>
-
-  <!-- Erken tema kurulumu (FOUC önleme) -->
   <script>
     (function(){
       try {
         var t = localStorage.getItem('vmt-tema');
-        if (!t) {
-          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-        }
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch(e){}
     })();
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
-  <!-- Stil -->
-  <link rel="stylesheet" href="/assets/style.css?v=14.5">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
 </head>
 <body>
-
-<!-- ŞIK YÜKLEME EKRANI (splash) -->
-<div class='vmt-splash' id='vmt-splash'>
-  <div class='vmt-splash-logo'></div>
-  <div class='vmt-splash-brand'>
-    <span class='vu'>Vu</span><span class='ma'>Ma</span><span class='tech'>Tech</span>
-    <span class='badge'>GAME</span>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <a class="ust-link" href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+    <select id="dil" aria-label="Language">
+      <option value="ky">KY</option><option value="ru">RU</option><option value="tr">TR</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Theme">◐</button>
   </div>
-  <div class='vmt-splash-msg' id='vmt-splash-msg'>Loading awesome games...</div>
-  <div class='vmt-splash-bar'><div class='vmt-splash-bar-fill'></div></div>
-  <div class='vmt-splash-emojis'>
-    <span>🎮</span>
-    <span>🏎️</span>
-    <span>⚽</span>
-    <span>🧩</span>
-    <span>🚀</span>
-  </div>
-</div>
-
-<!-- HEADER -->
-<header class='vmt-header'>
-  <a class='vmt-logo' href="/" onclick='return window.vmtGoHome ? vmtGoHome(event) : true;'>
-    <div class='vmt-logo-mark'></div>
-    <div class='vmt-logo-text'>
-      <span class='vu'>Vu</span><span class='ma'>Ma</span><span class='tech'>Tech</span>
-      <span class='game-badge'>GAME</span>
-    </div>
-  </a>
-
-  <div class='vmt-search-desktop'>
-    <input type='text' id='vmt-search-input-desktop' placeholder='Search games...'/>
-  </div>
-
-  <div class='vmt-stat'>
-    <span class='live-dot'></span>
-    <span><b class='vmt-online-sayi'>2.8K</b> <span data-i18n='online'>online</span></span>
-  </div>
-
-  <a class='vmt-parent-link' href='https://vumatech.net' target='_blank' rel='noopener' title='VuMaTech.net - Web Design'>
-    <span class='icon'>🌐</span>
-    <span class='text'>VuMaTech.net</span>
-  </a>
-
-  <button class='vmt-search-btn' id='vmt-search-toggle' aria-label='Search'>🔍</button>
-
-  <button class='vmt-theme-toggle' id='vmt-theme-toggle' aria-label='Tema değiştir' title='Tema'>
-    <span class='ikon-aydinlik'>&#9728;</span><span class='ikon-karanlik'>&#9789;</span>
-  </button>
-
-  <div class='vmt-lang-wrap'>
-    <button class='vmt-lang-current' id='vmt-lang-toggle' aria-label='Language'>🇰🇬</button>
-    <div class='vmt-lang-dropdown' id='vmt-lang-dropdown'>
-      <button class='vmt-lang-item' data-lang='ky'><span class='flag'>🇰🇬</span> Кыргызча</button>
-      <button class='vmt-lang-item' data-lang='ru'><span class='flag'>🇷🇺</span> Русский</button>
-      <button class='vmt-lang-item' data-lang='tr'><span class='flag'>🇹🇷</span> Türkçe</button>
-      <button class='vmt-lang-item' data-lang='en'><span class='flag'>🇬🇧</span> English</button>
-    </div>
-  </div>
-
 </header>
 
-<!-- SEARCH OVERLAY (mobile) -->
-<div class='vmt-search-overlay' id='vmt-search-overlay'>
-  <input type='text' id='vmt-search-input' placeholder='Search games...'/>
-  <button class='vmt-search-close' id='vmt-search-close' aria-label='Close'>✕</button>
-</div>
+<main class="oy-sayfa" id="anaSayfa">
+  <section class="giris">
+    <span class="giris-etiket" data-t="etiket">Жарнамасыз · Акысыз · Каттоосуз</span>
+    <h1 data-t="baslik">Түрк дүйнөсүнүн оюндары</h1>
+    <p data-t="altBaslik">Ата-бабаларыбыздын акыл жана чеберчилик оюндары, азыркы браузерде. Бир да жарнама жок.</p>
+  </section>
 
-<!-- YUKARI ÇIK BUTONU -->
-<button id='vmt-scroll-top' class='vmt-scroll-top' aria-label='Yukarı çık' title='Başa dön'>
-  <span>&#8593;</span>
-</button>
-
-<!-- ANA SAYFA - Dinamik içerik buraya yüklenir -->
-<div id='vmt-app' class='vmt-dynamic-app'>
-  <div class='vmt-skeleton-grid'>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-    <div class='vmt-skeleton-card'><div class='vmt-skeleton-cover'></div><div class='vmt-skeleton-info'><div class='vmt-skeleton-line'></div><div class='vmt-skeleton-line short'></div></div></div>
-  </div>
-</div>
-
-<!-- Blog widget - gerekli ama gizli -->
-<div style='display:none !important;'>
-<b:if cond='data:view.isSingleItem'>
-
-</b:if>
-</div>
-
-<!-- FOOTER -->
-<footer class='vmt-footer'>
-  <div class='vmt-footer-inner'>
-    <div class='vmt-footer-section'>
-      <div class='vmt-logo' style='margin-bottom: 8px;'>
-        <div class='vmt-logo-mark'></div>
-        <div class='vmt-logo-text' style='font-size: 18px;'>
-          <span class='vu'>Vu</span><span class='ma'>Ma</span><span class='tech'>Tech</span>
-          <span class='game-badge'>GAME</span>
-        </div>
-      </div>
-      <p class='vmt-footer-about' data-i18n='footerAbout'></p>
+  <section class="oyunlar">
+    <a class="oyun-kart" href="/oyunlar/toguz-korgool/">
+      <span class="oyun-gorsel toguz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🇰🇬 <span data-t="kokenKg">Кыргызстан</span></span>
+        <b data-t="toguzAd">Тогуз коргоол</b>
+        <small data-t="toguzAciklama">Кыргыз элинин салттуу акыл оюну. Компьютерге каршы же эки киши.</small>
+        <span class="oyun-oyna" data-t="oyna">Ойноо</span>
+      </span>
+    </a>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel mangala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🇹🇷 <span data-t="kokenTr">Түркия</span></span>
+        <b data-t="mangalaAd">Мангала</b>
+        <small data-t="mangalaAciklama">Анадолунун салттуу таш оюну.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
     </div>
-    <div class='vmt-footer-section'>
-      <h4 data-i18n='footerCategories'>Categories</h4>
-      <ul>
-        <li><a href='/?cat=aksiyon' onclick='return vmtGotoCat("aksiyon", event)' data-i18n='catAction'>Action</a></li>
-        <li><a href='/?cat=yaris' onclick='return vmtGotoCat("yaris", event)' data-i18n='catRacing'>Racing</a></li>
-        <li><a href='/?cat=bulmaca' onclick='return vmtGotoCat("bulmaca", event)' data-i18n='catPuzzle'>Puzzle</a></li>
-        <li><a href='/?cat=spor' onclick='return vmtGotoCat("spor", event)' data-i18n='catSports'>Sports</a></li>
-        <li><a href='/?cat=trend' onclick='return vmtGotoCat("trend", event)' data-i18n='catTrend'>Trend</a></li>
-        <li><a href='/?cat=2kisilik' onclick='return vmtGotoCat("2kisilik", event)' data-i18n='cat2P'>2 Player</a></li>
-      </ul>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel dokuz" aria-hidden="true"><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🇹🇷 <span data-t="kokenTr">Түркия</span></span>
+        <b data-t="dokuzAd">Тогуз таш</b>
+        <small data-t="dokuzAciklama">Үч ташты катарга тизүү оюну.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
     </div>
-    <div class='vmt-footer-section'>
-      <h4 data-i18n='footerInfo'>Info</h4>
-      <ul>
-        <li><a href='?page=about' onclick='return vmtGotoPage("about", event)' data-i18n='footerAboutUs'>About</a></li>
-        <li><a href='?page=privacy' onclick='return vmtGotoPage("privacy", event)' data-i18n='footerPrivacy'>Privacy</a></li>
-        <li><a href='?page=terms' onclick='return vmtGotoPage("terms", event)' data-i18n='footerTerms'>Terms</a></li>
-      </ul>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel ordo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🇰🇬 <span data-t="kokenKg">Кыргызстан</span></span>
+        <b data-t="ordoAd">Ордо</b>
+        <small data-t="ordoAciklama">Сака менен тегеректеги ашыктарды атып чыгаруу.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
     </div>
-    <div class='vmt-footer-section vmt-footer-follow'>
-      <h4 data-i18n='footerFollow'>Follow us</h4>
-      <p class='vmt-follow-text' data-i18n='footerFollowText'>Follow us so you don't miss new games and updates.</p>
-      <div class='vmt-social'>
-        <a class='vmt-social-btn ig' href='https://www.instagram.com/vumatechnet/' target='_blank' rel='noopener' aria-label='Instagram'><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a>
-        <a class='vmt-social-btn fb' href='https://www.facebook.com/vumatech' target='_blank' rel='noopener' aria-label='Facebook'><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a>
-      </div>
-      <h4 class='vmt-contact-title' data-i18n='footerContactTitle'>Contact</h4>
-      <ul class='vmt-contact-list'>
-        <li><a href='https://wa.me/996999101444' target='_blank' rel='noopener'><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path fill="currentColor" d="M9.2 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.2 1.2-.8 1.5-.6.3-1.4.4-3-.3-1.9-.8-3.4-2.5-3.9-3.6-.5-1-.4-1.9 0-2.5z"/></svg><span>+996 999 101 444</span></a></li>
-        <li><a class='vmt-mail' href='mailto:contact@vumatech.net'><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class='vmt-mail-text'>contact@vumatech.net</span></a></li>
-      </ul>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel kokboru" aria-hidden="true"><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🇰🇬 <span data-t="kokenKg">Кыргызстан</span></span>
+        <b data-t="kokboruAd">Көк бөрү</b>
+        <small data-t="kokboruAciklama">Ат үстүндө улакты казанга жеткир.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
     </div>
-  </div>
-  <div class='vmt-footer-credits'>
-    <p>
-      <span data-i18n='gamesProvidedBy'>Games provided by</span>
-      <a href='https://gamemonetize.com' target='_blank' rel='noopener'>GameMonetize.com</a>
-      ·
-      <span data-i18n='gamesRights'>All games property of their respective developers</span>
-    </p>
-  </div>
-  <div class='vmt-footer-bottom'>
-    <div>© 2026 VuMaTech Game · <a href='https://vumatech.net' target='_blank' rel='noopener'>vumatech.net</a></div>
+  </section>
+</main>
+
+<main class="oy-sayfa bilgi-sayfa" id="bilgiSayfa" hidden>
+  <nav class="oy-yol"><a href="/" data-t="anaSayfaLink">Башкы бет</a></nav>
+  <article class="oy-kart" id="bilgiIcerik"></article>
+</main>
+
+<footer class="site-alt">
+  <div class="site-alt-ic">
     <div>
-      <a href='?page=privacy' onclick='return vmtGotoPage("privacy", event)' data-i18n='footerPrivacy'>Privacy</a>
-      ·
-      <a href='?page=terms' onclick='return vmtGotoPage("terms", event)' data-i18n='footerTerms'>Terms</a>
-      ·
-      <span data-i18n='footerTagline'>All games HTML5, mobile friendly</span>
+      <div class="oy-logo"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></div>
+      <p data-t="altHakkinda">Түрк дүйнөсүнүн салттуу оюндары, жарнамасыз.</p>
+    </div>
+    <div>
+      <h4 data-t="bilgi">Маалымат</h4>
+      <ul>
+        <li><a href="/?page=about" data-sayfa="about" data-t="hakkimizda">Биз жөнүндө</a></li>
+        <li><a href="/?page=privacy" data-sayfa="privacy" data-t="gizlilik">Купуялуулук</a></li>
+        <li><a href="/?page=terms" data-sayfa="terms" data-t="sartlar">Шарттар</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="takip">Бизге жазылыңыз</h4>
+      <p data-t="takipMetni">Жаңы оюндарды өткөрүп жибербөө үчүн бизге жазылыңыз.</p>
+      <div class="sosyal">
+        <a class="ig" href="https://www.instagram.com/vumatechnet/" target="_blank" rel="noopener">Instagram</a>
+        <a class="fb" href="https://www.facebook.com/vumatech" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div>
+      <h4 data-t="iletisim">Байланыш</h4>
+      <ul>
+        <li><a href="https://wa.me/996999101444" target="_blank" rel="noopener">WhatsApp +996 999 101 444</a></li>
+        <li><a class="site-mail" href="mailto:contact@vumatech.net">contact@vumatech.net</a></li>
+      </ul>
     </div>
   </div>
-
-  <div style='display:none !important; visibility:hidden !important; height:0 !important; overflow:hidden !important; position:absolute !important; left:-9999px !important;'>
-  
-  </div>
+  <div class="site-alt-son">© 2026 VuMaTech Game · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a></div>
 </footer>
 
-
-<!-- Uygulama -->
-<script src="/assets/sayac.js?v=1" defer></script>
-<script src="/assets/app.js?v=14.8" defer></script>
+<script src="/oyunlar/ortak.js?v=1"></script>
+<script src="/assets/site.js?v=1"></script>
 <script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
 </body>
 </html>

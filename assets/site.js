@@ -1,0 +1,112 @@
+/* game.vumatech.net ana sayfa: metinler ve bilgi sayfaları */
+(function () {
+  'use strict';
+
+  var WA = '<a href="https://wa.me/996999101444" target="_blank" rel="noopener">WhatsApp +996 999 101 444</a>';
+  function posta(adres) { return '<a href="mailto:' + adres + '">' + adres + '</a>'; }
+
+  var METIN = {
+    ky: {
+      sayfaBasligi: 'Түрк дүйнөсүнүн оюндары',
+      etiket: 'Жарнамасыз · Акысыз · Каттоосуз', baslik: 'Түрк дүйнөсүнүн оюндары',
+      altBaslik: 'Ата-бабаларыбыздын акыл жана чеберчилик оюндары, азыркы браузерде. Бир да жарнама жок.',
+      kokenKg: 'Кыргызстан', kokenTr: 'Түркия', oyna: 'Ойноо ▶', yakinda: 'Жакында',
+      toguzAd: 'Тогуз коргоол', toguzAciklama: 'Кыргыз элинин салттуу акыл оюну. Компьютерге каршы же эки киши.',
+      mangalaAd: 'Мангала', mangalaAciklama: 'Анадолунун салттуу таш оюну.',
+      dokuzAd: 'Тогуз таш', dokuzAciklama: 'Үч ташты катарга тизүү оюну.',
+      ordoAd: 'Ордо', ordoAciklama: 'Сака менен тегеректеги ашыктарды атып чыгаруу.',
+      kokboruAd: 'Көк бөрү', kokboruAciklama: 'Ат үстүндө улакты казанга жеткир.',
+      altHakkinda: 'Түрк дүйнөсүнүн салттуу оюндары, жарнамасыз.', bilgi: 'Маалымат',
+      hakkimizda: 'Биз жөнүндө', gizlilik: 'Купуялуулук', sartlar: 'Шарттар',
+      takip: 'Бизге жазылыңыз', takipMetni: 'Жаңы оюндарды өткөрүп жибербөө үчүн бизге жазылыңыз.',
+      iletisim: 'Байланыш', anaSayfaLink: 'Башкы бет', eposta: 'contact@vumatech.net',
+      about: '<h1>Биз жөнүндө</h1><p>VuMaTech Game түрк элдеринин салттуу оюндарын азыркы браузерге алып келет. Бардык оюндарды VuMaTech өзү иштеп чыгат: жарнама жок, каттоо жок, акы жок.</p><p>Ар бир оюн компьютерге каршы жана бир түзмөктө эки киши ойносо болот, кыргыз, орус, түрк жана англис тилдеринде иштейт.</p><p>Байланыш: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      privacy: '<h1>Купуялуулук</h1><p>Сайтта жарнама жана жарнамалык кукилер жок. Тилиңиз, темаңыз жана оюн жөндөөлөрүңүз браузериңизде гана сакталат.</p><p>Канча адам кирерин билүү үчүн өзүбүздүн жөнөкөй эсептегичибиз колдонулат; атыңыз же электрондук почтаңыз чогултулбайт.</p><p>Суроолор үчүн: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      terms: '<h1>Шарттар</h1><p>Оюндар акысыз жана жеке колдонуу үчүн. Оюндардын коду жана дизайны VuMaTech\'ке таандык. Салттуу оюндардын эрежелери элдин мурасы.</p><p>Сайт «бар болгону боюнча» берилет; биз аны ар дайым иштетүүгө аракет кылабыз.</p>'
+    },
+    ru: {
+      sayfaBasligi: 'Игры тюркского мира',
+      etiket: 'Без рекламы · Бесплатно · Без регистрации', baslik: 'Игры тюркского мира',
+      altBaslik: 'Логические игры и игры на ловкость наших предков, в современном браузере. Ни одной рекламы.',
+      kokenKg: 'Кыргызстан', kokenTr: 'Турция', oyna: 'Играть ▶', yakinda: 'Скоро',
+      toguzAd: 'Тогуз коргоол', toguzAciklama: 'Традиционная кыргызская логическая игра. Против компьютера или вдвоём.',
+      mangalaAd: 'Мангала', mangalaAciklama: 'Традиционная анатолийская игра с камнями.',
+      dokuzAd: 'Девять камней', dokuzAciklama: 'Игра, где нужно выстроить три камня в ряд.',
+      ordoAd: 'Ордо', ordoAciklama: 'Выбейте ашыки из круга битой-сакой.',
+      kokboruAd: 'Кок бору', kokboruAciklama: 'Доставьте улак в казан верхом на коне.',
+      altHakkinda: 'Традиционные игры тюркского мира, без рекламы.', bilgi: 'Информация',
+      hakkimizda: 'О нас', gizlilik: 'Конфиденциальность', sartlar: 'Условия',
+      takip: 'Подписывайтесь на нас', takipMetni: 'Подпишитесь, чтобы не пропустить новые игры.',
+      iletisim: 'Контакты', anaSayfaLink: 'Главная', eposta: 'contact@vumatech.net',
+      about: '<h1>О нас</h1><p>VuMaTech Game переносит традиционные игры тюркских народов в современный браузер. Все игры разработаны самой VuMaTech: без рекламы, без регистрации, бесплатно.</p><p>В каждую игру можно играть против компьютера или вдвоём на одном устройстве, на кыргызском, русском, турецком и английском.</p><p>Контакты: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      privacy: '<h1>Конфиденциальность</h1><p>На сайте нет рекламы и рекламных cookie. Язык, тема и настройки игр хранятся только в вашем браузере.</p><p>Для подсчёта посещений используется наш собственный простой счётчик; имя и e-mail не собираются.</p><p>Вопросы: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      terms: '<h1>Условия</h1><p>Игры бесплатны и предназначены для личного использования. Код и дизайн игр принадлежат VuMaTech; правила традиционных игр являются народным наследием.</p><p>Сайт предоставляется «как есть»; мы стараемся, чтобы он всегда работал.</p>'
+    },
+    tr: {
+      sayfaBasligi: 'Türk Dünyası Oyunları',
+      etiket: 'Reklamsız · Ücretsiz · Kayıt yok', baslik: 'Türk Dünyası Oyunları',
+      altBaslik: 'Atalarımızın akıl ve beceri oyunları, bugünün tarayıcısında. Tek bir reklam yok.',
+      kokenKg: 'Kırgızistan', kokenTr: 'Türkiye', oyna: 'Oyna ▶', yakinda: 'Yakında',
+      toguzAd: 'Toguz Korgool', toguzAciklama: 'Kırgızların geleneksel akıl oyunu. Bilgisayara karşı ya da iki kişi.',
+      mangalaAd: 'Mangala', mangalaAciklama: 'Anadolu\'nun geleneksel taş oyunu.',
+      dokuzAd: 'Dokuz Taş', dokuzAciklama: 'Üç taşı sıraya dizme oyunu.',
+      ordoAd: 'Ordo', ordoAciklama: 'Sakayla daireden aşıkları vurup çıkar.',
+      kokboruAd: 'Kök Börü', kokboruAciklama: 'At sırtında oğlağı kazana ulaştır.',
+      altHakkinda: 'Türk dünyasının geleneksel oyunları, reklamsız.', bilgi: 'Bilgi',
+      hakkimizda: 'Hakkımızda', gizlilik: 'Gizlilik', sartlar: 'Kullanım şartları',
+      takip: 'Bizi takip edin', takipMetni: 'Yeni oyunları kaçırmamak için bizi takip edin.',
+      iletisim: 'İletişim', anaSayfaLink: 'Ana sayfa', eposta: 'iletisim@vumatech.net',
+      about: '<h1>Hakkımızda</h1><p>VuMaTech Game, Türk halklarının geleneksel oyunlarını bugünün tarayıcısına taşır. Bütün oyunları VuMaTech kendisi geliştirir: reklam yok, kayıt yok, ücret yok.</p><p>Her oyun bilgisayara karşı ya da aynı cihazda iki kişi oynanabilir; Kırgızca, Rusça, Türkçe ve İngilizce çalışır.</p><p>İletişim: ' + WA + ', ' + posta('iletisim@vumatech.net') + '</p>',
+      privacy: '<h1>Gizlilik</h1><p>Sitede reklam ve reklam çerezi yoktur. Dil, tema ve oyun ayarlarınız yalnızca tarayıcınızda saklanır.</p><p>Ziyaret sayısını öğrenmek için kendi basit sayacımız kullanılır; adınız ya da e-posta adresiniz toplanmaz.</p><p>Sorularınız için: ' + WA + ', ' + posta('iletisim@vumatech.net') + '</p>',
+      terms: '<h1>Kullanım şartları</h1><p>Oyunlar ücretsizdir ve kişisel kullanım içindir. Oyunların kodu ve tasarımı VuMaTech\'e aittir; geleneksel oyunların kuralları halkın ortak mirasıdır.</p><p>Site "olduğu gibi" sunulur; her zaman çalışır durumda tutmaya özen gösteririz.</p>'
+    },
+    en: {
+      sayfaBasligi: 'Games of the Turkic World',
+      etiket: 'No ads · Free · No sign-up', baslik: 'Games of the Turkic World',
+      altBaslik: 'Strategy and skill games of our ancestors, in today\'s browser. Not a single ad.',
+      kokenKg: 'Kyrgyzstan', kokenTr: 'Türkiye', oyna: 'Play ▶', yakinda: 'Coming soon',
+      toguzAd: 'Toguz Korgool', toguzAciklama: 'The traditional Kyrgyz strategy game. Play the computer or a friend.',
+      mangalaAd: 'Mangala', mangalaAciklama: 'The traditional Anatolian stone game.',
+      dokuzAd: 'Nine Stones', dokuzAciklama: 'Line up three stones in a row.',
+      ordoAd: 'Ordo', ordoAciklama: 'Knock the knucklebones out of the circle with your saka.',
+      kokboruAd: 'Kok Boru', kokboruAciklama: 'Carry the goat to the goal on horseback.',
+      altHakkinda: 'Traditional games of the Turkic world, without ads.', bilgi: 'Info',
+      hakkimizda: 'About', gizlilik: 'Privacy', sartlar: 'Terms',
+      takip: 'Follow us', takipMetni: 'Follow us so you don\'t miss new games.',
+      iletisim: 'Contact', anaSayfaLink: 'Home', eposta: 'contact@vumatech.net',
+      about: '<h1>About</h1><p>VuMaTech Game brings the traditional games of the Turkic peoples to today\'s browser. Every game is made by VuMaTech itself: no ads, no sign-up, no fees.</p><p>Each game can be played against the computer or by two people on one device, in Kyrgyz, Russian, Turkish and English.</p><p>Contact: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      privacy: '<h1>Privacy</h1><p>The site has no ads and no advertising cookies. Your language, theme and game settings are stored only in your browser.</p><p>We use our own simple counter to see how many people visit; we do not collect your name or email address.</p><p>Questions: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      terms: '<h1>Terms</h1><p>The games are free for personal use. The code and design of the games belong to VuMaTech; the rules of traditional games are a shared heritage.</p><p>The site is provided "as is"; we do our best to keep it running.</p>'
+    }
+  };
+
+  var O = window.Ortak;
+  var SAYFALAR = ['about', 'privacy', 'terms'];
+
+  function aktifSayfa() {
+    var p = new URLSearchParams(location.search).get('page');
+    return SAYFALAR.indexOf(p) >= 0 ? p : '';
+  }
+
+  function goster() {
+    var p = aktifSayfa();
+    document.getElementById('anaSayfa').hidden = !!p;
+    document.getElementById('bilgiSayfa').hidden = !p;
+    if (p) document.getElementById('bilgiIcerik').innerHTML = O.t(p);
+    var m = document.querySelector('.site-mail');
+    if (m) { m.textContent = O.t('eposta'); m.href = 'mailto:' + O.t('eposta'); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-sayfa]');
+    if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    history.pushState(null, '', '/?page=' + a.getAttribute('data-sayfa'));
+    goster();
+    window.scrollTo(0, 0);
+  });
+  window.addEventListener('popstate', goster);
+
+  O.dilDegisince(goster);
+  O.kur(METIN);
+})();
