@@ -43,7 +43,7 @@
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
-  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body>
 <header class="oy-ust">
@@ -64,6 +64,7 @@
     <p data-t="altBaslik">Ата-бабаларыбыздын акыл жана чеберчилик оюндары, азыркы браузерде. Бир да жарнама жок.</p>
   </section>
 
+  <h2 class="bolum-baslik" data-t="bolumTurk">Түрк дүйнөсү</h2>
   <section class="oyunlar">
     <a class="oyun-kart" href="/oyunlar/toguz-korgool/">
       <span class="oyun-gorsel toguz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -111,6 +112,37 @@
       </span>
     </div>
   </section>
+
+  <h2 class="bolum-baslik" data-t="bolumKlasik">Дүйнөлүк классикалар</h2>
+  <section class="oyunlar">
+    <a class="oyun-kart" href="/oyunlar/satranc/">
+      <span class="oyun-gorsel satranc" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fbf7ef" stroke="#2a1f16" stroke-width="3" stroke-linejoin="round"><path d="M47 8h6v7h7v6h-7v9h-6v-9h-7v-6h7z"/><path d="M30 42c0-11 13-13 20-5 7-8 20-6 20 5 0 9-6 14-8 21H38c-2-7-8-12-8-21z"/><path d="M38 63h24l4 16H34z"/><path d="M27 79h46q4 0 4 4v6H23v-6q0-4 4-4z"/></g></svg></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🌍 <span data-t="kokenDunya">Бүткүл дүйнө</span> · <span data-t="cevrimiciEtiket">онлайн</span></span>
+        <b data-t="satrancAd">Шахмат</b>
+        <small data-t="satrancAciklama">Беш деңгээлдеги компьютерге каршы, эки киши же онлайн, убакыт менен.</small>
+        <span class="oyun-oyna" data-t="oyna">Ойноо</span>
+      </span>
+    </a>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel tavla" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🌍 <span data-t="kokenDunya">Бүткүл дүйнө</span></span>
+        <b data-t="tavlaAd">Нарды</b>
+        <small data-t="tavlaAciklama">Сөөк ыргытып, таштарды үйгө чогултуу.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
+    </div>
+    <div class="oyun-kart yakinda">
+      <span class="oyun-gorsel dama" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="oyun-govde">
+        <span class="oyun-koken">🌍 <span data-t="kokenDunya">Бүткүл дүйнө</span></span>
+        <b data-t="damaAd">Дама</b>
+        <small data-t="damaAciklama">Каршылаштын таштарын секирип алуу.</small>
+        <span class="oyun-yakinda" data-t="yakinda">Жакында</span>
+      </span>
+    </div>
+  </section>
 </main>
 
 <main class="oy-sayfa bilgi-sayfa" id="bilgiSayfa" hidden>
@@ -152,7 +184,7 @@
 </footer>
 
 <script src="/oyunlar/ortak.js?v=1"></script>
-<script src="/assets/site.js?v=1"></script>
+<script src="/assets/site.js?v=2"></script>
 <script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
 </body>
 </html>

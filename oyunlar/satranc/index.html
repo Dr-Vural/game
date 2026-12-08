@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#3f2a1a">
+  <title>Шахмат | VuMaTech Game</title>
+  <meta name="description" content="Шахмат: компьютерге каршы (5 деңгээл), бир түзмөктө эки киши же онлайн чыныгы адам менен. Жарнамасыз. Satranç: bilgisayara karşı, iki kişi ya da çevrim içi, reklamsız ve ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VuMaTech Game">
+  <meta property="og:title" content="Шахмат | VuMaTech Game">
+  <meta property="og:description" content="Компьютерге каршы, эки киши же онлайн. Жарнамасыз, акысыз.">
+  <meta property="og:url" content="https://game.vumatech.net/oyunlar/satranc/">
+  <link rel="canonical" href="https://game.vumatech.net/oyunlar/satranc/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('vmt-tema');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
+  <link rel="stylesheet" href="/oyunlar/toguz-korgool/stil.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <select id="dil" aria-label="Тил">
+      <option value="ky">KY</option><option value="ru">RU</option><option value="tr">TR</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Тема">◐</button>
+  </div>
+</header>
+
+<main class="oy-sayfa">
+  <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Дүйнөлүк классикалар</span></nav>
+  <h1 data-t="baslik">Шахмат</h1>
+  <p class="oy-alt" data-t="altBaslik">Компьютерге каршы, эки киши же онлайн. Жарнамасыз.</p>
+
+  <section class="tk-ayar">
+    <label><span data-t="mod">Оюн түрү</span>
+      <select id="mod">
+        <option value="ai" data-t="modAi">Компьютерге каршы</option>
+        <option value="iki" data-t="modIki">Эки киши</option>
+        <option value="cevrimici" data-t="modCevrimici">Онлайн</option>
+      </select>
+    </label>
+    <label id="seviyeKutu"><span data-t="seviye">Деңгээл</span>
+      <select id="seviye">
+        <option value="1" data-t="s1">1</option>
+        <option value="2" data-t="s2">2</option>
+        <option value="3" data-t="s3" selected>3</option>
+        <option value="4" data-t="s4">4</option>
+        <option value="5" data-t="s5">5</option>
+      </select>
+    </label>
+    <label id="renkKutu"><span data-t="renk">Түс</span>
+      <select id="renk">
+        <option value="1" data-t="renkBeyaz">Ак</option>
+        <option value="-1" data-t="renkSiyah">Кара</option>
+        <option value="0" data-t="renkRastgele">Кокустан</option>
+      </select>
+    </label>
+    <label id="tempoKutu"><span data-t="tempo">Убакыт</span>
+      <select id="tempo">
+        <option value="0" data-t="tempoYok">Убакытсыз</option>
+        <option value="1+0">1 + 0</option>
+        <option value="3+2">3 + 2</option>
+        <option value="5+0">5 + 0</option>
+        <option value="10+0" selected>10 + 0</option>
+        <option value="15+10">15 + 10</option>
+        <option value="30+0">30 + 0</option>
+      </select>
+    </label>
+    <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
+    <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
+  </section>
+
+  <section class="cv-panel" id="cevrimici" hidden></section>
+
+  <section class="st-alan">
+    <div class="st-sol">
+      <div class="st-oyuncu" id="oyuncuUst">
+        <span class="tk-sira" id="siraUst"></span>
+        <b class="st-ad" id="adUst"></b>
+        <span class="st-alinan" id="alinanUst"></span>
+        <span class="st-saat" id="saatUst" hidden></span>
+      </div>
+      <div class="st-tahta-kap">
+        <div class="st-tahta" id="tahta" role="grid" aria-label="Шахмат тактасы"></div>
+        <div class="st-terfi" id="terfi" hidden></div>
+      </div>
+      <div class="st-oyuncu" id="oyuncuAlt">
+        <span class="tk-sira" id="siraAlt"></span>
+        <b class="st-ad" id="adAlt"></b>
+        <span class="st-alinan" id="alinanAlt"></span>
+        <span class="st-saat" id="saatAlt" hidden></span>
+      </div>
+      <p class="tk-durum" id="durum" aria-live="polite"></p>
+    </div>
+
+    <aside class="st-yan">
+      <div class="st-araclar">
+        <button class="oy-dugme" id="geriAl" data-t="geriAl">Артка</button>
+        <button class="oy-dugme" id="ipucu" data-t="ipucu">Кеңеш</button>
+        <button class="oy-dugme" id="cevir" data-t="cevir">Тактаны буруу</button>
+      </div>
+      <div class="st-hamleler" id="hamleler"></div>
+      <div class="st-gezinti">
+        <button class="oy-dugme" data-git="bas" aria-label="|&lt;">⏮</button>
+        <button class="oy-dugme" data-git="geri" aria-label="&lt;">◀</button>
+        <button class="oy-dugme" data-git="ileri" aria-label="&gt;">▶</button>
+        <button class="oy-dugme" data-git="son" aria-label="&gt;|">⏭</button>
+      </div>
+      <button class="oy-dugme st-pgn" id="pgn" data-t="pgn">PGN көчүрүү</button>
+    </aside>
+  </section>
+
+  <section class="oy-kart" id="kurallar" hidden>
+    <h2 data-t="kurallar">Эрежелер</h2>
+    <div id="kuralMetni"></div>
+  </section>
+</main>
+
+<footer class="oy-alt-bilgi">
+  © 2026 VuMaTech Game · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+</footer>
+
+<script src="kurallar.js?v=1"></script>
+<script src="/oyunlar/ortak.js?v=1"></script>
+<script src="/oyunlar/cevrimici.js?v=2"></script>
+<script src="oyun.js?v=1"></script>
+<script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
+</body>
+</html>

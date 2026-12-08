@@ -2,9 +2,13 @@
 // Cloudflare Worker + Durable Objects. Hamleler sunucuda kurala göre doğrulanır.
 
 import { DurableObject } from 'cloudflare:workers';
+import '../oyunlar/satranc/kurallar.js';
+
+const SK = globalThis.SatrancKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc'];
+const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
 
@@ -87,7 +91,45 @@ const MANGALA = {
   kazanan(d) { return d.c[6] === d.c[13] ? -1 : (d.c[6] > d.c[13] ? 0 : 1); }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA };
+// Satranç: kurallar istemciyle aynı dosyadan (oyunlar/satranc/kurallar.js) gelir.
+// durum.sira koltuk numarasıdır; durum.beyaz beyaz taşları alan koltuk.
+function satrancTahta(d) {
+  const t = SK.fenOku(SK.BASLANGIC);
+  for (const m of d.hamleler) SK.yap(t, m);
+  return t;
+}
+const SATRANC = {
+  baslangic() { return { hamleler: [], sira: 0, beyaz: 0, bitti: false }; },
+  yasal(d, i) {
+    if (!Number.isInteger(i) || d.hamleler.length > 1200) return false;
+    return SK.yasalHamleler(satrancTahta(d)).includes(i);
+  },
+  oyna(d, i) {
+    const t = satrancTahta(d);
+    SK.yap(t, i);
+    d.hamleler.push(i);
+    const s = SK.sonuc(t);
+    if (s) { d.bitti = true; d.son = s; } else d.sira = 1 - d.sira;
+  },
+  kazanan(d) {
+    if (!d.son || !d.son.kazanan) return -1;
+    return d.son.kazanan === 1 ? d.beyaz : 1 - d.beyaz;
+  },
+  // Süre bitince: rakibin mat edecek taşı yoksa berabere
+  matYeterli(d, koltuk) {
+    const t = satrancTahta(d), renk = koltuk === d.beyaz ? 1 : -1, l = [];
+    for (let q = 0; q < 64; q++) { const x = t.b[q] * renk; if (x > 0 && x !== 6) l.push(x); }
+    return !(l.length === 0 || (l.length === 1 && (l[0] === 2 || l[0] === 3)));
+  }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC };
+
+function tempoCoz(v) {
+  if (!TEMPOLAR.includes(v) || v === '0') return null;
+  const [dk, sn] = v.split('+').map(Number);
+  return { sure: dk * 60000, ek: sn * 1000 };
+}
 
 /* ---------------- Yardımcılar ---------------- */
 
@@ -149,6 +191,7 @@ export class Oda extends DurableObject {
       const oyun = url.searchParams.get('oyun');
       if (!this.kayit) {
         this.kayit = { oyun, kod: url.searchParams.get('kod'), oyuncular: [null, null], durum: null, hamleNo: 0, olusma: Date.now(), rovans: [false, false] };
+        if (oyun === 'satranc') this.kayit.tempo = tempoCoz(url.searchParams.get('tempo') || '10+0');
         await this.kaydet();
       }
       return new Response('ok');
@@ -171,7 +214,7 @@ export class Oda extends DurableObject {
       this.kayit.oyuncular[koltuk].av = av;
     }
     if (!this.kayit.durum && this.kayit.oyuncular[0] && this.kayit.oyuncular[1]) {
-      this.kayit.durum = KURALLAR[this.kayit.oyun].baslangic();
+      this.kayit.durum = this.yeniDurum(0);
       this.kayit.hamleNo = 0;
     }
     await this.kaydet();
@@ -187,6 +230,15 @@ export class Oda extends DurableObject {
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
+  yeniDurum(sira) {
+    const k = this.kayit, d = KURALLAR[k.oyun].baslangic();
+    d.sira = sira;
+    if ('beyaz' in d) d.beyaz = sira;
+    if (k.tempo) { d.saat = [k.tempo.sure, k.tempo.sure]; d.sonZaman = Date.now(); }
+    k.teklif = null;
+    return d;
+  }
+
   bagliMi(koltuk) { return this.ctx.getWebSockets('k' + koltuk).length > 0; }
 
   odaMesaji(koltuk, ekstra) {
@@ -194,7 +246,8 @@ export class Oda extends DurableObject {
     return {
       tip: 'oda', oyun: k.oyun, kod: k.kod, koltuk,
       oyuncular: k.oyuncular.map((o, i) => (o ? { ad: o.ad, av: o.av || 0, bagli: this.bagliMi(i) } : null)),
-      durum: k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null, ...ekstra
+      durum: k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null,
+      teklif: k.teklif ?? null, tempo: k.tempo || null, simdi: Date.now(), ...ekstra
     };
   }
 
@@ -218,9 +271,21 @@ export class Oda extends DurableObject {
         ws.send(JSON.stringify(this.odaMesaji(koltuk, { tip: 'oda', hata: 'gecersiz-hamle' })));
         return;
       }
+      // Satranç saati: her iki tarafın ilk hamlesi süreden düşmez
+      if (d.saat) {
+        const simdi = Date.now();
+        if (d.hamleler.length >= 2) {
+          d.saat[koltuk] -= simdi - d.sonZaman;
+          if (d.saat[koltuk] <= 0) { await this.sureBitti(koltuk); return; }
+          d.saat[koltuk] += k.tempo.ek;
+        }
+        d.sonZaman = simdi;
+      }
       KURALLAR[k.oyun].oyna(d, m.i);
       k.hamleNo++;
+      if (k.teklif != null && k.teklif !== koltuk) k.teklif = null; // hamle yapmak teklifi reddetmektir
       if (d.bitti) k.sonuc = { kazanan: KURALLAR[k.oyun].kazanan(d), neden: 'oyun' };
+      else if (d.saat && d.hamleler.length >= 2) await this.ctx.storage.setAlarm(Date.now() + d.saat[d.sira] + 100);
       await this.kaydet();
       this.yayinla({ tip: 'hamle', i: m.i, oynayan: koltuk });
     } else if (m.tip === 'teslim') {
@@ -235,13 +300,21 @@ export class Oda extends DurableObject {
       if (k.rovans[0] && k.rovans[1]) {
         // Rövanşta ilk hamle sırası el değiştirir
         k.baslayan = 1 - (k.baslayan || 0);
-        k.durum = KURALLAR[k.oyun].baslangic();
-        k.durum.sira = k.baslayan;
+        k.durum = this.yeniDurum(k.baslayan);
         k.hamleNo = 0; k.rovans = [false, false]; k.sonuc = null;
         await this.kaydet();
         this.yayinla({ tip: 'oda', yeniOyun: true });
         return;
       }
+      await this.kaydet();
+      this.yayinla({ tip: 'oda' });
+    } else if (m.tip === 'beraberlik') {
+      if (!k.durum || k.durum.bitti || k.teklif === koltuk) return;
+      if (k.teklif === 1 - koltuk) {
+        k.durum.bitti = true;
+        k.sonuc = { kazanan: -1, neden: 'anlasma' };
+        k.teklif = null;
+      } else k.teklif = koltuk;
       await this.kaydet();
       this.yayinla({ tip: 'oda' });
     } else if (m.tip === 'sohbet') {
@@ -250,6 +323,24 @@ export class Oda extends DurableObject {
     } else if (m.tip === 'ping') {
       ws.send('{"tip":"pong"}');
     }
+  }
+
+  async sureBitti(koltuk) {
+    const k = this.kayit, d = k.durum;
+    d.saat[koltuk] = 0;
+    d.bitti = true;
+    const rakipYeter = KURALLAR[k.oyun].matYeterli ? KURALLAR[k.oyun].matYeterli(d, 1 - koltuk) : true;
+    k.sonuc = { kazanan: rakipYeter ? 1 - koltuk : -1, neden: 'sure' };
+    await this.kaydet();
+    this.yayinla({ tip: 'oda' });
+  }
+
+  async alarm() {
+    const k = this.kayit;
+    if (!k || !k.durum || k.durum.bitti || !k.durum.saat || k.durum.hamleler.length < 2) return;
+    const d = k.durum, kalan = d.saat[d.sira] - (Date.now() - d.sonZaman);
+    if (kalan > 0) { await this.ctx.storage.setAlarm(Date.now() + kalan + 100); return; }
+    await this.sureBitti(d.sira);
   }
 
   async webSocketClose() { this.yayinla({ tip: 'oda' }); }
@@ -279,7 +370,7 @@ export class Lobi extends DurableObject {
     if (bekleyen) {
       const kod = yeniKod();
       const oda = this.env.ODA.get(this.env.ODA.idFromName(kod));
-      await oda.fetch(`https://oda/kur?oyun=${oyun}&kod=${kod}`);
+      await oda.fetch(`https://oda/kur?oyun=${oyun}&kod=${kod}&tempo=${encodeURIComponent(url.searchParams.get('tempo') || '')}`);
       for (const ws of [bekleyen, sunucu]) {
         const a = ws.deserializeAttachment() || {};
         ws.serializeAttachment({ ...a, eslesti: true });
@@ -309,9 +400,11 @@ export default {
     if (parca[0] === 'oda' && parca.length === 1 && istek.method === 'POST') {
       const oyun = url.searchParams.get('oyun');
       if (!OYUNLAR.includes(oyun)) return json(istek, { hata: 'oyun' }, 400);
+      const tempo = url.searchParams.get('tempo') || '';
+      if (oyun === 'satranc' && !TEMPOLAR.includes(tempo)) return json(istek, { hata: 'tempo' }, 400);
       const kod = yeniKod();
       const oda = env.ODA.get(env.ODA.idFromName(kod));
-      await oda.fetch(`https://oda/kur?oyun=${oyun}&kod=${kod}`);
+      await oda.fetch(`https://oda/kur?oyun=${oyun}&kod=${kod}&tempo=${encodeURIComponent(tempo)}`);
       return json(istek, { kod });
     }
 
@@ -327,7 +420,13 @@ export default {
     if (parca[0] === 'eslestir' && parca.length === 2) {
       const oyun = parca[1];
       if (!OYUNLAR.includes(oyun)) return new Response('Geçersiz oyun', { status: 400 });
-      const lobi = env.LOBI.get(env.LOBI.idFromName(oyun));
+      let lobiAdi = oyun;
+      if (oyun === 'satranc') {
+        const tempo = url.searchParams.get('tempo') || '10+0';
+        if (!TEMPOLAR.includes(tempo)) return new Response('Geçersiz süre', { status: 400 });
+        lobiAdi = oyun + ':' + tempo;
+      }
+      const lobi = env.LOBI.get(env.LOBI.idFromName(lobiAdi));
       const u = new URL(istek.url);
       u.searchParams.set('oyun', oyun);
       return lobi.fetch(new Request(u, istek));

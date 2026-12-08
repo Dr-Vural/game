@@ -14,6 +14,7 @@
       cvRakipBekleniyor: 'Каршылаш күтүлүүдө...', cvBaglaniyor: 'Туташууда...', cvKoptu: 'Байланыш үзүлдү, кайра туташууда...',
       cvRakipKoptu: 'Каршылаштын байланышы үзүлдү.', cvTeslim: 'Багынуу', cvRovans: 'Реванш', cvRovansBekle: 'Каршылаштын жообу күтүлүүдө...',
       cvAyril: 'Бөлмөдөн чыгуу', cvTeslimOldu: '{ad} багынды.', cvSiraRakipte: '{ad} жүрөт...', cvHata: 'Бөлмө табылган жок же толгон.',
+      cvBeraberlik: 'Тең чыгууну сунуштоо', cvBeraberlikKabul: 'Тең чыгууга макул болуу', cvBeraberlikGitti: 'Тең чыгуу сунушталды...', cvRakipTeklif: 'Каршылаш тең чыгууну сунуштап жатат.',
       cvBos: 'Атыңызды жазыңыз.'
     },
     ru: {
@@ -23,6 +24,7 @@
       cvRakipBekleniyor: 'Ждём соперника...', cvBaglaniyor: 'Подключение...', cvKoptu: 'Связь прервалась, переподключаемся...',
       cvRakipKoptu: 'Соперник отключился.', cvTeslim: 'Сдаться', cvRovans: 'Реванш', cvRovansBekle: 'Ждём ответа соперника...',
       cvAyril: 'Выйти из комнаты', cvTeslimOldu: '{ad} сдался.', cvSiraRakipte: 'Ходит {ad}...', cvHata: 'Комната не найдена или заполнена.',
+      cvBeraberlik: 'Предложить ничью', cvBeraberlikKabul: 'Принять ничью', cvBeraberlikGitti: 'Ничья предложена...', cvRakipTeklif: 'Соперник предлагает ничью.',
       cvBos: 'Введите имя.'
     },
     tr: {
@@ -32,6 +34,7 @@
       cvRakipBekleniyor: 'Rakip bekleniyor...', cvBaglaniyor: 'Bağlanıyor...', cvKoptu: 'Bağlantı koptu, yeniden bağlanıyor...',
       cvRakipKoptu: 'Rakibin bağlantısı koptu.', cvTeslim: 'Teslim ol', cvRovans: 'Rövanş', cvRovansBekle: 'Rakibin yanıtı bekleniyor...',
       cvAyril: 'Odadan çık', cvTeslimOldu: '{ad} teslim oldu.', cvSiraRakipte: 'Sıra {ad} oyuncusunda...', cvHata: 'Oda bulunamadı ya da dolu.',
+      cvBeraberlik: 'Beraberlik teklif et', cvBeraberlikKabul: 'Beraberliği kabul et', cvBeraberlikGitti: 'Beraberlik teklif edildi...', cvRakipTeklif: 'Rakip beraberlik teklif ediyor.',
       cvBos: 'Adını yaz.'
     },
     en: {
@@ -41,6 +44,7 @@
       cvRakipBekleniyor: 'Waiting for an opponent...', cvBaglaniyor: 'Connecting...', cvKoptu: 'Connection lost, reconnecting...',
       cvRakipKoptu: 'Your opponent disconnected.', cvTeslim: 'Resign', cvRovans: 'Rematch', cvRovansBekle: 'Waiting for your opponent...',
       cvAyril: 'Leave room', cvTeslimOldu: '{ad} resigned.', cvSiraRakipte: '{ad} to move...', cvHata: 'Room not found or full.',
+      cvBeraberlik: 'Offer a draw', cvBeraberlikKabul: 'Accept the draw', cvBeraberlikGitti: 'Draw offered...', cvRakipTeklif: 'Your opponent offers a draw.',
       cvBos: 'Enter your name.'
     }
   };
@@ -71,7 +75,7 @@
 
     // ayar: { oyun, O, panel (eleman), mesaj: function(m) }
     kur: function (ayar) {
-      this.oyun = ayar.oyun; this.O = ayar.O; this.panel = ayar.panel; this.mesajFn = ayar.mesaj;
+      this.oyun = ayar.oyun; this.O = ayar.O; this.ekParam = ayar.ekParam || function () { return ''; }; this.beraberlik = !!ayar.beraberlik; this.panel = ayar.panel; this.mesajFn = ayar.mesaj;
       var self = this;
       this.panel.addEventListener('click', function (e) {
         var b = e.target.closest('[data-cv]');
@@ -82,6 +86,7 @@
         else if (is === 'katil') self.katil(self.panel.querySelector('#cvKod').value);
         else if (is === 'iptal' || is === 'ayril') self.ayril();
         else if (is === 'teslim') self.gonder({ tip: 'teslim' });
+        else if (is === 'beraberlik') self.gonder({ tip: 'beraberlik' });
         else if (is === 'rovans') { self.rovansIstendi = true; self.gonder({ tip: 'rovans' }); self.ciz(); }
         else if (is === 'av') {
           try { localStorage.setItem('vmt-oyuncu-avatar', b.getAttribute('data-av')); } catch (er) {}
@@ -94,6 +99,14 @@
         }
       });
       this.O.dilDegisince(function () { self.ciz(); });
+    },
+
+    beraberlikDugmesi: function (s) {
+      if (!this.beraberlik) return '';
+      var t = this.O.t.bind(this.O);
+      if (s.teklif === s.koltuk) return '<span class="cv-kod-kucuk">' + t('cvBeraberlikGitti') + '</span>';
+      return '<button class="oy-dugme' + (s.teklif === 1 - s.koltuk ? ' ana' : '') + '" data-cv="beraberlik">' +
+        t(s.teklif === 1 - s.koltuk ? 'cvBeraberlikKabul' : 'cvBeraberlik') + '</button>';
     },
 
     davetKodu: function () {
@@ -140,10 +153,11 @@
           h = '<div class="cv-satir">' +
             (bitti
               ? (this.rovansIstendi ? '<span>' + t('cvRovansBekle') + '</span>' : '<button class="oy-dugme ana" data-cv="rovans">' + t('cvRovans') + '</button>')
-              : '<button class="oy-dugme" data-cv="teslim">' + t('cvTeslim') + '</button>') +
+              : '<button class="oy-dugme" data-cv="teslim">' + t('cvTeslim') + '</button>' + this.beraberlikDugmesi(s)) +
             '<button class="oy-dugme" data-cv="ayril">' + t('cvAyril') + '</button>' +
             '<span class="cv-kod-kucuk">' + this.kod + '</span></div>';
           if (!rakip.bagli && !bitti) h += '<div class="cv-satir cv-uyari">' + t('cvRakipKoptu') + '</div>';
+          if (this.beraberlik && !bitti && s.teklif === 1 - s.koltuk) h += '<div class="cv-satir cv-uyari">' + t('cvRakipTeklif') + '</div>';
         }
       }
       this.panel.innerHTML = '<h3>' + t('cvBaslik') + '</h3>' + h + '<p class="cv-bilgi"></p>';
@@ -153,7 +167,7 @@
       var ad = this.adAl(); if (!ad) return;
       var self = this;
       this.aktif = true; this.ciz();
-      var ws = new WebSocket(SUNUCU.replace(/^http/, 'ws') + '/eslestir/' + this.oyun + '?id=' + kimlik() + '&ad=' + encodeURIComponent(ad));
+      var ws = new WebSocket(SUNUCU.replace(/^http/, 'ws') + '/eslestir/' + this.oyun + '?id=' + kimlik() + '&ad=' + encodeURIComponent(ad) + this.ekParam());
       this.lobi = ws;
       ws.onmessage = function (e) {
         var m = JSON.parse(e.data);
@@ -166,7 +180,7 @@
     odaKur: function () {
       var ad = this.adAl(); if (!ad) return;
       var self = this;
-      fetch(SUNUCU + '/oda?oyun=' + this.oyun, { method: 'POST' })
+      fetch(SUNUCU + '/oda?oyun=' + this.oyun + this.ekParam(), { method: 'POST' })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j.kod) self.odayaGir(j.kod); })
         .catch(function () { self.bilgi(self.O.t('cvHata')); });
