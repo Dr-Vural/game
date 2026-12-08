@@ -4,12 +4,14 @@
 import { DurableObject } from 'cloudflare:workers';
 import '../oyunlar/satranc/kurallar.js';
 import '../oyunlar/tavla/kurallar.js';
+import '../oyunlar/dama/kurallar.js';
 
 const SK = globalThis.SatrancKural;
 const TK = globalThis.TavlaKural;
+const DK = globalThis.DamaKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -134,7 +136,15 @@ const TAVLA = {
   kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA };
+// Türk daması: hamle, kareler dizisi (yol) olarak gelir.
+const DAMA = {
+  baslangic() { return DK.baslangic(); },
+  yasal(d, yol) { return Array.isArray(yol) && yol.length >= 2 && yol.length <= 20 && yol.every(Number.isInteger) && !!DK.bul(d, yol); },
+  oyna(d, yol) { DK.oyna(d, yol); },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;
