@@ -5,13 +5,15 @@ import { DurableObject } from 'cloudflare:workers';
 import '../oyunlar/satranc/kurallar.js';
 import '../oyunlar/tavla/kurallar.js';
 import '../oyunlar/dama/kurallar.js';
+import '../oyunlar/dokuz-tas/kurallar.js';
 
 const SK = globalThis.SatrancKural;
 const TK = globalThis.TavlaKural;
 const DK = globalThis.DamaKural;
+const DTK = globalThis.DokuzKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -144,7 +146,15 @@ const DAMA = {
   kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA };
+// Dokuz Taş: hamle { f: kaynak (-1 elden), t: hedef, al: alınan taş (-1 yok) }.
+const DOKUZ = {
+  baslangic() { return DTK.baslangic(); },
+  yasal(d, h) { return !!h && typeof h === 'object' && Number.isInteger(h.f) && Number.isInteger(h.t) && Number.isInteger(h.al) && !!DTK.bul(d, h); },
+  oyna(d, h) { DTK.oyna(d, { f: h.f, t: h.t, al: h.al }); },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;

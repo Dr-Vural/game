@@ -1,0 +1,48 @@
+/* Dokuz Taş sayfası */
+.dt-alan { width: min(560px, max(300px, calc(100vh - 260px)), 100%); margin: 0 auto; }
+.dt-oyuncu { display: flex; align-items: center; gap: 10px; padding: 8px 4px; font-weight: 800; }
+.dt-skor { margin-left: auto; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 3px 12px; font-weight: 900; font-size: 18px; min-width: 40px; text-align: center; }
+.dt-el { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; color: var(--soluk); font-size: 12px; font-weight: 700; }
+.dt-el i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.dt-el i.r0 { background: #f7efdc; }
+.dt-el i.r1 { background: #2b2420; }
+.dt-el i.alindi { opacity: .25; }
+
+.dt-tahta {
+  --cerceve: #3d2a1a; --zemin: #d8b777; --hat: #4a2f17;
+  aspect-ratio: 1; width: 100%; border-radius: 14px; border: 12px solid var(--cerceve);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .18), transparent 60%),
+    repeating-linear-gradient(8deg, rgba(90, 50, 15, .06) 0 3px, transparent 3px 11px),
+    var(--zemin);
+  box-shadow: inset 0 0 22px rgba(60, 30, 5, .3), var(--golge);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+[data-theme="dark"] .dt-tahta { --zemin: #c4a265; --cerceve: #2a1c10; }
+.dt-tahta svg { display: block; width: 100%; height: 100%; }
+.dt-cizgi { stroke: var(--hat); stroke-width: 7; fill: none; stroke-linecap: round; }
+.dt-nokta { fill: var(--hat); }
+.dt-alan-tik { fill: transparent; cursor: default; }
+.dt-alan-tik.tik { cursor: pointer; }
+.dt-hedef { fill: rgba(22, 120, 74, .75); pointer-events: none; }
+.dt-son { fill: none; stroke: #f59e0b; stroke-width: 5; pointer-events: none; }
+.dt-alindi { fill: none; stroke: rgba(160, 30, 30, .6); stroke-width: 4; stroke-dasharray: 8 7; pointer-events: none; }
+.dt-dizi { stroke: rgba(234, 179, 8, .85); stroke-width: 14; stroke-linecap: round; fill: none; pointer-events: none; }
+
+.dt-tas { pointer-events: none; transition: transform .12s ease; }
+.dt-tas.r0 circle.g { fill: url(#dtBeyaz); }
+.dt-tas.r1 circle.g { fill: url(#dtSiyah); }
+.dt-tas circle.h { fill: none; stroke: rgba(0, 0, 0, .14); stroke-width: 2.5; }
+.dt-tas.r1 circle.h { stroke: rgba(255, 255, 255, .16); }
+.dt-tas.kaynak circle.c { fill: none; stroke: #fbbf24; stroke-width: 6; }
+.dt-tas.secili circle.c { fill: none; stroke: #16a34a; stroke-width: 7; }
+.dt-tas.alinir circle.c { fill: none; stroke: #dc2626; stroke-width: 7; stroke-dasharray: 10 6; }
+.dt-tas.gecici { opacity: .8; }
+
+.dt-dugmeler { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.oy-dugme:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  .dt-tahta { border-width: 6px; }
+}

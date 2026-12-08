@@ -1,0 +1,107 @@
+/* Dokuz Taş: Kazakça, Özbekçe, Azerbaycanca ve Türkmence metinler */
+(window.EkMetin = window.EkMetin || []).push({
+  "kk": {
+    "sayfaBasligi": "Тоғыз тас",
+    "baslik": "Тоғыз тас",
+    "klasikler": "Түркі әлемінің ойындары",
+    "altBaslik": "Компьютерге қарсы, бір құрылғыда екі адам немесе онлайн нағыз қарсыласпен. Жарнамасыз және тегін.",
+    "renk": "Түс",
+    "beyaz": "Ақ",
+    "siyah": "Қара",
+    "elde": "қолда {n}",
+    "siraKoy": "Сіздің кезегіңіз: бос нүктеге тас қойыңыз.",
+    "siraOyna": "Сіздің кезегіңіз: тасты таңдап, қасындағы бос нүктені басыңыз.",
+    "siraUc": "Үш тасыңыз қалды: тасты кез келген бос нүктеге ұшыра аласыз.",
+    "alSec": "Үш тасты қатарға тіздіңіз! Қарсыластың алынатын тасын таңдаңыз.",
+    "kazandi": "{ad} жеңді!",
+    "kapali": "{ad} жеңді: қарсылас жүре алмайды.",
+    "sessiz": "Тең: 50 жүріс бойы тас алынбады.",
+    "tekrar": "Тең: позиция үш рет қайталанды.",
+    "beraberlik": "Тең ойын.",
+    "kural": [
+      "Әр ойыншының 9 тасы бар. Тақтада үш шаршы және оларды байланыстыратын сызықтарда 24 нүкте бар. Алғашқы жүрісті ақ жасайды.",
+      "Алдымен тастар кезекпен бос нүктелерге қойылады. Барлық тас қойылған соң тас сызық бойымен қасындағы бос нүктеге жылжытылады.",
+      "Бір сызықта үш тасыңызды қатар тізсеңіз, қарсыластың бір тасын аласыз. Қарсыластың үштігіндегі тастарды оның басқа тасы қалмаса ғана алуға болады.",
+      "Үш тасы қалған ойыншы тастарын кез келген бос нүктеге ұшыра алады.",
+      "Тасы екеуге түскен немесе жүре алмай қалған ойыншы ұтылады. Жылжыту кезеңінде 50 жүріс бойы тас алынбаса немесе позиция үш рет қайталанса, ойын тең аяқталады."
+    ]
+  },
+  "uz": {
+    "sayfaBasligi": "Toʻqqiz tosh",
+    "baslik": "Toʻqqiz tosh",
+    "klasikler": "Turkiy dunyo oʻyinlari",
+    "altBaslik": "Kompyuterga qarshi, bitta qurilmada ikki kishi yoki onlayn haqiqiy raqib bilan. Reklamasiz va bepul.",
+    "renk": "Rang",
+    "beyaz": "Oq",
+    "siyah": "Qora",
+    "elde": "qoʻlda {n}",
+    "siraKoy": "Navbat sizda: boʻsh nuqtaga tosh qoʻying.",
+    "siraOyna": "Navbat sizda: toshni tanlang, soʻng yonidagi boʻsh nuqtaga bosing.",
+    "siraUc": "Uchta toshingiz qoldi: toshni istalgan boʻsh nuqtaga uchirishingiz mumkin.",
+    "alSec": "Uchta toshni qatorga terdingiz! Raqibning olinadigan toshini tanlang.",
+    "kazandi": "{ad} gʻalaba qozondi!",
+    "kapali": "{ad} gʻalaba qozondi: raqib yura olmaydi.",
+    "sessiz": "Durang: 50 yurish davomida tosh olinmadi.",
+    "tekrar": "Durang: holat uch marta takrorlandi.",
+    "beraberlik": "Durang.",
+    "kural": [
+      "Har bir oʻyinchining 9 ta toshi bor. Taxtada uchta kvadrat va ularni bogʻlovchi chiziqlarda 24 ta nuqta bor. Birinchi yurishni oq qiladi.",
+      "Avval toshlar navbat bilan boʻsh nuqtalarga qoʻyiladi. Barcha toshlar qoʻyilgach, tosh chiziq boʻylab yonidagi boʻsh nuqtaga suriladi.",
+      "Bir chiziqda uchta toshingizni qatorga tersangiz, raqibning bitta toshini olasiz. Raqib uchligidagi toshlarni faqat uning boshqa toshi qolmasa olish mumkin.",
+      "Uchta toshi qolgan oʻyinchi toshlarini istalgan boʻsh nuqtaga uchira oladi.",
+      "Toshi ikkitaga tushgan yoki yura olmay qolgan oʻyinchi yutqazadi. Surish davrida 50 yurish davomida tosh olinmasa yoki holat uch marta takrorlansa, oʻyin durang tugaydi."
+    ]
+  },
+  "az": {
+    "sayfaBasligi": "Doqquz daş",
+    "baslik": "Doqquz daş",
+    "klasikler": "Türk dünyasının oyunları",
+    "altBaslik": "Kompüterə qarşı, eyni cihazda iki nəfər və ya onlayn real rəqiblə. Reklamsız və pulsuz.",
+    "renk": "Rəng",
+    "beyaz": "Ağ",
+    "siyah": "Qara",
+    "elde": "əldə {n}",
+    "siraKoy": "Növbə səndədir: boş nöqtəyə daş qoy.",
+    "siraOyna": "Növbə səndədir: bir daş seç, sonra qonşu boş nöqtəyə toxun.",
+    "siraUc": "Üç daşın qaldı: daşını istədiyin boş nöqtəyə uçura bilərsən.",
+    "alSec": "Üç daşı düzdün! Rəqibin götürüləcək daşını seç.",
+    "kazandi": "{ad} qalib gəldi!",
+    "kapali": "{ad} qalib gəldi: rəqib gediş edə bilmir.",
+    "sessiz": "Heç-heçə: 50 gediş ərzində daş götürülmədi.",
+    "tekrar": "Heç-heçə: mövqe üç dəfə təkrarlandı.",
+    "beraberlik": "Heç-heçə.",
+    "kural": [
+      "Hər oyunçunun 9 daşı var. Taxtada üç iç-içə kvadrat və onları birləşdirən xətlər üzərində 24 nöqtə var. İlk gedişi ağ edir.",
+      "Əvvəlcə daşlar növbə ilə boş nöqtələrə qoyulur. Bütün daşlar qoyulandan sonra daş xətt boyunca qonşu boş nöqtəyə sürüşdürülür.",
+      "Bir xətt üzərində üç daşını yan-yana düzsən, rəqibin bir daşını götürürsən. Rəqibin üçlüyündəki daşlar yalnız başqa daşı qalmadıqda götürülə bilər.",
+      "Üç daşı qalan oyunçu daşlarını istədiyi boş nöqtəyə uçura bilər.",
+      "Daşı ikiyə düşən və ya gediş edə bilməyən uduzur. Sürüşdürmə mərhələsində 50 gediş ərzində daş götürülməzsə və ya mövqe üç dəfə təkrarlanarsa, oyun heç-heçə bitir."
+    ]
+  },
+  "tk": {
+    "sayfaBasligi": "Dokuz daş",
+    "baslik": "Dokuz daş",
+    "klasikler": "Türki dünýäniň oýunlary",
+    "altBaslik": "Kompýutere garşy, bir enjamda iki adam ýa-da onlaýn hakyky garşydaş bilen. Mahabatsyz we mugt.",
+    "renk": "Reňk",
+    "beyaz": "Ak",
+    "siyah": "Gara",
+    "elde": "elde {n}",
+    "siraKoy": "Nobat sizde: boş nokada daş goýuň.",
+    "siraOyna": "Nobat sizde: bir daş saýlaň, soňra gapdalyndaky boş nokada basyň.",
+    "siraUc": "Üç daşyňyz galdy: daşy islendik boş nokada uçuryp bilersiňiz.",
+    "alSec": "Üç daşy hatara düzdüňiz! Garşydaşyň aljak daşyňyzy saýlaň.",
+    "kazandi": "{ad} ýeňdi!",
+    "kapali": "{ad} ýeňdi: garşydaş ýöräp bilmeýär.",
+    "sessiz": "Deňlik: 50 ýörişiň dowamynda daş alynmady.",
+    "tekrar": "Deňlik: ýagdaý üç gezek gaýtalandy.",
+    "beraberlik": "Deňlik.",
+    "kural": [
+      "Her oýunçynyň 9 daşy bar. Tagtada üç sany içme-iç inedördül we olary birleşdirýän çyzyklarda 24 nokat bar. Ilkinji ýörişi ak edýär.",
+      "Ilki daşlar nobatma-nobat boş nokatlara goýulýar. Ähli daşlar goýlandan soň daş çyzyk boýunça gapdalyndaky boş nokada süýşürilýär.",
+      "Bir çyzykda üç daşyňyzy hatar düzseňiz, garşydaşyň bir daşyny alýarsyňyz. Garşydaşyň üçlügindäki daşlary diňe onuň başga daşy galmasa alyp bolýar.",
+      "Üç daşy galan oýunçy daşlaryny islendik boş nokada uçuryp bilýär.",
+      "Daşy ikä düşen ýa-da ýöräp bilmeýän oýunçy utulýar. Süýşürme döwründe 50 ýörişiň dowamynda daş alynmasa ýa-da ýagdaý üç gezek gaýtalansa, oýun deňlik bilen gutarýar."
+    ]
+  }
+});
