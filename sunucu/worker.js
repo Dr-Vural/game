@@ -3,11 +3,13 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import '../oyunlar/satranc/kurallar.js';
+import '../oyunlar/tavla/kurallar.js';
 
 const SK = globalThis.SatrancKural;
+const TK = globalThis.TavlaKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -123,7 +125,16 @@ const SATRANC = {
   }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC };
+// Tavla: zarı sunucu atar; açılış zarı ilk oyuncuyu belirler.
+const TAVLA = {
+  kendiSirasi: true,
+  baslangic() { return TK.baslangic(); },
+  yasal(d, adimlar) { return TK.turYasal(d, adimlar); },
+  oyna(d, adimlar) { TK.turOyna(d, adimlar.map((a) => ({ f: a.f, z: a.z }))); },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;
@@ -232,7 +243,7 @@ export class Oda extends DurableObject {
 
   yeniDurum(sira) {
     const k = this.kayit, d = KURALLAR[k.oyun].baslangic();
-    d.sira = sira;
+    if (!KURALLAR[k.oyun].kendiSirasi) d.sira = sira;
     if ('beyaz' in d) d.beyaz = sira;
     if (k.tempo) { d.saat = [k.tempo.sure, k.tempo.sure]; d.sonZaman = Date.now(); }
     k.teklif = null;
@@ -247,7 +258,7 @@ export class Oda extends DurableObject {
       tip: 'oda', oyun: k.oyun, kod: k.kod, koltuk,
       oyuncular: k.oyuncular.map((o, i) => (o ? { ad: o.ad, av: o.av || 0, bagli: this.bagliMi(i) } : null)),
       durum: k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null,
-      teklif: k.teklif ?? null, tempo: k.tempo || null, simdi: Date.now(), ...ekstra
+      teklif: k.teklif ?? null, skor: k.skor || [0, 0], tempo: k.tempo || null, simdi: Date.now(), ...ekstra
     };
   }
 
@@ -284,7 +295,11 @@ export class Oda extends DurableObject {
       KURALLAR[k.oyun].oyna(d, m.i);
       k.hamleNo++;
       if (k.teklif != null && k.teklif !== koltuk) k.teklif = null; // hamle yapmak teklifi reddetmektir
-      if (d.bitti) k.sonuc = { kazanan: KURALLAR[k.oyun].kazanan(d), neden: 'oyun' };
+      if (d.bitti) {
+        k.sonuc = { kazanan: KURALLAR[k.oyun].kazanan(d), neden: 'oyun' };
+        k.skor = k.skor || [0, 0];
+        if (k.sonuc.kazanan >= 0) k.skor[k.sonuc.kazanan] += d.puan || 1;
+      }
       else if (d.saat && d.hamleler.length >= 2) await this.ctx.storage.setAlarm(Date.now() + d.saat[d.sira] + 100);
       await this.kaydet();
       this.yayinla({ tip: 'hamle', i: m.i, oynayan: koltuk });
@@ -292,6 +307,8 @@ export class Oda extends DurableObject {
       if (!k.durum || k.durum.bitti) return;
       k.durum.bitti = true;
       k.sonuc = { kazanan: 1 - koltuk, neden: 'teslim' };
+      k.skor = k.skor || [0, 0];
+      k.skor[1 - koltuk] += 1;
       await this.kaydet();
       this.yayinla({ tip: 'oda', sonuc: k.sonuc });
     } else if (m.tip === 'rovans') {

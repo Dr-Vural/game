@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#5b2a12">
+  <title>Нарды | VuMaTech Game</title>
+  <meta name="description" content="Нарды: компьютерге каршы, бир түзмөктө эки киши же онлайн чыныгы адам менен. Жарнамасыз. Tavla: bilgisayara karşı, iki kişi ya da çevrim içi, reklamsız ve ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VuMaTech Game">
+  <meta property="og:title" content="Нарды | VuMaTech Game">
+  <meta property="og:description" content="Компьютерге каршы, эки киши же онлайн. Жарнамасыз, акысыз.">
+  <meta property="og:url" content="https://game.vumatech.net/oyunlar/tavla/">
+  <link rel="canonical" href="https://game.vumatech.net/oyunlar/tavla/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('vmt-tema');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
+  <link rel="stylesheet" href="/oyunlar/toguz-korgool/stil.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <select id="dil" aria-label="Тил">
+      <option value="ky">KY</option><option value="ru">RU</option><option value="tr">TR</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Тема">◐</button>
+  </div>
+</header>
+
+<main class="oy-sayfa">
+  <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Дүйнөлүк классикалар</span></nav>
+  <h1 data-t="baslik">Нарды</h1>
+  <p class="oy-alt" data-t="altBaslik">Компьютерге каршы, эки киши же онлайн. Жарнамасыз.</p>
+
+  <section class="tk-ayar">
+    <label><span data-t="mod">Оюн түрү</span>
+      <select id="mod">
+        <option value="ai" data-t="modAi">Компьютерге каршы</option>
+        <option value="iki" data-t="modIki">Эки киши</option>
+        <option value="cevrimici" data-t="modCevrimici">Онлайн</option>
+      </select>
+    </label>
+    <label id="seviyeKutu"><span data-t="seviye">Деңгээл</span>
+      <select id="seviye">
+        <option value="1" data-t="kolay">Жеңил</option>
+        <option value="2" data-t="orta">Орто</option>
+        <option value="3" data-t="zor" selected>Оор</option>
+      </select>
+    </label>
+    <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
+    <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
+  </section>
+
+  <section class="cv-panel" id="cevrimici" hidden></section>
+
+  <section class="tv-alan">
+    <div class="tv-oyuncu">
+      <span class="tk-sira" id="siraUst"></span><b id="adUst"></b><small id="pipUst"></small>
+      <span class="tv-skor" id="skorUst">0</span>
+    </div>
+    <div class="tv-tahta" id="tahta"></div>
+    <div class="tv-oyuncu">
+      <span class="tk-sira" id="siraAlt"></span><b id="adAlt"></b><small id="pipAlt"></small>
+      <span class="tv-skor" id="skorAlt">0</span>
+    </div>
+    <div class="tv-dugmeler">
+      <button class="oy-dugme" id="geriAl" data-t="geriAl">Артка</button>
+      <button class="oy-dugme" id="tamam" data-t="tamam">Бүтүрүү</button>
+    </div>
+    <p class="tk-durum" id="durum" aria-live="polite"></p>
+  </section>
+
+  <section class="oy-kart" id="kurallar" hidden>
+    <h2 data-t="kurallar">Эрежелер</h2>
+    <div id="kuralMetni"></div>
+  </section>
+</main>
+
+<footer class="oy-alt-bilgi">
+  © 2026 VuMaTech Game · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+</footer>
+
+<script src="kurallar.js?v=1"></script>
+<script src="/oyunlar/ortak.js?v=1"></script>
+<script src="/oyunlar/cevrimici.js?v=2"></script>
+<script src="oyun.js?v=1"></script>
+<script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
+</body>
+</html>
