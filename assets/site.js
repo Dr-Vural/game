@@ -21,7 +21,7 @@
       hakkimizda: 'Биз жөнүндө', gizlilik: 'Купуялуулук', sartlar: 'Шарттар',
       takip: 'Бизге жазылыңыз', takipMetni: 'Жаңы оюндарды өткөрүп жибербөө үчүн бизге жазылыңыз.',
       iletisim: 'Байланыш', anaSayfaLink: 'Башкы бет', eposta: 'contact@vumatech.net',
-      about: '<h1>Биз жөнүндө</h1><p>VuMaTech Game түрк элдеринин салттуу оюндарын азыркы браузерге алып келет. Бардык оюндарды VuMaTech өзү иштеп чыгат: жарнама жок, каттоо жок, акы жок.</p><p>Ар бир оюн компьютерге каршы жана бир түзмөктө эки киши ойносо болот, кыргыз, орус, түрк жана англис тилдеринде иштейт.</p><p>Байланыш: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      about: '<h1>Биз жөнүндө</h1><p>VuMaTech Game түрк элдеринин салттуу оюндарын азыркы браузерге алып келет. Бардык оюндарды VuMaTech өзү иштеп чыгат: жарнама жок, каттоо жок, акы жок.</p><p>Ар бир оюнду компьютерге каршы же бир түзмөктө эки киши ойносо болот, көбүн онлайн да ойносо болот. Сайт кыргыз, казак, өзбек, азербайжан, түркмөн, түрк, орус жана англис тилдеринде иштейт.</p><p>Байланыш: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       privacy: '<h1>Купуялуулук</h1><p>Сайтта жарнама жана жарнамалык кукилер жок. Тилиңиз, темаңыз жана оюн жөндөөлөрүңүз браузериңизде гана сакталат.</p><p>Канча адам кирерин билүү үчүн өзүбүздүн жөнөкөй эсептегичибиз колдонулат; атыңыз же электрондук почтаңыз чогултулбайт.</p><p>Суроолор үчүн: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       terms: '<h1>Шарттар</h1><p>Оюндар акысыз жана жеке колдонуу үчүн. Оюндардын коду жана дизайны VuMaTech\'ке таандык. Салттуу оюндардын эрежелери элдин мурасы.</p><p>Сайт «бар болгону боюнча» берилет; биз аны ар дайым иштетүүгө аракет кылабыз.</p>'
     },
@@ -40,7 +40,7 @@
       hakkimizda: 'О нас', gizlilik: 'Конфиденциальность', sartlar: 'Условия',
       takip: 'Подписывайтесь на нас', takipMetni: 'Подпишитесь, чтобы не пропустить новые игры.',
       iletisim: 'Контакты', anaSayfaLink: 'Главная', eposta: 'contact@vumatech.net',
-      about: '<h1>О нас</h1><p>VuMaTech Game переносит традиционные игры тюркских народов в современный браузер. Все игры разработаны самой VuMaTech: без рекламы, без регистрации, бесплатно.</p><p>В каждую игру можно играть против компьютера или вдвоём на одном устройстве, на кыргызском, русском, турецком и английском.</p><p>Контакты: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      about: '<h1>О нас</h1><p>VuMaTech Game переносит традиционные игры тюркских народов в современный браузер. Все игры разработаны самой VuMaTech: без рекламы, без регистрации, бесплатно.</p><p>В каждую игру можно играть против компьютера или вдвоём на одном устройстве, в большинство и онлайн. Сайт работает на кыргызском, казахском, узбекском, азербайджанском, туркменском, турецком, русском и английском.</p><p>Контакты: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       privacy: '<h1>Конфиденциальность</h1><p>На сайте нет рекламы и рекламных cookie. Язык, тема и настройки игр хранятся только в вашем браузере.</p><p>Для подсчёта посещений используется наш собственный простой счётчик; имя и e-mail не собираются.</p><p>Вопросы: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       terms: '<h1>Условия</h1><p>Игры бесплатны и предназначены для личного использования. Код и дизайн игр принадлежат VuMaTech; правила традиционных игр являются народным наследием.</p><p>Сайт предоставляется «как есть»; мы стараемся, чтобы он всегда работал.</p>'
     },
@@ -59,7 +59,7 @@
       hakkimizda: 'Hakkımızda', gizlilik: 'Gizlilik', sartlar: 'Kullanım şartları',
       takip: 'Bizi takip edin', takipMetni: 'Yeni oyunları kaçırmamak için bizi takip edin.',
       iletisim: 'İletişim', anaSayfaLink: 'Ana sayfa', eposta: 'iletisim@vumatech.net',
-      about: '<h1>Hakkımızda</h1><p>VuMaTech Game, Türk halklarının geleneksel oyunlarını bugünün tarayıcısına taşır. Bütün oyunları VuMaTech kendisi geliştirir: reklam yok, kayıt yok, ücret yok.</p><p>Her oyun bilgisayara karşı ya da aynı cihazda iki kişi oynanabilir; Kırgızca, Rusça, Türkçe ve İngilizce çalışır.</p><p>İletişim: ' + WA + ', ' + posta('iletisim@vumatech.net') + '</p>',
+      about: '<h1>Hakkımızda</h1><p>VuMaTech Game, Türk halklarının geleneksel oyunlarını bugünün tarayıcısına taşır. Bütün oyunları VuMaTech kendisi geliştirir: reklam yok, kayıt yok, ücret yok.</p><p>Her oyun bilgisayara karşı ya da aynı cihazda iki kişi oynanabilir, çoğu çevrim içi de oynanır. Site Kırgızca, Kazakça, Özbekçe, Azerbaycanca, Türkmence, Türkçe, Rusça ve İngilizce çalışır.</p><p>İletişim: ' + WA + ', ' + posta('iletisim@vumatech.net') + '</p>',
       privacy: '<h1>Gizlilik</h1><p>Sitede reklam ve reklam çerezi yoktur. Dil, tema ve oyun ayarlarınız yalnızca tarayıcınızda saklanır.</p><p>Ziyaret sayısını öğrenmek için kendi basit sayacımız kullanılır; adınız ya da e-posta adresiniz toplanmaz.</p><p>Sorularınız için: ' + WA + ', ' + posta('iletisim@vumatech.net') + '</p>',
       terms: '<h1>Kullanım şartları</h1><p>Oyunlar ücretsizdir ve kişisel kullanım içindir. Oyunların kodu ve tasarımı VuMaTech\'e aittir; geleneksel oyunların kuralları halkın ortak mirasıdır.</p><p>Site "olduğu gibi" sunulur; her zaman çalışır durumda tutmaya özen gösteririz.</p>'
     },
@@ -78,7 +78,7 @@
       hakkimizda: 'About', gizlilik: 'Privacy', sartlar: 'Terms',
       takip: 'Follow us', takipMetni: 'Follow us so you don\'t miss new games.',
       iletisim: 'Contact', anaSayfaLink: 'Home', eposta: 'contact@vumatech.net',
-      about: '<h1>About</h1><p>VuMaTech Game brings the traditional games of the Turkic peoples to today\'s browser. Every game is made by VuMaTech itself: no ads, no sign-up, no fees.</p><p>Each game can be played against the computer or by two people on one device, in Kyrgyz, Russian, Turkish and English.</p><p>Contact: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
+      about: '<h1>About</h1><p>VuMaTech Game brings the traditional games of the Turkic peoples to today\'s browser. Every game is made by VuMaTech itself: no ads, no sign-up, no fees.</p><p>Each game can be played against the computer or by two people on one device, and most can be played online. The site works in Kyrgyz, Kazakh, Uzbek, Azerbaijani, Turkmen, Turkish, Russian and English.</p><p>Contact: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       privacy: '<h1>Privacy</h1><p>The site has no ads and no advertising cookies. Your language, theme and game settings are stored only in your browser.</p><p>We use our own simple counter to see how many people visit; we do not collect your name or email address.</p><p>Questions: ' + WA + ', ' + posta('contact@vumatech.net') + '</p>',
       terms: '<h1>Terms</h1><p>The games are free for personal use. The code and design of the games belong to VuMaTech; the rules of traditional games are a shared heritage.</p><p>The site is provided "as is"; we do our best to keep it running.</p>'
     }

@@ -1,0 +1,107 @@
+/* Türk daması: Kazakça, Özbekçe, Azerbaycanca ve Türkmence metinler */
+(window.EkMetin = window.EkMetin || []).push({
+  "kk": {
+    "sayfaBasligi": "Түрік дойбысы",
+    "baslik": "Түрік дойбысы",
+    "klasikler": "Түркі әлемінің ойындары",
+    "altBaslik": "Компьютерге қарсы, бір құрылғыда екі адам немесе онлайн нағыз қарсыласпен. Жарнамасыз және тегін.",
+    "renk": "Түс",
+    "beyaz": "Ақ",
+    "siyah": "Қызыл",
+    "tas": "тас",
+    "siraSende": "Сіздің кезегіңіз: тасты таңдап, баратын шаршыны басыңыз.",
+    "almaZorunlu": "Алу міндетті: ең көп тас алатын жүріс ойналады.",
+    "devam": "Алуды жалғастырыңыз: келесі шаршыны басыңыз.",
+    "kazandi": "{ad} жеңді!",
+    "kapali": "{ad} жеңді: қарсыластың жүрісі қалмады.",
+    "birebir": "Тең: екі жақта да бір-бір тас қалды.",
+    "damaHamle": "Тең: 32 жүріс бойы тас алынбады.",
+    "tekrar": "Тең: позиция үш рет қайталанды.",
+    "beraberlik": "Тең ойын.",
+    "kural": [
+      "Әр ойыншының 16 тасы бар, олар екінші және үшінші қатарға қойылады. Алғашқы жүрісті ақ жасайды.",
+      "Тас бір шаршы алға немесе бүйірге жүреді, артқа жүрмейді. Жүрістер диагональ бойынша емес, тік сызықтар бойынша жасалады.",
+      "Қарсылас тасының артындағы шаршы бос болса, тастан аттап өтіп оны аласыз. Алу міндетті және ең көп тас алатын жүріс таңдалуы керек. Алынған тастар бірден тақтадан алынады.",
+      "Соңғы қатарға жеткен тас дамка болады. Дамка тік сызық бойымен қалаған қашықтыққа жүреді және алыстан алады, бірақ бір алу кезінде кері бұрыла алмайды.",
+      "Қарсыластың барлық тасын алған немесе оны жүріссіз қалдырған ойыншы жеңеді. Бір-бір тас қалса, 32 жүріс бойы алу болмаса немесе позиция үш рет қайталанса, ойын тең аяқталады."
+    ]
+  },
+  "uz": {
+    "sayfaBasligi": "Turk shashkasi",
+    "baslik": "Turk shashkasi",
+    "klasikler": "Turkiy dunyo oʻyinlari",
+    "altBaslik": "Kompyuterga qarshi, bitta qurilmada ikki kishi yoki onlayn haqiqiy raqib bilan. Reklamasiz va bepul.",
+    "renk": "Rang",
+    "beyaz": "Oq",
+    "siyah": "Qizil",
+    "tas": "tosh",
+    "siraSende": "Navbat sizda: toshni tanlang, soʻng boradigan katakka bosing.",
+    "almaZorunlu": "Olish majburiy: eng koʻp tosh oladigan yurish oʻynaladi.",
+    "devam": "Olishni davom ettiring: keyingi katakka bosing.",
+    "kazandi": "{ad} gʻalaba qozondi!",
+    "kapali": "{ad} gʻalaba qozondi: raqibning yurishi qolmadi.",
+    "birebir": "Durang: har ikki tomonda bittadan tosh qoldi.",
+    "damaHamle": "Durang: 32 yurish davomida tosh olinmadi.",
+    "tekrar": "Durang: holat uch marta takrorlandi.",
+    "beraberlik": "Durang.",
+    "kural": [
+      "Har bir oʻyinchining 16 ta toshi bor, ular ikkinchi va uchinchi qatorga teriladi. Birinchi yurishni oq qiladi.",
+      "Tosh bir katak oldinga yoki yonga yuradi, orqaga yurmaydi. Yurishlar diagonal emas, toʻgʻri chiziqlar boʻyicha qilinadi.",
+      "Raqib toshining orqasidagi katak boʻsh boʻlsa, toshning ustidan sakrab uni olasiz. Olish majburiy va eng koʻp tosh oladigan yurish tanlanishi kerak. Olingan toshlar darhol taxtadan olinadi.",
+      "Oxirgi qatorga yetgan tosh damka boʻladi. Damka toʻgʻri chiziq boʻylab istalgan masofaga yuradi va uzoqdan oladi, lekin bitta olish davomida orqaga qayta olmaydi.",
+      "Raqibning barcha toshlarini olgan yoki uni yurishsiz qoldirgan oʻyinchi gʻolib boʻladi. Bittadan tosh qolsa, 32 yurish davomida olish boʻlmasa yoki holat uch marta takrorlansa, oʻyin durang tugaydi."
+    ]
+  },
+  "az": {
+    "sayfaBasligi": "Türk daması",
+    "baslik": "Türk daması",
+    "klasikler": "Türk dünyasının oyunları",
+    "altBaslik": "Kompüterə qarşı, eyni cihazda iki nəfər və ya onlayn real rəqiblə. Reklamsız və pulsuz.",
+    "renk": "Rəng",
+    "beyaz": "Ağ",
+    "siyah": "Qırmızı",
+    "tas": "daş",
+    "siraSende": "Növbə səndədir: bir daş seç, sonra gedəcəyi xanaya toxun.",
+    "almaZorunlu": "Vurmaq məcburidir: ən çox daş vuran gediş oynanılır.",
+    "devam": "Vurmağa davam et: növbəti xanaya toxun.",
+    "kazandi": "{ad} qalib gəldi!",
+    "kapali": "{ad} qalib gəldi: rəqibin gedişi qalmadı.",
+    "birebir": "Heç-heçə: hər tərəfdə bir daş qaldı.",
+    "damaHamle": "Heç-heçə: 32 gediş ərzində daş vurulmadı.",
+    "tekrar": "Heç-heçə: mövqe üç dəfə təkrarlandı.",
+    "beraberlik": "Heç-heçə.",
+    "kural": [
+      "Hər oyunçunun 16 daşı var, ikinci və üçüncü sıraya düzülür. İlk gedişi ağ edir.",
+      "Daş bir xana irəli və ya yana gedir, geri gedə bilməz. Gedişlər çəp deyil, düz xətlər üzrə edilir.",
+      "Rəqib daşının arxasındakı xana boşdursa, daşın üstündən tullanıb onu vurursan. Vurmaq məcburidir və ən çox daş vuran gediş seçilməlidir. Vurulan daşlar dərhal taxtadan götürülür.",
+      "Son sıraya çatan daş damka olur. Damka düz xətt üzrə istədiyi qədər gedir və uzaqdan vurur, amma bir vurma zamanı geri dönə bilməz.",
+      "Rəqibin bütün daşlarını vuran və ya onu gedişsiz qoyan qalib gəlir. Hər tərəfdə bir daş qalarsa, 32 gediş ərzində vurma olmazsa və ya mövqe üç dəfə təkrarlanarsa, oyun heç-heçə bitir."
+    ]
+  },
+  "tk": {
+    "sayfaBasligi": "Türk damasy",
+    "baslik": "Türk damasy",
+    "klasikler": "Türki dünýäniň oýunlary",
+    "altBaslik": "Kompýutere garşy, bir enjamda iki adam ýa-da onlaýn hakyky garşydaş bilen. Mahabatsyz we mugt.",
+    "renk": "Reňk",
+    "beyaz": "Ak",
+    "siyah": "Gyzyl",
+    "tas": "daş",
+    "siraSende": "Nobat sizde: bir daş saýlaň, soňra onuň barjak öýjügine basyň.",
+    "almaZorunlu": "Almak hökmany: iň köp daş alýan ýöriş oýnalýar.",
+    "devam": "Almagy dowam ediň: indiki öýjüge basyň.",
+    "kazandi": "{ad} ýeňdi!",
+    "kapali": "{ad} ýeňdi: garşydaşyň ýörişi galmady.",
+    "birebir": "Deňlik: iki tarapda-da birden daş galdy.",
+    "damaHamle": "Deňlik: 32 ýörişiň dowamynda daş alynmady.",
+    "tekrar": "Deňlik: ýagdaý üç gezek gaýtalandy.",
+    "beraberlik": "Deňlik.",
+    "kural": [
+      "Her oýunçynyň 16 daşy bar, olar ikinji we üçünji hatara düzülýär. Ilkinji ýörişi ak edýär.",
+      "Daş bir öýjük öňe ýa-da gapdala ýöreýär, yza ýöremeýär. Ýörişler diagonal boýunça däl, göni çyzyklar boýunça edilýär.",
+      "Garşydaşyň daşynyň aňyrsyndaky öýjük boş bolsa, daşyň üstünden böküp ony alýarsyňyz. Almak hökmany we iň köp daş alýan ýöriş saýlanmaly. Alnan daşlar derrew tagtadan aýrylýar.",
+      "Soňky hatara ýeten daş dama bolýar. Dama göni çyzyk boýunça islän aralygyna ýöreýär we uzakdan alýar, ýöne bir alyşyň dowamynda yza öwrülip bilmeýär.",
+      "Garşydaşyň ähli daşlaryny alan ýa-da ony ýörişsiz goýan oýunçy ýeňýär. Birden daş galsa, 32 ýörişiň dowamynda alyş bolmasa ýa-da ýagdaý üç gezek gaýtalansa, oýun deňlik bilen gutarýar."
+    ]
+  }
+});

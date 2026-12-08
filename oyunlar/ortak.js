@@ -1,6 +1,8 @@
 /* Kendi oyunlarımız için ortak: dil ve tema (ana siteyle aynı tercihleri kullanır) */
 (function () {
-  var DILLER = ['ky', 'ru', 'tr', 'en'];
+  var DILLER = ['ky', 'kk', 'uz', 'az', 'tk', 'tr', 'ru', 'en'];
+  // Eksik çeviride bakılacak sıra: Kazakça önce Rusçaya, Oğuz ve Özbek dilleri Türkçeye düşer
+  var YEDEK = { kk: ['ru'], uz: ['tr'], az: ['tr'], tk: ['tr'] };
 
   function dilAl() {
     try {
@@ -16,9 +18,12 @@
     dinleyiciler: [],
 
     t: function (anahtar) {
-      var m = this.metinler[this.dil] || {};
-      if (m[anahtar] != null) return m[anahtar];
-      return (this.metinler.en || {})[anahtar] || anahtar;
+      var sira = [this.dil].concat(YEDEK[this.dil] || [], ['en']);
+      for (var i = 0; i < sira.length; i++) {
+        var m = this.metinler[sira[i]];
+        if (m && m[anahtar] != null) return m[anahtar];
+      }
+      return anahtar;
     },
 
     uygula: function () {
@@ -37,6 +42,12 @@
     kur: function (metinler) {
       var self = this;
       this.metinler = metinler;
+      // Ayrı dosyalardaki ek dil çevirileri (window.EkMetin) birleştirilir
+      var ek = window.EkMetin || [];
+      for (var e = 0; e < ek.length; e++) for (var d in ek[e]) {
+        metinler[d] = metinler[d] || {};
+        for (var k in ek[e][d]) metinler[d][k] = ek[e][d][k];
+      }
       var sec = document.getElementById('dil');
       if (sec) {
         sec.value = this.dil;
