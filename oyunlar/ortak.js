@@ -3,6 +3,17 @@
   var DILLER = ['ky', 'kk', 'uz', 'az', 'tk', 'tr', 'ru', 'en'];
   // Eksik çeviride bakılacak sıra: Kazakça önce Rusçaya, Oğuz ve Özbek dilleri Türkçeye düşer
   var YEDEK = { kk: ['ru'], uz: ['tr'], az: ['tr'], tk: ['tr'] };
+  // Sitenin adı her dilde
+  var SITE_ADI = {
+    ky: 'Түрк дүйнөсүнүн салттуу оюндары',
+    kk: 'Түркі әлемінің дәстүрлі ойындары',
+    uz: 'Turkiy dunyoning anʼanaviy oʻyinlari',
+    az: 'Türk dünyasının ənənəvi oyunları',
+    tk: 'Türki dünýäniň däp bolan oýunlary',
+    tr: 'Geleneksel Türk Dünyası Oyunları',
+    ru: 'Традиционные игры тюркского мира',
+    en: 'Traditional Games of the Turkic World'
+  };
 
   function dilAl() {
     try {
@@ -14,6 +25,7 @@
 
   var Ortak = {
     dil: dilAl(),
+    siteAdi: function () { return SITE_ADI[this.dil] || SITE_ADI.ky; },
     metinler: {},
     dinleyiciler: [],
 
@@ -32,8 +44,11 @@
       for (var i = 0; i < els.length; i++) {
         els[i].textContent = this.t(els[i].getAttribute('data-t'));
       }
+      var ad = SITE_ADI[this.dil] || SITE_ADI.ky;
+      var adlar = document.querySelectorAll('[data-site-adi]');
+      for (var a = 0; a < adlar.length; a++) adlar[a].textContent = ad;
       var baslik = this.t('sayfaBasligi');
-      if (baslik !== 'sayfaBasligi') document.title = baslik + ' | VuMaTech Game';
+      document.title = baslik !== 'sayfaBasligi' ? baslik + ' | ' + ad : ad + ' | VuMaTech';
       for (var j = 0; j < this.dinleyiciler.length; j++) this.dinleyiciler[j]();
     },
 

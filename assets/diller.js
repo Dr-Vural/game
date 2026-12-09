@@ -7,8 +7,8 @@
 
   (window.EkMetin = window.EkMetin || []).push({
     kk: {
-      sayfaBasligi: 'Түркі әлемінің ойындары',
-      etiket: 'Жарнамасыз · Тегін · Тіркеусіз', baslik: 'Түркі әлемінің ойындары',
+      
+      etiket: 'Жарнамасыз · Тегін · Тіркеусіз', baslik: 'Түркі әлемінің дәстүрлі ойындары',
       altBaslik: 'Ата-бабаларымыздың ақыл мен шеберлік ойындары, бүгінгі браузерде. Бірде-бір жарнама жоқ.',
       kokenKg: 'Қырғызстан', kokenTr: 'Түркия', oyna: 'Ойнау ▶', yakinda: 'Жақында',
       bolumTurk: 'Түркі әлемі', bolumKlasik: 'Әлем классикасы', kokenDunya: 'Бүкіл әлем', cevrimiciEtiket: 'онлайн',
@@ -24,13 +24,13 @@
       hakkimizda: 'Біз туралы', gizlilik: 'Құпиялылық', sartlar: 'Пайдалану шарттары',
       takip: 'Бізге жазылыңыз', takipMetni: 'Жаңа ойындарды өткізіп алмау үшін бізге жазылыңыз.',
       iletisim: 'Байланыс', anaSayfaLink: 'Басты бет', eposta: 'contact@vumatech.net',
-      about: '<h1>Біз туралы</h1><p>VuMaTech Game түркі халықтарының дәстүрлі ойындарын бүгінгі браузерге әкеледі. Барлық ойындарды VuMaTech өзі әзірлейді: жарнама жоқ, тіркеу жоқ, ақы жоқ.</p><p>Әр ойынды компьютерге қарсы немесе бір құрылғыда екі адам ойнауға болады, көбін онлайн да ойнауға болады. Сайт қырғыз, қазақ, өзбек, әзербайжан, түрікмен, түрік, орыс және ағылшын тілдерінде жұмыс істейді.</p><p>Байланыс: ' + WA + ', ' + POSTA + '</p>',
+      about: '<h1>Біз туралы</h1><p>«Түркі әлемінің дәстүрлі ойындары» сайты түркі халықтарының дәстүрлі ойындарын бүгінгі браузерге әкеледі. Барлық ойындарды VuMaTech өзі әзірлейді: жарнама жоқ, тіркеу жоқ, ақы жоқ.</p><p>Әр ойынды компьютерге қарсы немесе бір құрылғыда екі адам ойнауға болады, көбін онлайн да ойнауға болады. Сайт қырғыз, қазақ, өзбек, әзербайжан, түрікмен, түрік, орыс және ағылшын тілдерінде жұмыс істейді.</p><p>Байланыс: ' + WA + ', ' + POSTA + '</p>',
       privacy: '<h1>Құпиялылық</h1><p>Сайтта жарнама да, жарнамалық cookie файлдары да жоқ. Тіліңіз, тақырыбыңыз және ойын баптауларыңыз тек браузеріңізде сақталады.</p><p>Қанша адам кіретінін білу үшін өзіміздің қарапайым есептегішіміз қолданылады; атыңыз бен электрондық поштаңыз жиналмайды.</p><p>Сұрақтар үшін: ' + WA + ', ' + POSTA + '</p>',
       terms: '<h1>Пайдалану шарттары</h1><p>Ойындар тегін және жеке пайдалануға арналған. Ойындардың коды мен дизайны VuMaTech-ке тиесілі; дәстүрлі ойындардың ережелері халықтың ортақ мұрасы.</p><p>Сайт «бар күйінде» ұсынылады; біз оны үнемі жұмыс күйінде ұстауға тырысамыз.</p>'
     },
     uz: {
-      sayfaBasligi: 'Turkiy dunyo oʻyinlari',
-      etiket: 'Reklamasiz · Bepul · Roʻyxatdan oʻtmasdan', baslik: 'Turkiy dunyo oʻyinlari',
+      
+      etiket: 'Reklamasiz · Bepul · Roʻyxatdan oʻtmasdan', baslik: 'Turkiy dunyoning anʼanaviy oʻyinlari',
       altBaslik: 'Ota-bobolarimizning aql va mahorat oʻyinlari, bugungi brauzerda. Birorta ham reklama yoʻq.',
       kokenKg: 'Qirgʻiziston', kokenTr: 'Turkiya', oyna: 'Oʻynash ▶', yakinda: 'Tez kunda',
       bolumTurk: 'Turkiy dunyo', bolumKlasik: 'Jahon klassikasi', kokenDunya: 'Butun dunyo', cevrimiciEtiket: 'onlayn',
@@ -46,13 +46,13 @@
       hakkimizda: 'Biz haqimizda', gizlilik: 'Maxfiylik', sartlar: 'Foydalanish shartlari',
       takip: 'Bizni kuzatib boring', takipMetni: 'Yangi oʻyinlarni oʻtkazib yubormaslik uchun bizni kuzatib boring.',
       iletisim: 'Aloqa', anaSayfaLink: 'Bosh sahifa', eposta: 'contact@vumatech.net',
-      about: '<h1>Biz haqimizda</h1><p>VuMaTech Game turkiy xalqlarning anʼanaviy oʻyinlarini bugungi brauzerga olib keladi. Barcha oʻyinlarni VuMaTech oʻzi ishlab chiqadi: reklama yoʻq, roʻyxatdan oʻtish yoʻq, toʻlov yoʻq.</p><p>Har bir oʻyinni kompyuterga qarshi yoki bitta qurilmada ikki kishi oʻynash mumkin, koʻpchiligini onlayn ham oʻynasa boʻladi. Sayt qirgʻiz, qozoq, oʻzbek, ozarbayjon, turkman, turk, rus va ingliz tillarida ishlaydi.</p><p>Aloqa: ' + WA + ', ' + POSTA + '</p>',
+      about: '<h1>Biz haqimizda</h1><p>«Turkiy dunyoning anʼanaviy oʻyinlari» sayti turkiy xalqlarning anʼanaviy oʻyinlarini bugungi brauzerga olib keladi. Barcha oʻyinlarni VuMaTech oʻzi ishlab chiqadi: reklama yoʻq, roʻyxatdan oʻtish yoʻq, toʻlov yoʻq.</p><p>Har bir oʻyinni kompyuterga qarshi yoki bitta qurilmada ikki kishi oʻynash mumkin, koʻpchiligini onlayn ham oʻynasa boʻladi. Sayt qirgʻiz, qozoq, oʻzbek, ozarbayjon, turkman, turk, rus va ingliz tillarida ishlaydi.</p><p>Aloqa: ' + WA + ', ' + POSTA + '</p>',
       privacy: '<h1>Maxfiylik</h1><p>Saytda reklama ham, reklama cookie fayllari ham yoʻq. Tilingiz, mavzuingiz va oʻyin sozlamalaringiz faqat brauzeringizda saqlanadi.</p><p>Necha kishi kirishini bilish uchun oʻzimizning oddiy hisoblagichimizdan foydalanamiz; ismingiz yoki elektron pochtangiz yigʻilmaydi.</p><p>Savollar uchun: ' + WA + ', ' + POSTA + '</p>',
       terms: '<h1>Foydalanish shartlari</h1><p>Oʻyinlar bepul va shaxsiy foydalanish uchun. Oʻyinlarning kodi va dizayni VuMaTech ga tegishli; anʼanaviy oʻyinlarning qoidalari xalqning umumiy merosi.</p><p>Sayt «boricha» taqdim etiladi; biz uni doim ishlaydigan holatda saqlashga harakat qilamiz.</p>'
     },
     az: {
-      sayfaBasligi: 'Türk dünyasının oyunları',
-      etiket: 'Reklamsız · Pulsuz · Qeydiyyatsız', baslik: 'Türk dünyasının oyunları',
+      
+      etiket: 'Reklamsız · Pulsuz · Qeydiyyatsız', baslik: 'Türk dünyasının ənənəvi oyunları',
       altBaslik: 'Əcdadlarımızın ağıl və bacarıq oyunları, bugünkü brauzerdə. Bir dənə də reklam yoxdur.',
       kokenKg: 'Qırğızıstan', kokenTr: 'Türkiyə', oyna: 'Oyna ▶', yakinda: 'Tezliklə',
       bolumTurk: 'Türk dünyası', bolumKlasik: 'Dünya klassikləri', kokenDunya: 'Bütün dünya', cevrimiciEtiket: 'onlayn',
@@ -68,13 +68,13 @@
       hakkimizda: 'Haqqımızda', gizlilik: 'Məxfilik', sartlar: 'İstifadə şərtləri',
       takip: 'Bizi izləyin', takipMetni: 'Yeni oyunları qaçırmamaq üçün bizi izləyin.',
       iletisim: 'Əlaqə', anaSayfaLink: 'Ana səhifə', eposta: 'contact@vumatech.net',
-      about: '<h1>Haqqımızda</h1><p>VuMaTech Game türk xalqlarının ənənəvi oyunlarını bugünkü brauzerə gətirir. Bütün oyunları VuMaTech özü hazırlayır: reklam yoxdur, qeydiyyat yoxdur, ödəniş yoxdur.</p><p>Hər oyunu kompüterə qarşı və ya eyni cihazda iki nəfər oynamaq olar, çoxunu onlayn da oynamaq mümkündür. Sayt qırğız, qazax, özbək, Azərbaycan, türkmən, türk, rus və ingilis dillərində işləyir.</p><p>Əlaqə: ' + WA + ', ' + POSTA + '</p>',
+      about: '<h1>Haqqımızda</h1><p>«Türk dünyasının ənənəvi oyunları» saytı türk xalqlarının ənənəvi oyunlarını bugünkü brauzerə gətirir. Bütün oyunları VuMaTech özü hazırlayır: reklam yoxdur, qeydiyyat yoxdur, ödəniş yoxdur.</p><p>Hər oyunu kompüterə qarşı və ya eyni cihazda iki nəfər oynamaq olar, çoxunu onlayn da oynamaq mümkündür. Sayt qırğız, qazax, özbək, Azərbaycan, türkmən, türk, rus və ingilis dillərində işləyir.</p><p>Əlaqə: ' + WA + ', ' + POSTA + '</p>',
       privacy: '<h1>Məxfilik</h1><p>Saytda reklam və reklam kukiləri yoxdur. Diliniz, mövzunuz və oyun ayarlarınız yalnız brauzerinizdə saxlanılır.</p><p>Neçə nəfərin daxil olduğunu bilmək üçün öz sadə sayğacımızdan istifadə edirik; adınız və ya e-poçt ünvanınız toplanmır.</p><p>Suallar üçün: ' + WA + ', ' + POSTA + '</p>',
       terms: '<h1>İstifadə şərtləri</h1><p>Oyunlar pulsuzdur və şəxsi istifadə üçündür. Oyunların kodu və dizaynı VuMaTech-ə məxsusdur; ənənəvi oyunların qaydaları xalqın ortaq irsidir.</p><p>Sayt «olduğu kimi» təqdim olunur; onu həmişə işlək saxlamağa çalışırıq.</p>'
     },
     tk: {
-      sayfaBasligi: 'Türki dünýäniň oýunlary',
-      etiket: 'Mahabatsyz · Mugt · Hasaba durmazdan', baslik: 'Türki dünýäniň oýunlary',
+      
+      etiket: 'Mahabatsyz · Mugt · Hasaba durmazdan', baslik: 'Türki dünýäniň däp bolan oýunlary',
       altBaslik: 'Ata-babalarymyzyň akyl we ussatlyk oýunlary, häzirki brauzerde. Ýekeje-de mahabat ýok.',
       kokenKg: 'Gyrgyzystan', kokenTr: 'Türkiýe', oyna: 'Oýna ▶', yakinda: 'Ýakyn wagtda',
       bolumTurk: 'Türki dünýä', bolumKlasik: 'Dünýä klassikasy', kokenDunya: 'Bütin dünýä', cevrimiciEtiket: 'onlaýn',
@@ -90,7 +90,7 @@
       hakkimizda: 'Biz barada', gizlilik: 'Gizlinlik', sartlar: 'Ulanyş şertleri',
       takip: 'Bizi yzarlaň', takipMetni: 'Täze oýunlary sypdyrmazlyk üçin bizi yzarlaň.',
       iletisim: 'Habarlaşmak', anaSayfaLink: 'Baş sahypa', eposta: 'contact@vumatech.net',
-      about: '<h1>Biz barada</h1><p>VuMaTech Game türki halklaryň däp bolan oýunlaryny häzirki brauzere getirýär. Ähli oýunlary VuMaTech özi işläp düzýär: mahabat ýok, hasaba durmak ýok, töleg ýok.</p><p>Her oýny kompýutere garşy ýa-da bir enjamda iki adam oýnap bolýar, köpüsini onlaýn hem oýnap bolýar. Saýt gyrgyz, gazak, özbek, azerbaýjan, türkmen, türk, rus we iňlis dillerinde işleýär.</p><p>Habarlaşmak: ' + WA + ', ' + POSTA + '</p>',
+      about: '<h1>Biz barada</h1><p>«Türki dünýäniň däp bolan oýunlary» saýty türki halklaryň däp bolan oýunlaryny häzirki brauzere getirýär. Ähli oýunlary VuMaTech özi işläp düzýär: mahabat ýok, hasaba durmak ýok, töleg ýok.</p><p>Her oýny kompýutere garşy ýa-da bir enjamda iki adam oýnap bolýar, köpüsini onlaýn hem oýnap bolýar. Saýt gyrgyz, gazak, özbek, azerbaýjan, türkmen, türk, rus we iňlis dillerinde işleýär.</p><p>Habarlaşmak: ' + WA + ', ' + POSTA + '</p>',
       privacy: '<h1>Gizlinlik</h1><p>Saýtda mahabat hem, mahabat cookie faýllary hem ýok. Diliňiz, temaňyz we oýun sazlamalaryňyz diňe brauzeriňizde saklanýar.</p><p>Näçe adamyň girýändigini bilmek üçin öz ýönekeý hasaplaýjymyzy ulanýarys; adyňyz ýa-da e-poçtaňyz ýygnalmaýar.</p><p>Soraglar üçin: ' + WA + ', ' + POSTA + '</p>',
       terms: '<h1>Ulanyş şertleri</h1><p>Oýunlar mugt we şahsy ulanmak üçin. Oýunlaryň kody we dizaýny VuMaTech-e degişli; däp bolan oýunlaryň düzgünleri halkyň umumy mirasy.</p><p>Saýt «bar bolşy ýaly» hödürlenýär; ony hemişe işleýän ýagdaýda saklamaga çalyşýarys.</p>'
     }

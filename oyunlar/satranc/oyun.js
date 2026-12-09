@@ -560,7 +560,7 @@
     var tarih = new Date(), t = tarih.getFullYear() + '.' + ('0' + (tarih.getMonth() + 1)).slice(-2) + '.' + ('0' + tarih.getDate()).slice(-2);
     var sonucStr = '*';
     if (sonuc) sonucStr = sonuc.kazanan === 1 ? '1-0' : (sonuc.kazanan === -1 ? '0-1' : '1/2-1/2');
-    var g = '[Event "VuMaTech Game"]\n[Site "https://game.vumatech.net/oyunlar/satranc/"]\n[Date "' + t + '"]\n' +
+    var g = '[Event "VuMaTech"]\n[Site "https://game.vumatech.net/oyunlar/satranc/"]\n[Date "' + t + '"]\n' +
       '[White "' + oyuncuAdi(1).replace(/"/g, '') + '"]\n[Black "' + oyuncuAdi(-1).replace(/"/g, '') + '"]\n[Result "' + sonucStr + '"]\n\n';
     var govde = '';
     for (var i = 0; i < sanlar.length; i++) govde += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + sanlar[i] + ' ';
