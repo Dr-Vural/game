@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#2b1d12">
+  <title>Керпич | Түрк дүйнөсүнүн салттуу оюндары</title>
+  <meta name="description" content="Керпич: түшкөн кыштарды жайгаштырып, катарларды толтур. Жарнамасыз, акысыз. Kerpiç: düşen tuğlaları yerleştir, sıraları doldur. Reklamsız ve ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:title" content="Керпич | Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:description" content="Түшкөн кыштарды жайгаштырып, катарларды толтур. Жарнамасыз, акысыз.">
+  <meta property="og:url" content="https://game.vumatech.net/oyunlar/kerpic/">
+  <link rel="canonical" href="https://game.vumatech.net/oyunlar/kerpic/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('vmt-tema');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
+  <link rel="stylesheet" href="/oyunlar/toguz-korgool/stil.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <select id="dil" aria-label="Тил">
+      <option value="ky">KY</option><option value="kk">KK</option><option value="uz">UZ</option><option value="az">AZ</option><option value="tk">TK</option><option value="tr">TR</option><option value="ru">RU</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Тема">◐</button>
+  </div>
+</header>
+
+<main class="oy-sayfa">
+  <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Дүйнөлүк классикалар</span></nav>
+  <h1 data-t="baslik">Керпич</h1>
+  <p class="oy-alt" data-t="altBaslik">Түшкөн кыштарды жайгаштырып, катарларды толтур. Жарнамасыз жана акысыз.</p>
+
+  <section class="tk-ayar">
+    <label><span data-t="ilkSeviye">Баштапкы деңгээл</span>
+      <select id="ilkSeviye">
+        <option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="10">10</option><option value="15">15</option>
+      </select>
+    </label>
+    <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
+    <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
+  </section>
+
+  <section class="kp-alan">
+    <div class="kp-tahta-kutu">
+      <canvas id="tahta" class="kp-tahta" tabindex="0" aria-label="Kerpiç"></canvas>
+    </div>
+    <aside class="kp-yan">
+      <div class="kp-bilgi"><span data-t="puan">Упай</span><b id="puan">0</b></div>
+      <div class="kp-bilgi"><span data-t="rekor">Рекорд</span><b id="rekor">0</b></div>
+      <div class="kp-bilgi"><span data-t="satir">Катар</span><b id="satir">0</b></div>
+      <div class="kp-bilgi"><span data-t="seviye">Деңгээл</span><b id="seviyeDeger">1</b></div>
+      <div class="kp-bilgi kp-on"><span data-t="siradaki">Кийинки</span><canvas id="siradaki"></canvas></div>
+      <button id="duraklat" class="oy-dugme ana">▶</button>
+    </aside>
+  </section>
+
+  <div class="kp-dugmeler" aria-hidden="true">
+    <button class="oy-dugme" data-eylem="sol">◀</button>
+    <button class="oy-dugme" data-eylem="cevir">⟳</button>
+    <button class="oy-dugme" data-eylem="sag">▶</button>
+    <button class="oy-dugme" data-eylem="asagi">▼</button>
+    <button class="oy-dugme" data-eylem="dusur">⤓</button>
+  </div>
+  <p class="tk-durum" id="durum" aria-live="polite"></p>
+
+  <section class="oy-kart" id="kurallar" hidden>
+    <h2 data-t="kurallar">Эрежелер</h2>
+    <div id="kuralMetni"></div>
+  </section>
+</main>
+
+<footer class="oy-alt-bilgi">
+  © 2026 VuMaTech · <span data-site-adi>Түрк дүйнөсүнүн салттуу оюндары</span> · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+</footer>
+
+<script src="kurallar.js?v=1"></script>
+<script src="/oyunlar/ortak-diller.js?v=1"></script>
+<script src="diller.js?v=1"></script>
+<script src="/oyunlar/ortak.js?v=3"></script>
+<script src="oyun.js?v=1"></script>
+<script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
+</body>
+</html>
