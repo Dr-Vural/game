@@ -1,0 +1,44 @@
+/* Go sayfası */
+.tk-ayar label[hidden] { display: none; }
+.go-alan-kap { width: min(620px, max(300px, calc(100vh - 240px)), 100%); margin: 0 auto; }
+.go-oyuncular { display: flex; gap: 10px; margin-bottom: 10px; }
+.go-oyuncu { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 8px 12px; font-weight: 800; min-width: 0; }
+.go-oyuncu b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.go-oyuncu small { margin-left: auto; color: var(--soluk); font-weight: 700; white-space: nowrap; }
+.go-oyuncu small span { color: var(--yazi); font-weight: 900; font-size: 16px; }
+.go-mini { width: 20px; height: 20px; border-radius: 50%; flex: none; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.go-mini.siyah { background: radial-gradient(circle at 35% 30%, #6b6560, #0d0b0a 70%); }
+.go-mini.beyaz { background: radial-gradient(circle at 35% 30%, #fff, #d9cfbd 70%); }
+
+.go-tahta {
+  aspect-ratio: 1; width: 100%; border-radius: 10px;
+  background:
+    repeating-linear-gradient(87deg, rgba(120, 70, 20, .07) 0 2px, transparent 2px 9px),
+    radial-gradient(ellipse at 30% 20%, #f2cf8c, #dcae62 60%, #c99549);
+  box-shadow: inset 0 0 0 2px rgba(80, 45, 10, .35), var(--golge);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.go-tahta svg { display: block; width: 100%; height: 100%; }
+.go-cizgi line { stroke: #4a2c10; stroke-width: 2.4; }
+.go-tahta.n19 .go-cizgi line { stroke-width: 1.8; }
+.go-yildiz { fill: #4a2c10; }
+.go-koor text { fill: #6b4521; font: 700 24px Inter, sans-serif; text-anchor: middle; dominant-baseline: middle; opacity: .8; }
+.go-tahta.n19 .go-koor text { font-size: 18px; }
+.go-tik { fill: transparent; cursor: pointer; }
+.go-golge { fill: rgba(0, 0, 0, .28); }
+.go-hayalet { opacity: .45; pointer-events: none; }
+.go-tas { pointer-events: none; }
+.go-tas.olu { opacity: .4; }
+.go-son.a { fill: #f8fafc; }
+.go-son.k { fill: #1f2937; }
+.go-alan { pointer-events: none; }
+.go-alan.s { fill: #111; }
+.go-alan.b { fill: #fff; stroke: #333; stroke-width: 1.5; }
+
+.go-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+.oy-dugme:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  .go-oyuncu { padding: 6px 8px; font-size: 14px; }
+}
