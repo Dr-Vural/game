@@ -65,11 +65,12 @@
     if (seviye === 3 && bos <= 12) derinlik = bos;
     var enIyi = l[0], enDeger = -Infinity, renk = d.sira;
     l.sort(function (a, b) { return AGIRLIK[b] - AGIRLIK[a]; });
+    var gurultu = seviye === 2 ? 6 : 1;
     for (var i = 0; i < l.length; i++) {
       var c = R.kopya(d);
       R.oyna(c, l[i]);
-      var v = c.sira === renk ? ara(c, derinlik - 1, -Infinity, Infinity, renk) : -ara(c, derinlik - 1, -Infinity, -enDeger, -renk);
-      v += Math.random() * (seviye === 2 ? 6 : 1);
+      var v = c.sira === renk ? ara(c, derinlik - 1, -Infinity, Infinity, renk) : -ara(c, derinlik - 1, -Infinity, -(enDeger - gurultu), -renk);
+      v += Math.random() * gurultu;
       if (v > enDeger) { enDeger = v; enIyi = l[i]; }
     }
     return enIyi;

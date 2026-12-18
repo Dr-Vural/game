@@ -1,0 +1,44 @@
+/* Timur satrancı sayfası */
+.tk-ayar label[hidden] { display: none; }
+.tm-alan { width: min(620px, max(300px, calc((100vh - 230px) * 1.1)), 100%); margin: 0 auto; }
+.tm-oyuncular { display: flex; gap: 10px; margin-bottom: 10px; }
+.tm-oyuncu { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 8px 12px; font-weight: 800; min-width: 0; }
+.tm-oyuncu b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-mini { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.tm-mini.beyaz { background: radial-gradient(circle at 35% 30%, #fffaf0, #e3cfa6 70%); }
+.tm-mini.siyah { background: radial-gradient(circle at 35% 30%, #7a3b2a, #2b0f08 70%); }
+
+.tm-tahta {
+  display: grid; grid-template-columns: repeat(11, 1fr); aspect-ratio: 11 / 10; width: 100%; padding: 8px;
+  background: linear-gradient(160deg, #6b3d1c, #3e2210); border-radius: 14px; box-shadow: var(--golge);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.tm-k { border: 0; padding: 0; margin: 0; position: relative; background: #ecd9b0; cursor: pointer; container-type: inline-size; }
+.tm-k.koyu { background: #c79a5e; }
+.tm-k.son { background: #e9c46a; }
+.tm-k.koyu.son { background: #d4a73c; }
+.tm-k.secili { box-shadow: inset 0 0 0 3px #0e7490; }
+.tm-k.hedef::after { content: ''; position: absolute; inset: 37%; border-radius: 50%; background: rgba(14, 116, 144, .55); pointer-events: none; }
+.tm-k.hedef.al::after { inset: 4%; background: none; border: 3px solid rgba(14, 116, 144, .75); }
+.tm-k.sahta { background: radial-gradient(circle, #f87171 20%, #b91c1c 80%); }
+.tm-tas {
+  position: absolute; inset: 7%; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 58cqw; line-height: 1; pointer-events: none;
+}
+.tm-tas.beyaz, .tm-tas.siyah { box-shadow: 0 2px 3px rgba(0, 0, 0, .45); }
+.tm-tas.beyaz { background: radial-gradient(circle at 35% 30%, #fffaf0, #e3cfa6 70%); border: 2px solid #8a6a3a; color: #3b2a14; }
+.tm-tas.siyah { background: radial-gradient(circle at 35% 30%, #7a3b2a, #2b0f08 70%); border: 2px solid #120604; color: #f4e3c3; }
+.tm-tas.piyon { font-size: 62cqw; }
+
+.tm-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 10px; }
+.oy-dugme:disabled { opacity: .45; cursor: default; }
+
+.tm-liste { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.tm-liste li { display: flex; align-items: center; gap: 10px; }
+.tm-liste .tm-tas { position: static; flex: none; width: 34px; height: 34px; font-size: 19px; }
+
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  .tm-tahta { padding: 4px; border-radius: 10px; }
+  .tm-tas { inset: 4%; border-width: 1px; }
+}
