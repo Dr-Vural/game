@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#9b7442">
+  <title>Ордо | Түрк дүйнөсүнүн салттуу оюндары</title>
+  <meta name="description" content="Ордо: сака менен тегеректеги ашыктарды атып чыгаруу. Компьютерге каршы же эки киши. Жарнамасыз. Ordo: saka ile aşık atma oyunu, reklamsız ve ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:title" content="Ордо | Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:description" content="Кыргыздын салттуу ашык оюну. Жарнамасыз, акысыз.">
+  <meta property="og:url" content="https://game.vumatech.net/oyunlar/ordo/">
+  <link rel="canonical" href="https://game.vumatech.net/oyunlar/ordo/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('vmt-tema');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
+  <link rel="stylesheet" href="/oyunlar/toguz-korgool/stil.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <select id="dil" aria-label="Тил">
+      <option value="ky">KY</option><option value="kk">KK</option><option value="uz">UZ</option><option value="az">AZ</option><option value="tk">TK</option><option value="tr">TR</option><option value="ru">RU</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Тема">◐</button>
+  </div>
+</header>
+
+<main class="oy-sayfa">
+  <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Түрк дүйнөсүнүн оюндары</span></nav>
+  <h1 data-t="baslik">Ордо</h1>
+  <p class="oy-alt" data-t="altBaslik">Сака менен тегеректеги ашыктарды атып чыгар. Компьютерге каршы же эки киши. Жарнамасыз жана акысыз.</p>
+
+  <section class="tk-ayar">
+    <label><span data-t="mod">Оюн түрү</span>
+      <select id="mod">
+        <option value="ai" data-t="modAi">Компьютерге каршы</option>
+        <option value="iki" data-t="modIki">Эки киши</option>
+      </select>
+    </label>
+    <label id="seviyeKutu"><span data-t="seviye">Деңгээл</span>
+      <select id="seviye">
+        <option value="1" data-t="kolay">Жеңил</option>
+        <option value="2" data-t="orta" selected>Орто</option>
+        <option value="3" data-t="zor">Оор</option>
+      </select>
+    </label>
+    <label><span data-t="asikSay">Ашык</span>
+      <select id="asikSay">
+        <option value="7">7</option>
+        <option value="9" selected>9</option>
+        <option value="11">11</option>
+      </select>
+    </label>
+    <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
+    <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
+  </section>
+
+  <section class="or-alan">
+    <div class="or-oyuncular" id="oyuncular"></div>
+    <canvas id="tuval" class="or-tuval" aria-label="Ордо"></canvas>
+    <p class="tk-durum" id="durum" aria-live="polite"></p>
+  </section>
+
+  <section class="oy-kart" id="kurallar" hidden>
+    <h2 data-t="kurallar">Эрежелер</h2>
+    <div id="kuralMetni"></div>
+  </section>
+</main>
+
+<footer class="oy-alt-bilgi">
+  © 2026 VuMaTech · <span data-site-adi>Түрк дүйнөсүнүн салттуу оюндары</span> · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+</footer>
+
+<script src="fizik.js?v=1"></script>
+<script src="/oyunlar/ortak-diller.js?v=1"></script>
+<script src="diller.js?v=1"></script>
+<script src="/oyunlar/ortak.js?v=3"></script>
+<script src="oyun.js?v=1"></script>
+<script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
+</body>
+</html>
