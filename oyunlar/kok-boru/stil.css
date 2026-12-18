@@ -1,0 +1,20 @@
+/* Kök Börü sayfası */
+.tk-ayar label[hidden] { display: none; }
+.kb-alan { max-width: 1000px; margin: 0 auto; }
+.kb-tablo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; font-weight: 800; }
+.kb-takim { display: flex; align-items: center; gap: 8px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 8px 14px; min-width: 0; }
+.kb-takim i { width: 14px; height: 14px; border-radius: 50%; }
+.kb-takim.mavi i { background: #2563eb; }
+.kb-takim.kirmizi i { background: #dc2626; }
+.kb-takim b { font-size: 24px; font-weight: 900; }
+.kb-saat { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+.kb-tuval { display: block; margin: 0 auto; border-radius: 14px; box-shadow: var(--golge); touch-action: none; user-select: none; -webkit-user-select: none; }
+.kb-dugmeler { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.kb-dugmeler .oy-dugme { min-width: 120px; padding: 12px 18px; font-size: 16px; }
+#kapBtn { display: none; }
+@media (pointer: coarse) { #kapBtn { display: inline-block; } }
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  .kb-takim { padding: 6px 8px; font-size: 13px; }
+  .kb-takim b { font-size: 20px; }
+}
