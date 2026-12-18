@@ -1,0 +1,48 @@
+/* Sudoku sayfası */
+.sd-alan { width: min(520px, 100%); margin: 0 auto; }
+.sd-bilgi { display: flex; gap: 10px; justify-content: space-between; margin-bottom: 10px; }
+.sd-bilgi div { flex: 1; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 6px 10px; text-align: center; }
+.sd-bilgi span { display: block; font-size: 11px; font-weight: 700; color: var(--soluk); text-transform: uppercase; letter-spacing: .4px; }
+.sd-bilgi b { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+.sd-tahta {
+  --cerceve: #3d2a1a; --hucre: #fffdf8; --ince: #d9cdb6; --kalin: #3d2a1a;
+  --verilen: #1f2937; --girilen: #1d4ed8; --iliskili: #f3eadb; --secili: #fde68a; --ayni: #fcd9a8;
+  display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; width: 100%;
+  border: 3px solid var(--kalin); border-radius: 10px; overflow: hidden; background: var(--kalin); gap: 1px;
+  box-shadow: var(--golge); user-select: none; -webkit-user-select: none;
+}
+[data-theme="dark"] .sd-tahta {
+  --hucre: #221c15; --ince: #3a3127; --kalin: #c4a265; --verilen: #f3ede3; --girilen: #7cb4ff;
+  --iliskili: #2d251c; --secili: #6b5420; --ayni: #4d3a1c;
+}
+.sd-h {
+  border: 0; margin: 0; padding: 0; background: var(--hucre); color: var(--girilen);
+  font: inherit; font-size: clamp(16px, 5.4vw, 28px); font-weight: 700; cursor: pointer; position: relative;
+  display: flex; align-items: center; justify-content: center; min-width: 0;
+}
+.sd-h:nth-child(9n+3), .sd-h:nth-child(9n+6) { margin-right: 2px; }
+.sd-h:nth-child(n+19):nth-child(-n+27), .sd-h:nth-child(n+46):nth-child(-n+54) { margin-bottom: 2px; }
+.sd-h.verilen { color: var(--verilen); font-weight: 900; }
+.sd-h.iliskili { background: var(--iliskili); }
+.sd-h.ayni { background: var(--ayni); }
+.sd-h.secili { background: var(--secili); }
+.sd-h.yanlis { color: #dc2626; }
+.sd-h.verilen.yanlis { color: #dc2626; }
+.sd-not { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 1px; }
+.sd-not i { font-style: normal; font-size: clamp(7px, 1.9vw, 11px); font-weight: 600; color: var(--soluk); display: flex; align-items: center; justify-content: center; }
+.sd-tahta.cozuldu .sd-h { animation: sd-parla .9s ease; }
+@keyframes sd-parla { 40% { background: #bbf7d0; } }
+
+.sd-tuslar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin-top: 12px; }
+.sd-rakam { padding: 10px 0; font-size: 20px; position: relative; }
+.sd-rakam small { position: absolute; top: 2px; right: 5px; font-size: 10px; color: var(--soluk); font-weight: 700; }
+.sd-rakam.tamam { opacity: .35; }
+.sd-araclar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.sd-secenek { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soluk); }
+
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  .sd-tuslar { gap: 3px; }
+  .sd-rakam { padding: 9px 0; font-size: 18px; border-radius: 8px; }
+}
