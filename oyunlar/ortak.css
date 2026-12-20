@@ -83,3 +83,26 @@ a { color: var(--vurgu2); }
 .cv-avatarlar > span { font-size: 12px; font-weight: 700; color: var(--soluk); width: 100%; }
 .cv-av { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--cizgi); background: var(--zemin); font-size: 22px; cursor: pointer; line-height: 1; }
 .cv-av.secili { border-color: var(--vurgu); box-shadow: 0 0 0 3px rgba(234, 88, 12, .2); }
+
+/* Şu an sitede olanlar */
+.canli-sayi {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 13px; font-weight: 700; color: var(--soluk);
+  padding: 6px 10px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--kart);
+}
+.canli-sayi::before, .oyun-canli::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex: none;
+  animation: canli-nabiz 2s ease-in-out infinite;
+}
+@keyframes canli-nabiz { 50% { opacity: .35; } }
+.canli-sayi b { color: var(--yazi); }
+@media (max-width: 640px) { .canli-ek { display: none; } }
+@media (max-width: 480px) { .canli-sayi { font-size: 12px; padding: 5px 8px; gap: 5px; } .oy-ust-sag { gap: 6px; } }
+@media (max-width: 420px) { .canli-et { display: none; } }
+.oyun-kart { position: relative; }
+.oyun-canli {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; color: #fff; background: rgba(20, 18, 14, .72);
+  padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+}
+@media (prefers-reduced-motion: reduce) { .canli-sayi::before, .oyun-canli::before { animation: none; } }

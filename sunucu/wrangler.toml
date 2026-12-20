@@ -10,6 +10,18 @@ class_name = "Oda"
 name = "LOBI"
 class_name = "Lobi"
 
+[[durable_objects.bindings]]
+name = "SAYAC"
+class_name = "Sayac"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Oda", "Lobi"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Sayac"]
+
+[vars]
+# Yönetim sayfasını koruyan erişim uygulamasının kimliği (gizli değildir)
+ACCESS_AUD = "18f33cf6a72a594dd38f2f69426953e271ccb8234d0ceb0e8f34dae42c2cdcc7"
