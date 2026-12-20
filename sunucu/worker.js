@@ -13,6 +13,7 @@ import '../oyunlar/timur/kurallar.js';
 import '../oyunlar/xox/kurallar.js';
 import '../oyunlar/kart.js';
 import '../oyunlar/pisti/kurallar.js';
+import '../oyunlar/pis-yedili/kurallar.js';
 import { Sayac, canliIstek } from './sayac.js';
 
 const SK = globalThis.SatrancKural;
@@ -25,9 +26,10 @@ const GOK = globalThis.GoKural;
 const TMK = globalThis.TimurKural;
 const XK = globalThis.XoxKural;
 const PK = globalThis.PistiKural;
+const PYK = globalThis.PisKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur', 'xox3', 'xox5', 'xox7', 'pisti'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur', 'xox3', 'xox5', 'xox7', 'pisti', 'yedili'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -261,8 +263,60 @@ const PISTI = {
   }
 };
 
+// Pis Yedili (iki kişi): hamle { t: 'at', k: kart, r: renk (vale için) } | { t: 'cek' } | { t: 'pas' }.
+// Ceza puanı 101'e ulaşınca oyun biter; toplam cezası az olan kazanır.
+function yediliUygula(m, s, h) {
+  if (h.t === 'at') return PYK.oyna(m, s, h.k, h.r);
+  if (h.t === 'cek') return PYK.cek(m, s);
+  if (h.t === 'pas') return PYK.pas(m, s);
+  return false;
+}
+const YEDILI = {
+  kendiSirasi: true,
+  baslangic() {
+    const ilk = rastgele() < 0.5 ? 0 : 1, m = PYK.yeniEl(2, ilk, rastgele);
+    return { m, toplam: [0, 0], ilk, elNo: 1, sonEl: null, sira: m.sira, bitti: false, kazanan: null };
+  },
+  yasal(d, h) {
+    if (!h || typeof h !== 'object' || !['at', 'cek', 'pas'].includes(h.t)) return false;
+    if (h.t === 'at' && (!Number.isInteger(h.k) || (h.r != null && !Number.isInteger(h.r)))) return false;
+    return !!yediliUygula(JSON.parse(JSON.stringify(d.m)), d.sira, h);
+  },
+  oyna(d, h) {
+    yediliUygula(d.m, d.sira, { t: h.t, k: h.k, r: h.r });
+    if (d.m.bitti) {
+      const p = d.m.puan;
+      d.toplam[0] += p[0]; d.toplam[1] += p[1];
+      d.sonEl = { elNo: d.elNo, puan: p, kazanan: d.m.kazanan };
+      if (Math.max(d.toplam[0], d.toplam[1]) >= PYK.HEDEF) {
+        d.bitti = true;
+        d.kazanan = d.toplam[0] === d.toplam[1] ? -1 : d.toplam[0] < d.toplam[1] ? 0 : 1;
+        return;
+      }
+      d.ilk = 1 - d.ilk; d.elNo++;
+      d.m = PYK.yeniEl(2, d.ilk, rastgele);
+    }
+    d.sira = d.m.sira;
+  },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; },
+  // Rakibin eli, deste, yığının alttaki kartları ve rakibin çektiği kart gizlenir
+  gorunum(d, koltuk) {
+    const m = d.m, gizle = (a) => a.map(() => null);
+    const son = m.son && m.son.tur === 'cek' && m.son.oyuncu !== koltuk ? { ...m.son, kart: null } : m.son;
+    return {
+      ...d,
+      m: {
+        ...m, son,
+        deste: gizle(m.deste),
+        eller: m.eller.map((e, s) => (s === koltuk || m.bitti ? e : gizle(e))),
+        yigin: m.yigin.map((k, j) => (j === m.yigin.length - 1 ? k : null))
+      }
+    };
+  }
+};
+
 const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS, reversi: REVERSI, go9: goKurali(9), go13: goKurali(13), go19: goKurali(19), timur: TIMUR,
-  xox3: xoxKurali(3), xox5: xoxKurali(5), xox7: xoxKurali(7), pisti: PISTI };
+  xox3: xoxKurali(3), xox5: xoxKurali(5), xox7: xoxKurali(7), pisti: PISTI, yedili: YEDILI };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;
