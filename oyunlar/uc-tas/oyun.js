@@ -7,7 +7,7 @@
   var METIN = {
     ky: {
       sayfaBasligi: 'Үч таш', anaSayfa: 'Башкы бет', klasikler: 'Түрк дүйнөсүнүн оюндары',
-      baslik: 'Үч таш', altBaslik: 'Компьютерге каршы, бир түзмөктө эки киши же онлайн чыныгы адам менен. Жарнамасыз жана акысыз.',
+      baslik: 'Үч таш', altBaslik: 'Компьютерге каршы же бир түзмөктө эки киши. Жарнамасыз жана акысыз.',
       mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)', modCevrimici: 'Онлайн (чыныгы адам менен)',
       seviye: 'Деңгээл', kolay: 'Жеңил', orta: 'Орто', zor: 'Оор', renk: 'Түс', beyaz: 'Ак', siyah: 'Кара',
       yeniOyun: 'Жаңы оюн', kurallar: 'Эрежелер', geriAl: '↶ Артка',
@@ -27,7 +27,7 @@
     },
     ru: {
       sayfaBasligi: 'Три камня', anaSayfa: 'Главная', klasikler: 'Игры тюркского мира',
-      baslik: 'Три камня', altBaslik: 'Против компьютера, вдвоём на одном устройстве или онлайн с живым соперником. Без рекламы и бесплатно.',
+      baslik: 'Три камня', altBaslik: 'Против компьютера или вдвоём на одном устройстве. Без рекламы и бесплатно.',
       mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)', modCevrimici: 'Онлайн (с живым соперником)',
       seviye: 'Уровень', kolay: 'Лёгкий', orta: 'Средний', zor: 'Сложный', renk: 'Цвет', beyaz: 'Белые', siyah: 'Чёрные',
       yeniOyun: 'Новая игра', kurallar: 'Правила', geriAl: '↶ Отменить',
@@ -47,7 +47,7 @@
     },
     tr: {
       sayfaBasligi: 'Üç Taş', anaSayfa: 'Ana sayfa', klasikler: 'Türk dünyası oyunları',
-      baslik: 'Üç Taş', altBaslik: 'Bilgisayara karşı, aynı cihazda iki kişi ya da çevrim içi gerçek bir rakiple. Reklamsız ve ücretsiz.',
+      baslik: 'Üç Taş', altBaslik: 'Bilgisayara karşı ya da aynı cihazda iki kişi. Reklamsız ve ücretsiz.',
       mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)', modCevrimici: 'Çevrim içi (gerçek rakip)',
       seviye: 'Seviye', kolay: 'Kolay', orta: 'Orta', zor: 'Zor', renk: 'Renk', beyaz: 'Beyaz', siyah: 'Siyah',
       yeniOyun: 'Yeni oyun', kurallar: 'Kurallar', geriAl: '↶ Geri al',
@@ -67,7 +67,7 @@
     },
     en: {
       sayfaBasligi: 'Three Stones', anaSayfa: 'Home', klasikler: 'Games of the Turkic world',
-      baslik: 'Three Stones', altBaslik: 'Against the computer, two players on one device, or online against a real opponent. No ads, free to play.',
+      baslik: 'Three Stones', altBaslik: 'Against the computer or two players on one device. No ads, free to play.',
       mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)', modCevrimici: 'Online (real opponent)',
       seviye: 'Level', kolay: 'Easy', orta: 'Medium', zor: 'Hard', renk: 'Colour', beyaz: 'White', siyah: 'Black',
       yeniOyun: 'New game', kurallar: 'Rules', geriAl: '↶ Undo',
@@ -406,7 +406,8 @@
   cv.kur({ oyun: 'uctas', O: O, panel: $('cevrimici'), mesaj: cvMesaj, beraberlik: true });
   O.dilDegisince(function () { kurallariCiz(); ciz(); });
   O.kur(METIN);
-  var davet = cv.davetKodu();
+  // Çevrim içi seçenek sayfada yoksa davet bağlantısı yok sayılır
+  var davet = document.querySelector('#mod option[value="cevrimici"]') ? cv.davetKodu() : null;
   if (davet) $('mod').value = 'cevrimici';
   yeniOyun();
   if (davet) {
