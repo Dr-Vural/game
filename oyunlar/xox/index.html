@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
   <meta name="theme-color" content="#1e293b">
   <title>XOX | Түрк дүйнөсүнүн салттуу оюндары</title>
-  <meta name="description" content="XOX: X жана O белгилерин тизип, катарды биринчи толтур. 3×3, 5×5 же 7×7 тактада, компьютерге каршы же эки киши. Жарнамасыз, акысыз. XOX (tic-tac-toe): bilgisayara karşı ya da iki kişi, reklamsız ve ücretsiz.">
+  <meta name="description" content="XOX: X жана O белгилерин тизип, катарды биринчи толтур. 3×3, 5×5 же 7×7 тактада, компьютерге каршы, эки киши же онлайн. Жарнамасыз, акысыз. XOX (tic-tac-toe): bilgisayara karşı, iki kişi ya da çevrim içi, reklamsız ve ücretsiz.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Түрк дүйнөсүнүн салттуу оюндары">
   <meta property="og:title" content="XOX | Түрк дүйнөсүнүн салттуу оюндары">
-  <meta property="og:description" content="XOX: компьютерге каршы же эки киши. Жарнамасыз, акысыз.">
+  <meta property="og:description" content="XOX: компьютерге каршы, эки киши же онлайн. Жарнамасыз, акысыз.">
   <meta property="og:url" content="https://game.vumatech.net/oyunlar/xox/">
   <link rel="canonical" href="https://game.vumatech.net/oyunlar/xox/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -49,6 +49,7 @@
       <select id="mod">
         <option value="ai" data-t="modAi">Компьютерге каршы</option>
         <option value="iki" data-t="modIki">Эки киши</option>
+        <option value="cevrimici" data-t="modCevrimici">Онлайн</option>
       </select>
     </label>
     <label><span data-t="boyut">Такта</span>
@@ -68,6 +69,8 @@
     <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
     <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
   </section>
+
+  <section class="cv-panel" id="cevrimici" hidden></section>
 
   <section class="xo-alan">
     <div class="xo-skor"><span id="skorX"></span><span id="skorB"></span><span id="skorO"></span></div>
@@ -90,7 +93,8 @@
 <script src="/oyunlar/ortak-diller.js?v=1"></script>
 <script src="diller.js?v=1"></script>
 <script src="/oyunlar/ortak.js?v=4"></script>
-<script src="oyun.js?v=1"></script>
+<script src="/oyunlar/cevrimici.js?v=3"></script>
+<script src="oyun.js?v=2"></script>
 <script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
 </body>
 </html>

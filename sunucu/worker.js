@@ -10,6 +10,9 @@ import '../oyunlar/uc-tas/kurallar.js';
 import '../oyunlar/reversi/kurallar.js';
 import '../oyunlar/go/kurallar.js';
 import '../oyunlar/timur/kurallar.js';
+import '../oyunlar/xox/kurallar.js';
+import '../oyunlar/kart.js';
+import '../oyunlar/pisti/kurallar.js';
 import { Sayac, canliIstek } from './sayac.js';
 
 const SK = globalThis.SatrancKural;
@@ -20,9 +23,11 @@ const UTK = globalThis.UcKural;
 const RVK = globalThis.ReversiKural;
 const GOK = globalThis.GoKural;
 const TMK = globalThis.TimurKural;
+const XK = globalThis.XoxKural;
+const PK = globalThis.PistiKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur', 'xox3', 'xox5', 'xox7', 'pisti'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -207,7 +212,57 @@ const TIMUR = {
   kazanan(d) { return d.g.kazanan ? renkKoltuk(d, d.g.kazanan === 1) : -1; }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS, reversi: REVERSI, go9: goKurali(9), go13: goKurali(13), go19: goKurali(19), timur: TIMUR };
+// XOX: hamle hücre no. X ilk oynayandır (d.beyaz koltuğu).
+function xoxKurali(n) {
+  return {
+    baslangic() { return { g: XK.yeni(n), sira: 0, beyaz: 0, bitti: false }; },
+    yasal(d, i) { return Number.isInteger(i) && i >= 0 && i < n * n && d.g.t[i] === 0 && !d.g.bitti; },
+    oyna(d, i) { XK.oyna(d.g, i); d.bitti = d.g.bitti; d.sira = renkKoltuk(d, d.g.sira === 1); },
+    kazanan(d) { return d.g.kazanan ? renkKoltuk(d, d.g.kazanan === 1) : -1; }
+  };
+}
+
+// Pişti: hamle kart kodu. Desteyi sunucu karıştırır; her oyuncu yalnız kendi elini görür.
+function rastgele() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+const PISTI = {
+  kendiSirasi: true,
+  baslangic() {
+    const ilk = rastgele() < 0.5 ? 0 : 1, m = PK.yeniEl(ilk, rastgele);
+    return { m, toplam: [0, 0], ilk, elNo: 1, sonEl: null, olay: null, sira: m.sira, bitti: false, kazanan: null };
+  },
+  yasal(d, k) { return Number.isInteger(k) && d.m.eller[d.sira].includes(k); },
+  oyna(d, k) {
+    d.olay = PK.oyna(d.m, d.sira, k);
+    if (d.m.bitti) {
+      const p = d.m.puan;
+      d.toplam[0] += p[0].toplam; d.toplam[1] += p[1].toplam;
+      d.sonEl = { elNo: d.elNo, puan: p };
+      const lider = d.toplam[0] >= d.toplam[1] ? 0 : 1;
+      if (d.toplam[lider] >= PK.HEDEF && d.toplam[0] !== d.toplam[1]) { d.bitti = true; d.kazanan = lider; return; }
+      d.ilk = 1 - d.ilk; d.elNo++;
+      d.m = PK.yeniEl(d.ilk, rastgele);
+    }
+    d.sira = d.m.sira;
+  },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; },
+  // Oyuncuya giden görünüm: rakibin eli, deste ve yerdeki kapalı kartlar gizlenir
+  gorunum(d, koltuk) {
+    const m = d.m, gizle = (a) => a.map(() => null);
+    return {
+      ...d,
+      m: {
+        ...m,
+        deste: gizle(m.deste),
+        eller: m.eller.map((e, s) => (s === koltuk ? e : gizle(e))),
+        yer: m.yer.map((k, j) => (j < m.kapali ? null : k)),
+        aldi: m.aldi.map(gizle)
+      }
+    };
+  }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS, reversi: REVERSI, go9: goKurali(9), go13: goKurali(13), go19: goKurali(19), timur: TIMUR,
+  xox3: xoxKurali(3), xox5: xoxKurali(5), xox7: xoxKurali(7), pisti: PISTI };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;
@@ -330,7 +385,7 @@ export class Oda extends DurableObject {
     return {
       tip: 'oda', oyun: k.oyun, kod: k.kod, koltuk,
       oyuncular: k.oyuncular.map((o, i) => (o ? { ad: o.ad, av: o.av || 0, bagli: this.bagliMi(i) } : null)),
-      durum: k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null,
+      durum: k.durum && KURALLAR[k.oyun].gorunum ? KURALLAR[k.oyun].gorunum(k.durum, koltuk) : k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null,
       teklif: k.teklif ?? null, skor: k.skor || [0, 0], tempo: k.tempo || null, simdi: Date.now(), ...ekstra
     };
   }

@@ -2,7 +2,7 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Пишти", "baslik": "Пишти", "klasikler": "Әлем классикасы", "anaSayfa": "Басты бет",
-    "altBaslik": "Үстелдегі картаны дәл сондай картамен немесе валетпен ал. Жалғыз картаны алсаң, пишти! Компьютерге қарсы. Жарнамасыз және тегін.",
+    "altBaslik": "Үстелдегі картаны дәл сондай картамен немесе валетпен ал. Жалғыз картаны алсаң, пишти! Компьютерге қарсы немесе онлайн. Жарнамасыз және тегін.",
     "seviye": "Деңгей", "kolay": "Жеңіл", "orta": "Орташа", "zor": "Қиын", "yeniOyun": "Жаңа ойын", "kurallar": "Ережелер", "yeniEl": "Келесі қол",
     "sen": "Сіз", "rakip": "Айбек", "aldi": "Алғаны", "pisti": "Пишти", "deste": "Колода", "yer": "Үстелде", "toplam": "Барлығы",
     "senin": "Сіздің кезегіңіз: картаны басыңыз.", "oynuyor": "{ad} ойланып жатыр...", "aldiMsg": "{ad} {n} картаны алды.", "pistiMsg": "{ad}: ПИШТИ! +{p}",
@@ -19,7 +19,7 @@
   },
   "uz": {
     "sayfaBasligi": "Pishti", "baslik": "Pishti", "klasikler": "Jahon klassikasi", "anaSayfa": "Bosh sahifa",
-    "altBaslik": "Stoldagi kartani xuddi shunday karta yoki valet bilan oling. Yolgʻiz kartani olsangiz, pishti! Kompyuterga qarshi. Reklamasiz va bepul.",
+    "altBaslik": "Stoldagi kartani xuddi shunday karta yoki valet bilan oling. Yolgʻiz kartani olsangiz, pishti! Kompyuterga qarshi yoki onlayn. Reklamasiz va bepul.",
     "seviye": "Daraja", "kolay": "Oson", "orta": "Oʻrta", "zor": "Qiyin", "yeniOyun": "Yangi oʻyin", "kurallar": "Qoidalar", "yeniEl": "Keyingi qoʻl",
     "sen": "Siz", "rakip": "Oybek", "aldi": "Olgani", "pisti": "Pishti", "deste": "Dasta", "yer": "Stolda", "toplam": "Jami",
     "senin": "Navbat sizda: kartani bosing.", "oynuyor": "{ad} oʻylamoqda...", "aldiMsg": "{ad} {n} ta kartani oldi.", "pistiMsg": "{ad}: PISHTI! +{p}",
@@ -36,7 +36,7 @@
   },
   "az": {
     "sayfaBasligi": "Pişti", "baslik": "Pişti", "klasikler": "Dünya klassikləri", "anaSayfa": "Ana səhifə",
-    "altBaslik": "Yerdəki kartı eyni kartla və ya valetlə götür. Tək kartı götürsən, pişti! Kompüterə qarşı. Reklamsız və pulsuz.",
+    "altBaslik": "Yerdəki kartı eyni kartla və ya valetlə götür. Tək kartı götürsən, pişti! Kompüterə qarşı və ya onlayn. Reklamsız və pulsuz.",
     "seviye": "Səviyyə", "kolay": "Asan", "orta": "Orta", "zor": "Çətin", "yeniOyun": "Yeni oyun", "kurallar": "Qaydalar", "yeniEl": "Növbəti əl",
     "sen": "Sən", "rakip": "Aybəy", "aldi": "Götürdüyü", "pisti": "Pişti", "deste": "Dəstə", "yer": "Yerdə", "toplam": "Cəmi",
     "senin": "Növbə səndədir: kartı at.", "oynuyor": "{ad} düşünür...", "aldiMsg": "{ad} {n} kart götürdü.", "pistiMsg": "{ad}: PİŞTİ! +{p}",
@@ -53,7 +53,7 @@
   },
   "tk": {
     "sayfaBasligi": "Pişti", "baslik": "Pişti", "klasikler": "Dünýä nusgawylary", "anaSayfa": "Baş sahypa",
-    "altBaslik": "Ýerdäki kartany şol kart ýa-da walet bilen al. Ýeke kartany alsaň, pişti! Kompýutere garşy. Mahabatsyz we mugt.",
+    "altBaslik": "Ýerdäki kartany şol kart ýa-da walet bilen al. Ýeke kartany alsaň, pişti! Kompýutere garşy ýa-da onlaýn. Mahabatsyz we mugt.",
     "seviye": "Dereje", "kolay": "Aňsat", "orta": "Orta", "zor": "Kyn", "yeniOyun": "Täze oýun", "kurallar": "Düzgünler", "yeniEl": "Indiki el",
     "sen": "Sen", "rakip": "Aýbek", "aldi": "Alany", "pisti": "Pişti", "deste": "Deste", "yer": "Ýerde", "toplam": "Jemi",
     "senin": "Nobat seniňki: karta bas.", "oynuyor": "{ad} pikirlenýär...", "aldiMsg": "{ad} {n} karta aldy.", "pistiMsg": "{ad}: PIŞTI! +{p}",
