@@ -2,7 +2,7 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Реверси", "baslik": "Реверси",
-    "altBaslik": "Қарсыластың тастарын қоршап, өз түсіңізге айналдырыңыз. Компьютерге қарсы немесе екі адам. Жарнамасыз және тегін.",
+    "altBaslik": "Қарсыластың тастарын қоршап, өз түсіңізге айналдырыңыз. Компьютерге қарсы, екі адам немесе онлайн. Жарнамасыз және тегін.",
     "renk": "Түс", "siyahRenk": "Қара (бірінші)", "beyazRenk": "Ақ", "ipucuGoster": "Мүмкін жүрістерді көрсету",
     "siyah": "Қара", "beyaz": "Ақ", "siraSen": "Сіздің кезегіңіз.",
     "pas": "{ad} жүре алмайды, кезек өтеді.", "kazandi": "{ad} жеңді! {a}:{b}", "berabere": "Тең! {a}:{b}",
@@ -16,7 +16,7 @@
   },
   "uz": {
     "sayfaBasligi": "Reversi", "baslik": "Reversi",
-    "altBaslik": "Raqib toshlarini oʻrab, oʻz rangingizga aylantiring. Kompyuterga qarshi yoki ikki kishi. Reklamasiz va bepul.",
+    "altBaslik": "Raqib toshlarini oʻrab, oʻz rangingizga aylantiring. Kompyuterga qarshi, ikki kishi yoki onlayn. Reklamasiz va bepul.",
     "renk": "Rang", "siyahRenk": "Qora (birinchi)", "beyazRenk": "Oq", "ipucuGoster": "Mumkin yurishlarni koʻrsatish",
     "siyah": "Qora", "beyaz": "Oq", "siraSen": "Navbat sizda.",
     "pas": "{ad} yura olmaydi, navbat oʻtdi.", "kazandi": "{ad} gʻalaba qozondi! {a}:{b}", "berabere": "Durang! {a}:{b}",
@@ -30,7 +30,7 @@
   },
   "az": {
     "sayfaBasligi": "Reversi", "baslik": "Reversi",
-    "altBaslik": "Rəqibin daşlarını mühasirəyə alın, öz rənginizə çevirin. Kompüterə qarşı və ya iki nəfər. Reklamsız və pulsuz.",
+    "altBaslik": "Rəqibin daşlarını mühasirəyə alın, öz rənginizə çevirin. Kompüterə qarşı, iki nəfər və ya onlayn. Reklamsız və pulsuz.",
     "renk": "Rəng", "siyahRenk": "Qara (birinci)", "beyazRenk": "Ağ", "ipucuGoster": "Mümkün gedişləri göstər",
     "siyah": "Qara", "beyaz": "Ağ", "siraSen": "Növbə sizdədir.",
     "pas": "{ad} gediş edə bilmir, növbə keçdi.", "kazandi": "{ad} qalib gəldi! {a}:{b}", "berabere": "Heç-heçə! {a}:{b}",
@@ -44,7 +44,7 @@
   },
   "tk": {
     "sayfaBasligi": "Reversi", "baslik": "Reversi",
-    "altBaslik": "Garşydaşyň daşlaryny gabap, öz reňkiňize öwüriň. Kompýutere garşy ýa-da iki adam. Mahabatsyz we mugt.",
+    "altBaslik": "Garşydaşyň daşlaryny gabap, öz reňkiňize öwüriň. Kompýutere garşy, iki adam ýa-da onlaýn. Mahabatsyz we mugt.",
     "renk": "Reňk", "siyahRenk": "Gara (birinji)", "beyazRenk": "Ak", "ipucuGoster": "Mümkin ýörişleri görkez",
     "siyah": "Gara", "beyaz": "Ak", "siraSen": "Nobat sizde.",
     "pas": "{ad} ýöriş edip bilmeýär, nobat geçdi.", "kazandi": "{ad} ýeňdi! {a}:{b}", "berabere": "Deňme-deň! {a}:{b}",

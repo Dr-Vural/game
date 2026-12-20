@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var T = window.TimurKural, Z = window.TimurZeka, O = window.Ortak;
+  var cv = window.Cevrimici, T = window.TimurKural, Z = window.TimurZeka, O = window.Ortak;
   var S = T.S, E = T.E, A = T.A;
 
   // Taş simgeleri (tür numarasına göre)
@@ -13,8 +13,8 @@
   var METIN = {
     ky: {
       sayfaBasligi: 'Темур шахматы', anaSayfa: 'Башкы бет', klasikler: 'Түрк дүйнөсүнүн оюндары',
-      baslik: 'Темур шахматы', altBaslik: '11×10 тактадагы улуу шахмат: төө, жираф, дабаба жана башка байыркы фигуралар. Компьютерге каршы же эки киши. Жарнамасыз жана акысыз.',
-      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)',
+      baslik: 'Темур шахматы', altBaslik: '11×10 тактадагы улуу шахмат: төө, жираф, дабаба жана башка байыркы фигуралар. Компьютерге каршы, эки киши же онлайн. Жарнамасыз жана акысыз.',
+      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)', modCevrimici: 'Онлайн (чыныгы адам менен)',
       seviye: 'Деңгээл', kolay: 'Жеңил', orta: 'Орто', zor: 'Оор', renk: 'Түс', beyazRenk: 'Ак (биринчи)', siyahRenk: 'Кара',
       yeniOyun: 'Жаңы оюн', kurallar: 'Эрежелер', geriAl: '↶ Артка', taslar: 'Фигуралар',
       sen: 'Сиз', bilgisayar: 'Компьютер', beyaz: 'Ак', siyah: 'Кара',
@@ -36,8 +36,8 @@
     },
     ru: {
       sayfaBasligi: 'Шахматы Тамерлана', anaSayfa: 'Главная', klasikler: 'Игры тюркского мира',
-      baslik: 'Шахматы Тамерлана', altBaslik: 'Большие шахматы на доске 11×10: верблюд, жираф, дабаба и другие старинные фигуры. Против компьютера или вдвоём. Без рекламы и бесплатно.',
-      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)',
+      baslik: 'Шахматы Тамерлана', altBaslik: 'Большие шахматы на доске 11×10: верблюд, жираф, дабаба и другие старинные фигуры. Против компьютера, вдвоём или онлайн. Без рекламы и бесплатно.',
+      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)', modCevrimici: 'Онлайн (с живым соперником)',
       seviye: 'Уровень', kolay: 'Лёгкий', orta: 'Средний', zor: 'Сложный', renk: 'Цвет', beyazRenk: 'Белые (первыми)', siyahRenk: 'Чёрные',
       yeniOyun: 'Новая игра', kurallar: 'Правила', geriAl: '↶ Отменить', taslar: 'Фигуры',
       sen: 'Вы', bilgisayar: 'Компьютер', beyaz: 'Белые', siyah: 'Чёрные',
@@ -59,8 +59,8 @@
     },
     tr: {
       sayfaBasligi: 'Timur satrancı', anaSayfa: 'Ana sayfa', klasikler: 'Türk dünyası oyunları',
-      baslik: 'Timur satrancı', altBaslik: '11×10 tahtada büyük satranç: deve, zürafa, debbabe ve başka eski taşlar. Bilgisayara karşı ya da iki kişi. Reklamsız ve ücretsiz.',
-      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)',
+      baslik: 'Timur satrancı', altBaslik: '11×10 tahtada büyük satranç: deve, zürafa, debbabe ve başka eski taşlar. Bilgisayara karşı, iki kişi ya da çevrim içi. Reklamsız ve ücretsiz.',
+      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)', modCevrimici: 'Çevrim içi (gerçek rakip)',
       seviye: 'Seviye', kolay: 'Kolay', orta: 'Orta', zor: 'Zor', renk: 'Renk', beyazRenk: 'Beyaz (ilk oynar)', siyahRenk: 'Siyah',
       yeniOyun: 'Yeni oyun', kurallar: 'Kurallar', geriAl: '↶ Geri al', taslar: 'Taşlar',
       sen: 'Sen', bilgisayar: 'Bilgisayar', beyaz: 'Beyaz', siyah: 'Siyah',
@@ -82,8 +82,8 @@
     },
     en: {
       sayfaBasligi: 'Tamerlane chess', anaSayfa: 'Home', klasikler: 'Games of the Turkic world',
-      baslik: 'Tamerlane chess', altBaslik: 'Great chess on an 11×10 board: camel, giraffe, war engine and other old pieces. Against the computer or two players. No ads, free.',
-      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)',
+      baslik: 'Tamerlane chess', altBaslik: 'Great chess on an 11×10 board: camel, giraffe, war engine and other old pieces. Against the computer, two players or online. No ads, free.',
+      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)', modCevrimici: 'Online (real opponent)',
       seviye: 'Level', kolay: 'Easy', orta: 'Medium', zor: 'Hard', renk: 'Colour', beyazRenk: 'White (moves first)', siyahRenk: 'Black',
       yeniOyun: 'New game', kurallar: 'Rules', geriAl: '↶ Undo', taslar: 'Pieces',
       sen: 'You', bilgisayar: 'Computer', beyaz: 'White', siyah: 'Black',
@@ -106,30 +106,66 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var d = null, gecmis = [], oyunNo = 0, mesgul = false, insan = 1, secili = -1, hedefler = [];
+  var d = null, gecmis = [], oyunNo = 0, mesgul = false, insan = 1, secili = -1, hedefler = [], gonderildi = false, tersCizildi = null;
 
   function bicim(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; }); }
   function ai() { return $('mod').value === 'ai'; }
   function seviye() { return parseInt($('seviye').value, 10) || 2; }
+  function cevrimici() { return $('mod').value === 'cevrimici'; }
+  // Çevrim içi: sunucu durumu { g, sira (koltuk), beyaz (beyazı alan koltuk) }
+  function od() { return cv.son && cv.son.durum ? cv.son.durum : null; }
+  function koltukRenk(renk) { var o = od(); var b = o ? o.beyaz : 0; return renk === 1 ? b : 1 - b; }
+  function benimRenk() { var s = cv.son, o = od(); return s && o && s.koltuk !== o.beyaz ? -1 : 1; }
   function ad(renk) {
+    if (cevrimici()) {
+      var s = cv.son, o = s && s.oyuncular ? s.oyuncular[koltukRenk(renk)] : null;
+      return o ? cv.avatar(o.av) + ' ' + o.ad : (renk === benimRenk() ? O.t('sen') : '...');
+    }
     if (ai()) return renk === insan ? O.t('sen') : '🤖 ' + O.t('bilgisayar');
     return O.t(renk === 1 ? 'beyaz' : 'siyah');
   }
-  function insanSirasi() { return d && !d.bitti && !mesgul && (!ai() || d.sira === insan); }
-  function ters() { return ai() && insan === -1; }
+  function insanSirasi() {
+    if (!d || d.bitti || mesgul) return false;
+    if (cevrimici()) return !gonderildi && cv.benimSiram() && d.sira === benimRenk();
+    return !ai() || d.sira === insan;
+  }
+  function ters() { return cevrimici() ? benimRenk() === -1 : ai() && insan === -1; }
+  function tahtaGuncelle() { if (tersCizildi !== ters()) tahtaKur(); }
 
   function yeniOyun() {
-    oyunNo++; mesgul = false;
-    d = T.baslangic(); gecmis = []; secili = -1; hedefler = [];
+    oyunNo++; mesgul = false; gonderildi = false;
+    gecmis = []; secili = -1; hedefler = [];
+    $('cevrimici').hidden = !cevrimici();
+    $('yeni').style.display = cevrimici() ? 'none' : '';
+    $('geriAl').style.display = cevrimici() ? 'none' : '';
+    if (cevrimici()) { if (!cv.aktif) cv.ciz(); d = od() ? T.kopya(od().g) : T.baslangic(); tahtaKur(); ciz(); durum(); return; }
+    if (cv.aktif) cv.ayril();
+    d = T.baslangic();
     insan = $('renk').value === '-1' ? -1 : 1;
     tahtaKur(); ciz(); siraKontrol();
   }
 
   function oyna(h) {
+    if (cevrimici()) {
+      gonderildi = true;
+      cv.gonder({ tip: 'hamle', i: { f: h.f, t: h.t }, hamleNo: cv.son.hamleNo });
+      d = T.kopya(d); T.oyna(d, h);
+      secili = -1; hedefler = [];
+      ciz(); durum();
+      return;
+    }
     gecmis.push(T.kopya(d));
     T.oyna(d, h);
     secili = -1; hedefler = [];
     ciz(); siraKontrol();
+  }
+
+  function cvMesaj(m) {
+    gonderildi = false; secili = -1; hedefler = [];
+    if (!m || !m.durum) { if (cevrimici()) { oyunNo++; d = T.baslangic(); tahtaGuncelle(); ciz(); durum(); } return; }
+    d = T.kopya(m.durum.g);
+    if (m.sonuc && (m.sonuc.neden === 'teslim' || m.sonuc.neden === 'anlasma')) d.bitti = true;
+    tahtaGuncelle(); ciz(); durum();
   }
 
   function siraKontrol() {
@@ -174,6 +210,7 @@
       html += '<button class="tm-k' + koyu + '" data-k="' + k + '" aria-label="' + sutun[c] + (S - r) + '"><span class="tm-tas"></span></button>';
     }
     $('tahta').innerHTML = html;
+    tersCizildi = ters();
   }
 
   function ciz() {
@@ -201,13 +238,16 @@
   }
 
   function durum() {
-    var t;
-    if (d.bitti) {
+    var t, sn = cevrimici() && cv.son ? cv.son.sonuc : null;
+    if (sn && sn.neden === 'teslim') t = bicim(O.t('cvTeslimOldu'), { ad: ad(sn.kazanan === koltukRenk(1) ? -1 : 1) });
+    else if (sn && sn.neden === 'anlasma') t = O.t('cvBeraberlikKabul');
+    else if (d.bitti) {
       if (d.kazanan) t = bicim(O.t(d.neden), { ad: ad(d.kazanan) });
       else t = O.t(d.neden);
     } else if (mesgul) t = O.t('dusunuyor');
     else {
-      t = ai() ? O.t('siraSen') : bicim(O.t('siraOyuncu'), { ad: ad(d.sira) });
+      if (cevrimici()) t = d.sira === benimRenk() ? O.t('siraSen') : bicim(O.t('cvSiraRakipte'), { ad: ad(d.sira) });
+      else t = ai() ? O.t('siraSen') : bicim(O.t('siraOyuncu'), { ad: ad(d.sira) });
       if (T.sahta(d)) t = O.t('sah') + ' ' + t;
     }
     $('durum').textContent = t;
@@ -229,7 +269,7 @@
   });
   try {
     var ka = JSON.parse(localStorage.getItem('vmt-timur-ayar') || '{}');
-    if (ka.mod) $('mod').value = ka.mod; if (ka.seviye) $('seviye').value = ka.seviye; if (ka.renk) $('renk').value = ka.renk;
+    if (ka.mod && ka.mod !== 'cevrimici') $('mod').value = ka.mod; if (ka.seviye) $('seviye').value = ka.seviye; if (ka.renk) $('renk').value = ka.renk;
   } catch (e) {}
   function ayarKaydet() {
     try { localStorage.setItem('vmt-timur-ayar', JSON.stringify({ mod: $('mod').value, seviye: $('seviye').value, renk: $('renk').value })); } catch (e) {}
@@ -244,9 +284,18 @@
     if (!k.hidden) k.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   O.dilDegisince(function () { kurallariCiz(); if (d) durum(); });
+  cv.metinEkle(METIN);
+  cv.kur({ oyun: 'timur', O: O, panel: $('cevrimici'), mesaj: cvMesaj, beraberlik: true });
   O.kur(METIN);
+  var davet = cv.davetKodu();
+  if (davet) $('mod').value = 'cevrimici';
   ayarGoster();
   yeniOyun();
+  if (davet) {
+    var adKutusu = document.getElementById('cvAd');
+    if (adKutusu && adKutusu.value) cv.katil(davet);
+    else { var kk = document.getElementById('cvKod'); if (kk) kk.value = davet; }
+  }
 
   window.TimurOyun = { durum: function () { return d; }, tikla: tikla, yeniOyun: yeniOyun };
 })();
