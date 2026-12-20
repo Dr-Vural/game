@@ -2,7 +2,7 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Пис йедили", "baslik": "Пис йедили", "anaSayfa": "Басты бет", "klasikler": "Әлем классикасы",
-    "altBaslik": "Түсі немесе мәні сәйкес картаны таста, қолыңды бірінші босат. Жетіден сақ бол! Жарнамасыз және тегін.",
+    "altBaslik": "Түсі немесе мәні сәйкес картаны таста, қолыңды бірінші босат. Жетіден сақ бол! Компьютерге қарсы немесе онлайн. Жарнамасыз және тегін.",
     "seviye": "Деңгей", "kolay": "Жеңіл", "orta": "Орташа", "zor": "Қиын", "yeniOyun": "Жаңа ойын", "kurallar": "Ережелер", "yeniEl": "Келесі қол", "rakipSayisi": "Қарсыластар",
     "sen": "Сіз", "rakipler": ["Айбек", "Гүлнар", "Нұрлан"], "deste": "Колода", "yigin": "Үстелде", "pas": "Пас", "ceza": "Айыппұл",
     "renkSec": "Түсті таңдаңыз", "senin": "Сіздің кезегіңіз: сәйкес картаны тастаңыз немесе колодадан алыңыз.", "cektin": "Карта алдыңыз: тастаңыз немесе пас беріңіз.",
@@ -19,7 +19,7 @@
   },
   "uz": {
     "sayfaBasligi": "Pis yedili", "baslik": "Pis yedili", "anaSayfa": "Bosh sahifa", "klasikler": "Jahon klassikasi",
-    "altBaslik": "Rangi yoki qiymati mos kartani tashlang, qoʻlingizni birinchi boʻshating. Yettilikdan ehtiyot boʻling! Reklamasiz va bepul.",
+    "altBaslik": "Rangi yoki qiymati mos kartani tashlang, qoʻlingizni birinchi boʻshating. Yettilikdan ehtiyot boʻling! Kompyuterga qarshi yoki onlayn. Reklamasiz va bepul.",
     "seviye": "Daraja", "kolay": "Oson", "orta": "Oʻrta", "zor": "Qiyin", "yeniOyun": "Yangi oʻyin", "kurallar": "Qoidalar", "yeniEl": "Keyingi qoʻl", "rakipSayisi": "Raqiblar",
     "sen": "Siz", "rakipler": ["Oybek", "Gulnora", "Nurlon"], "deste": "Dasta", "yigin": "Stolda", "pas": "Pas", "ceza": "Jarima",
     "renkSec": "Rangni tanlang", "senin": "Navbat sizda: mos kartani tashlang yoki dastadan oling.", "cektin": "Karta oldingiz: tashlang yoki pas deng.",
@@ -36,7 +36,7 @@
   },
   "az": {
     "sayfaBasligi": "Pis yeddili", "baslik": "Pis yeddili", "anaSayfa": "Ana səhifə", "klasikler": "Dünya klassikləri",
-    "altBaslik": "Rəngi və ya rəqəmi uyğun gələn kartı at, əlini ilk sən bitir. Yeddiliyə diqqət! Reklamsız və pulsuz.",
+    "altBaslik": "Rəngi və ya rəqəmi uyğun gələn kartı at, əlini ilk sən bitir. Yeddiliyə diqqət! Kompüterə qarşı və ya onlayn. Reklamsız və pulsuz.",
     "seviye": "Səviyyə", "kolay": "Asan", "orta": "Orta", "zor": "Çətin", "yeniOyun": "Yeni oyun", "kurallar": "Qaydalar", "yeniEl": "Növbəti əl", "rakipSayisi": "Rəqiblər",
     "sen": "Sən", "rakipler": ["Aybəy", "Gülnarə", "Nurlan"], "deste": "Dəstə", "yigin": "Yerdə", "pas": "Pas", "ceza": "Cərimə",
     "renkSec": "Rəngi seç", "senin": "Növbə səndədir: uyğun kart at və ya dəstədən çək.", "cektin": "Kart çəkdin: ata bilirsənsə at, yoxsa pas de.",
@@ -53,7 +53,7 @@
   },
   "tk": {
     "sayfaBasligi": "Pis ýedili", "baslik": "Pis ýedili", "anaSayfa": "Baş sahypa", "klasikler": "Dünýä nusgawylary",
-    "altBaslik": "Reňki ýa-da sany gabat gelýän kartany taşla, eliňi ilki sen boşat. Ýedilikden seresap bol! Mahabatsyz we mugt.",
+    "altBaslik": "Reňki ýa-da sany gabat gelýän kartany taşla, eliňi ilki sen boşat. Ýedilikden seresap bol! Kompýutere garşy ýa-da onlaýn. Mahabatsyz we mugt.",
     "seviye": "Dereje", "kolay": "Aňsat", "orta": "Orta", "zor": "Kyn", "yeniOyun": "Täze oýun", "kurallar": "Düzgünler", "yeniEl": "Indiki el", "rakipSayisi": "Garşydaşlar",
     "sen": "Sen", "rakipler": ["Aýbek", "Gülnara", "Nurlan"], "deste": "Deste", "yigin": "Ýerde", "pas": "Pas", "ceza": "Jerime",
     "renkSec": "Reňki saýla", "senin": "Nobat seniňki: gabat gelýän kartany taşla ýa-da desteden al.", "cektin": "Karta aldyň: taşlap bilseň taşla, ýogsa pas diý.",

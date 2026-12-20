@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
   <meta name="theme-color" content="#4a1d6b">
   <title>Пис йедили | Түрк дүйнөсүнүн салттуу оюндары</title>
-  <meta name="description" content="Пис йедили: түсү же мааниси дал келген картаны таштап, колуңду биринчи бошот. 7 карта алдырат, валет түс тандатат. Жарнамасыз, акысыз. Pis yedili: bilgisayara karşı, reklamsız ve ücretsiz oyna.">
+  <meta name="description" content="Пис йедили: түсү же мааниси дал келген картаны таштап, колуңду биринчи бошот. 7 карта алдырат, валет түс тандатат. Жарнамасыз, акысыз. Pis yedili: bilgisayara karşı ya da çevrim içi, reklamsız ve ücretsiz oyna.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Түрк дүйнөсүнүн салттуу оюндары">
   <meta property="og:title" content="Пис йедили | Түрк дүйнөсүнүн салттуу оюндары">
-  <meta property="og:description" content="Компьютерге каршы пис йедили. Жарнамасыз, акысыз.">
+  <meta property="og:description" content="Компьютерге каршы же онлайн пис йедили. Жарнамасыз, акысыз.">
   <meta property="og:url" content="https://game.vumatech.net/oyunlar/pis-yedili/">
   <link rel="canonical" href="https://game.vumatech.net/oyunlar/pis-yedili/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -43,22 +43,30 @@
 <main class="oy-sayfa">
   <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Дүйнөлүк классикалар</span></nav>
   <h1 data-t="baslik">Пис йедили</h1>
-  <p class="oy-alt" data-t="altBaslik">Түсү же мааниси дал келген картаны ташта, колуңду биринчи бошот. Жетиден сак бол! Жарнамасыз жана акысыз.</p>
+  <p class="oy-alt" data-t="altBaslik">Түсү же мааниси дал келген картаны ташта, колуңду биринчи бошот. Жетиден сак бол! Компьютерге каршы же онлайн. Жарнамасыз жана акысыз.</p>
 
   <section class="tk-ayar">
-    <label><span data-t="seviye">Деңгээл</span>
+    <label><span data-t="mod">Оюн түрү</span>
+      <select id="mod">
+        <option value="ai" data-t="modAi">Компьютерге каршы</option>
+        <option value="cevrimici" data-t="modCevrimici">Онлайн</option>
+      </select>
+    </label>
+    <label id="seviyeKutu"><span data-t="seviye">Деңгээл</span>
       <select id="seviye">
         <option value="1" data-t="kolay">Жеңил</option>
         <option value="2" data-t="orta" selected>Орто</option>
         <option value="3" data-t="zor">Оор</option>
       </select>
     </label>
-    <label><span data-t="rakipSayisi">Атаандаштар</span>
+    <label id="rakipKutu"><span data-t="rakipSayisi">Атаандаштар</span>
       <select id="rakipSay"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select>
     </label>
     <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
     <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
   </section>
+
+  <section class="cv-panel" id="cevrimici" hidden></section>
 
   <section class="py-alan">
     <div class="kt-masa py-masa" id="masa">
@@ -93,9 +101,10 @@
 <script src="kurallar.js?v=1"></script>
 <script src="zeka.js?v=1"></script>
 <script src="/oyunlar/ortak-diller.js?v=1"></script>
-<script src="diller.js?v=1"></script>
+<script src="diller.js?v=2"></script>
 <script src="/oyunlar/ortak.js?v=4"></script>
-<script src="oyun.js?v=1"></script>
+<script src="/oyunlar/cevrimici.js?v=3"></script>
+<script src="oyun.js?v=2"></script>
 <script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
 </body>
 </html>
