@@ -2,7 +2,7 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Әмір Темір шахматы", "baslik": "Әмір Темір шахматы", "klasikler": "Түркі әлемінің ойындары",
-    "altBaslik": "11×10 тақтадағы үлкен шахмат: түйе, керік, дабаба және басқа көне фигуралар. Компьютерге қарсы немесе екі адам. Жарнамасыз және тегін.",
+    "altBaslik": "11×10 тақтадағы үлкен шахмат: түйе, керік, дабаба және басқа көне фигуралар. Компьютерге қарсы, екі адам немесе онлайн. Жарнамасыз және тегін.",
     "renk": "Түс", "beyazRenk": "Ақ (бірінші)", "siyahRenk": "Қара", "taslar": "Фигуралар",
     "beyaz": "Ақ", "siyah": "Қара", "siraSen": "Сіздің кезегіңіз.", "sah": "Шах!",
     "mat": "{ad} жеңді: мат.", "pat": "{ad} жеңді: қарсыластың жүрісі қалмады.", "yalniz": "{ad} жеңді: қарсыластың патшасы жалғыз қалды.",
@@ -22,7 +22,7 @@
   },
   "uz": {
     "sayfaBasligi": "Temur shatranji", "baslik": "Temur shatranji", "klasikler": "Turkiy dunyo oʻyinlari",
-    "altBaslik": "11×10 taxtadagi katta shaxmat: tuya, jirafa, dabbaba va boshqa qadimiy donalar. Kompyuterga qarshi yoki ikki kishi. Reklamasiz va bepul.",
+    "altBaslik": "11×10 taxtadagi katta shaxmat: tuya, jirafa, dabbaba va boshqa qadimiy donalar. Kompyuterga qarshi, ikki kishi yoki onlayn. Reklamasiz va bepul.",
     "renk": "Rang", "beyazRenk": "Oq (birinchi)", "siyahRenk": "Qora", "taslar": "Donalar",
     "beyaz": "Oq", "siyah": "Qora", "siraSen": "Navbat sizda.", "sah": "Shoh!",
     "mat": "{ad} gʻalaba qozondi: mot.", "pat": "{ad} gʻalaba qozondi: raqibning yurishi qolmadi.", "yalniz": "{ad} gʻalaba qozondi: raqibning shohi yolgʻiz qoldi.",
@@ -42,7 +42,7 @@
   },
   "az": {
     "sayfaBasligi": "Teymur şahmatı", "baslik": "Teymur şahmatı", "klasikler": "Türk dünyası oyunları",
-    "altBaslik": "11×10 taxtada böyük şahmat: dəvə, zürafə, dəbbabə və başqa qədim fiqurlar. Kompüterə qarşı və ya iki nəfər. Reklamsız və pulsuz.",
+    "altBaslik": "11×10 taxtada böyük şahmat: dəvə, zürafə, dəbbabə və başqa qədim fiqurlar. Kompüterə qarşı, iki nəfər və ya onlayn. Reklamsız və pulsuz.",
     "renk": "Rəng", "beyazRenk": "Ağ (ilk oynayır)", "siyahRenk": "Qara", "taslar": "Fiqurlar",
     "beyaz": "Ağ", "siyah": "Qara", "siraSen": "Növbə səndədir.", "sah": "Şah!",
     "mat": "{ad} qalib gəldi: mat.", "pat": "{ad} qalib gəldi: rəqibin gedişi qalmadı.", "yalniz": "{ad} qalib gəldi: rəqibin şahı tək qaldı.",
@@ -62,7 +62,7 @@
   },
   "tk": {
     "sayfaBasligi": "Teymur küşdüsi", "baslik": "Teymur küşdüsi", "klasikler": "Türki dünýäniň oýunlary",
-    "altBaslik": "11×10 tagtada uly küşt: düýe, žiraf, debbabe we beýleki gadymy daşlar. Kompýutere garşy ýa-da iki adam. Mahabatsyz we mugt.",
+    "altBaslik": "11×10 tagtada uly küşt: düýe, žiraf, debbabe we beýleki gadymy daşlar. Kompýutere garşy, iki adam ýa-da onlaýn. Mahabatsyz we mugt.",
     "renk": "Reňk", "beyazRenk": "Ak (ilki ýöreýär)", "siyahRenk": "Gara", "taslar": "Daşlar",
     "beyaz": "Ak", "siyah": "Gara", "siraSen": "Nobat sende.", "sah": "Şa!",
     "mat": "{ad} ýeňdi: mat.", "pat": "{ad} ýeňdi: garşydaşyň ýörişi galmady.", "yalniz": "{ad} ýeňdi: garşydaşyň şasy ýeke galdy.",

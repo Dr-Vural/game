@@ -7,15 +7,21 @@ import '../oyunlar/tavla/kurallar.js';
 import '../oyunlar/dama/kurallar.js';
 import '../oyunlar/dokuz-tas/kurallar.js';
 import '../oyunlar/uc-tas/kurallar.js';
+import '../oyunlar/reversi/kurallar.js';
+import '../oyunlar/go/kurallar.js';
+import '../oyunlar/timur/kurallar.js';
 
 const SK = globalThis.SatrancKural;
 const TK = globalThis.TavlaKural;
 const DK = globalThis.DamaKural;
 const DTK = globalThis.DokuzKural;
 const UTK = globalThis.UcKural;
+const RVK = globalThis.ReversiKural;
+const GOK = globalThis.GoKural;
+const TMK = globalThis.TimurKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -164,7 +170,43 @@ const UCTAS = {
   kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS };
+// Renkli oyunlar: oyunun kendi durumu d.g içinde, d.sira koltuk, d.beyaz ilk oynayan rengi alan koltuk.
+function renkKoltuk(d, ilkMi) { return ilkMi ? d.beyaz : 1 - d.beyaz; }
+
+// Reversi: hamle kare no (0-63). Pas kendiliğinden olur.
+const REVERSI = {
+  baslangic() { return { g: RVK.baslangic(), sira: 0, beyaz: 0, bitti: false }; },
+  yasal(d, k) { return Number.isInteger(k) && k >= 0 && k < 64 && RVK.cevrilenler(d.g.b, k, d.g.sira).length > 0; },
+  oyna(d, k) { RVK.oyna(d.g, k); d.bitti = d.g.bitti; d.sira = renkKoltuk(d, d.g.sira === 1); },
+  kazanan(d) { const s = RVK.say(d.g); return s.siyah === s.beyaz ? -1 : renkKoltuk(d, s.siyah > s.beyaz); }
+};
+
+// Go: hamle kesişim no ya da -1 (pas). İki pasla biter; tahtadaki bütün taşlar sayılır (alan sayımı, komi 7,5).
+function goKurali(N) {
+  return {
+    baslangic() { return { g: GOK.baslangic(N, 7.5), sira: 0, beyaz: 0, bitti: false }; },
+    yasal(d, p) { return Number.isInteger(p) && p >= -1 && p < N * N && d.g.hamleSay < N * N * 4 && GOK.yasal(d.g, p); },
+    oyna(d, p) { GOK.oyna(d.g, p); d.bitti = d.g.bitti; d.sira = renkKoltuk(d, d.g.sira === 1); },
+    kazanan(d) { const s = GOK.say(d.g); return renkKoltuk(d, s.siyah > s.beyaz); }
+  };
+}
+
+// Timur satrancı: hamle { f, t }. Beyaz başlar. Geri dönülmez hamleden sonra tekrar listesi boşaltılır.
+const TIMUR = {
+  baslangic() { return { g: TMK.baslangic(), sira: 0, beyaz: 0, bitti: false }; },
+  yasal(d, h) {
+    if (!h || typeof h !== 'object' || !Number.isInteger(h.f) || !Number.isInteger(h.t) || d.g.gecmis.length > 1500) return false;
+    return TMK.hamleler(d.g).some((x) => x.f === h.f && x.t === h.t);
+  },
+  oyna(d, h) {
+    TMK.oyna(d.g, { f: h.f, t: h.t });
+    if (d.g.sessiz === 0) d.g.gecmis = [];
+    d.bitti = d.g.bitti; d.sira = renkKoltuk(d, d.g.sira === 1);
+  },
+  kazanan(d) { return d.g.kazanan ? renkKoltuk(d, d.g.kazanan === 1) : -1; }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS, reversi: REVERSI, go9: goKurali(9), go13: goKurali(13), go19: goKurali(19), timur: TIMUR };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;

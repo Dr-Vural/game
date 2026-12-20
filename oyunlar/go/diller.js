@@ -2,7 +2,8 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Го", "baslik": "Го",
-    "altBaslik": "Тақтада аумақ қоршап, қарсыластың тастарын алыңыз. Компьютерге қарсы немесе екі адам. Жарнамасыз және тегін.",
+    "altBaslik": "Тақтада аумақ қоршап, қарсыластың тастарын алыңыз. Компьютерге қарсы, екі адам немесе онлайн. Жарнамасыз және тегін.",
+    "cvSayim": "Онлайн ойында тақтадағы барлық тастар тірі саналады: өлі тастарды ойын барысында алыңыз.",
     "renk": "Түс", "siyahRenk": "Қара (бірінші)", "beyazRenk": "Ақ", "boyut": "Тақта",
     "pas": "Өту", "teslim": "Берілу", "onayla": "Нәтижені бекіту", "siyah": "Қара", "beyaz": "Ақ", "esir": "олжа", "komi": "коми",
     "siraSen": "Сіздің кезегіңіз.", "pasGecti": "{ad} өтті.",
@@ -18,7 +19,8 @@
   },
   "uz": {
     "sayfaBasligi": "Go", "baslik": "Go",
-    "altBaslik": "Taxtada hudud oʻrab, raqib toshlarini oling. Kompyuterga qarshi yoki ikki kishi. Reklamasiz va bepul.",
+    "altBaslik": "Taxtada hudud oʻrab, raqib toshlarini oling. Kompyuterga qarshi, ikki kishi yoki onlayn. Reklamasiz va bepul.",
+    "cvSayim": "Onlayn oʻyinda taxtadagi barcha toshlar tirik hisoblanadi: oʻlik toshlarni oʻyin davomida oling.",
     "renk": "Rang", "siyahRenk": "Qora (birinchi)", "beyazRenk": "Oq", "boyut": "Taxta",
     "pas": "Pas", "teslim": "Taslim boʻlish", "onayla": "Natijani tasdiqlash", "siyah": "Qora", "beyaz": "Oq", "esir": "asir", "komi": "komi",
     "siraSen": "Navbat sizda.", "pasGecti": "{ad} pas berdi.",
@@ -34,7 +36,8 @@
   },
   "az": {
     "sayfaBasligi": "Qo", "baslik": "Qo",
-    "altBaslik": "Taxtada ərazi mühasirəyə alın, rəqibin daşlarını götürün. Kompüterə qarşı və ya iki nəfər. Reklamsız və pulsuz.",
+    "altBaslik": "Taxtada ərazi mühasirəyə alın, rəqibin daşlarını götürün. Kompüterə qarşı, iki nəfər və ya onlayn. Reklamsız və pulsuz.",
+    "cvSayim": "Onlayn oyunda taxtadakı bütün daşlar canlı sayılır: ölü daşları oyun zamanı götürün.",
     "renk": "Rəng", "siyahRenk": "Qara (birinci)", "beyazRenk": "Ağ", "boyut": "Taxta",
     "pas": "Pas", "teslim": "Təslim ol", "onayla": "Nəticəni təsdiqlə", "siyah": "Qara", "beyaz": "Ağ", "esir": "əsir", "komi": "komi",
     "siraSen": "Növbə sizdədir.", "pasGecti": "{ad} pas keçdi.",
@@ -50,7 +53,8 @@
   },
   "tk": {
     "sayfaBasligi": "Go", "baslik": "Go",
-    "altBaslik": "Tagtada meýdan gabap, garşydaşyň daşlaryny alyň. Kompýutere garşy ýa-da iki adam. Mahabatsyz we mugt.",
+    "altBaslik": "Tagtada meýdan gabap, garşydaşyň daşlaryny alyň. Kompýutere garşy, iki adam ýa-da onlaýn. Mahabatsyz we mugt.",
+    "cvSayim": "Onlaýn oýunda tagtadaky ähli daşlar diri hasaplanýar: öli daşlary oýnuň dowamynda alyň.",
     "renk": "Reňk", "siyahRenk": "Gara (birinji)", "beyazRenk": "Ak", "boyut": "Tagta",
     "pas": "Pas", "teslim": "Boýun bol", "onayla": "Netijäni tassykla", "siyah": "Gara", "beyaz": "Ak", "esir": "ýesir", "komi": "komi",
     "siraSen": "Nobat sizde.", "pasGecti": "{ad} pas geçdi.",

@@ -2,14 +2,14 @@
 (function () {
   'use strict';
 
-  var G = window.GoKural, Z = window.GoZeka, O = window.Ortak;
+  var G = window.GoKural, Z = window.GoZeka, O = window.Ortak, cv = window.Cevrimici;
   var SVG = 'http://www.w3.org/2000/svg';
 
   var METIN = {
     ky: {
       sayfaBasligi: 'Го', anaSayfa: 'Башкы бет', klasikler: 'Дүйнөлүк классикалар',
-      baslik: 'Го', altBaslik: 'Тактада аймак курча, атаандаштын таштарын ал. Компьютерге каршы же эки киши. Жарнамасыз жана акысыз.',
-      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)',
+      baslik: 'Го', altBaslik: 'Тактада аймак курча, атаандаштын таштарын ал. Компьютерге каршы, эки киши же онлайн. Жарнамасыз жана акысыз.',
+      mod: 'Оюн түрү', modAi: 'Компьютерге каршы', modIki: 'Эки киши (бир түзмөктө)', modCevrimici: 'Онлайн (чыныгы адам менен)', cvSayim: 'Онлайн оюнда тактадагы бардык таштар тирүү эсептелет: өлүк таштарды оюн учурунда алыңыз.',
       seviye: 'Деңгээл', kolay: 'Жеңил', orta: 'Орто', zor: 'Оор', renk: 'Түс', siyahRenk: 'Кара (биринчи)', beyazRenk: 'Ак', boyut: 'Такта',
       yeniOyun: 'Жаңы оюн', kurallar: 'Эрежелер', geriAl: '↶ Артка', pas: 'Өтүү', teslim: 'Багынуу', onayla: 'Жыйынтыкты бекитүү',
       sen: 'Сиз', bilgisayar: 'Компьютер', siyah: 'Кара', beyaz: 'Ак', esir: 'олжо', komi: 'коми',
@@ -26,8 +26,8 @@
     },
     ru: {
       sayfaBasligi: 'Го', anaSayfa: 'Главная', klasikler: 'Мировая классика',
-      baslik: 'Го', altBaslik: 'Окружайте территорию и захватывайте камни соперника. Против компьютера или вдвоём. Без рекламы и бесплатно.',
-      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)',
+      baslik: 'Го', altBaslik: 'Окружайте территорию и захватывайте камни соперника. Против компьютера, вдвоём или онлайн. Без рекламы и бесплатно.',
+      mod: 'Режим', modAi: 'Против компьютера', modIki: 'Два игрока (на одном устройстве)', modCevrimici: 'Онлайн (с живым соперником)', cvSayim: 'В онлайн-игре все камни на доске считаются живыми: мёртвые камни снимайте по ходу игры.',
       seviye: 'Уровень', kolay: 'Лёгкий', orta: 'Средний', zor: 'Сложный', renk: 'Цвет', siyahRenk: 'Чёрные (первыми)', beyazRenk: 'Белые', boyut: 'Доска',
       yeniOyun: 'Новая игра', kurallar: 'Правила', geriAl: '↶ Отменить', pas: 'Пас', teslim: 'Сдаться', onayla: 'Подтвердить итог',
       sen: 'Вы', bilgisayar: 'Компьютер', siyah: 'Чёрные', beyaz: 'Белые', esir: 'пленные', komi: 'коми',
@@ -44,8 +44,8 @@
     },
     tr: {
       sayfaBasligi: 'Go', anaSayfa: 'Ana sayfa', klasikler: 'Dünya klasikleri',
-      baslik: 'Go', altBaslik: 'Tahtada alan kuşat, rakibin taşlarını al. Bilgisayara karşı ya da iki kişi. Reklamsız ve ücretsiz.',
-      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)',
+      baslik: 'Go', altBaslik: 'Tahtada alan kuşat, rakibin taşlarını al. Bilgisayara karşı, iki kişi ya da çevrim içi. Reklamsız ve ücretsiz.',
+      mod: 'Oyun türü', modAi: 'Bilgisayara karşı', modIki: 'İki kişi (aynı cihazda)', modCevrimici: 'Çevrim içi (gerçek rakip)', cvSayim: 'Çevrim içi oyunda tahtadaki bütün taşlar canlı sayılır: ölü taşları oyun sırasında alın.',
       seviye: 'Seviye', kolay: 'Kolay', orta: 'Orta', zor: 'Zor', renk: 'Renk', siyahRenk: 'Siyah (ilk oynar)', beyazRenk: 'Beyaz', boyut: 'Tahta',
       yeniOyun: 'Yeni oyun', kurallar: 'Kurallar', geriAl: '↶ Geri al', pas: 'Pas', teslim: 'Teslim ol', onayla: 'Sonucu onayla',
       sen: 'Sen', bilgisayar: 'Bilgisayar', siyah: 'Siyah', beyaz: 'Beyaz', esir: 'esir', komi: 'komi',
@@ -63,7 +63,7 @@
     en: {
       sayfaBasligi: 'Go', anaSayfa: 'Home', klasikler: 'World classics',
       baslik: 'Go', altBaslik: 'Surround territory and capture your opponent\'s stones. Against the computer or two players. No ads, free.',
-      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)',
+      mod: 'Mode', modAi: 'Against the computer', modIki: 'Two players (same device)', modCevrimici: 'Online (real opponent)', cvSayim: 'In online games every stone on the board counts as alive: capture dead stones during play.',
       seviye: 'Level', kolay: 'Easy', orta: 'Medium', zor: 'Hard', renk: 'Colour', siyahRenk: 'Black (moves first)', beyazRenk: 'White', boyut: 'Board',
       yeniOyun: 'New game', kurallar: 'Rules', geriAl: '↶ Undo', pas: 'Pass', teslim: 'Resign', onayla: 'Confirm result',
       sen: 'You', bilgisayar: 'Computer', siyah: 'Black', beyaz: 'White', esir: 'captures', komi: 'komi',
@@ -81,26 +81,68 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var d = null, gecmis = [], oyunNo = 0, mesgul = false, insan = 1, olu = null, sonuc = null, mesaj = '', hayalet = -1;
+  var d = null, gecmis = [], oyunNo = 0, mesgul = false, insan = 1, olu = null, sonuc = null, mesaj = '', hayalet = -1, gonderildi = false;
 
   function bicim(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; }); }
   function ai() { return $('mod').value === 'ai'; }
+  function cevrimici() { return $('mod').value === 'cevrimici'; }
+  // Çevrim içi: sunucu durumu { g, sira (koltuk), beyaz (siyahı alan koltuk) }
+  function od() { return cv.son && cv.son.durum ? cv.son.durum : null; }
+  function koltukRenk(renk) { var o = od(); var b = o ? o.beyaz : 0; return renk === 1 ? b : 1 - b; }
+  function benimRenk() { var s = cv.son, o = od(); return s && o && s.koltuk !== o.beyaz ? 2 : 1; }
   function ad(renk) {
+    if (cevrimici()) {
+      var s = cv.son, o = s && s.oyuncular ? s.oyuncular[koltukRenk(renk)] : null;
+      return o ? cv.avatar(o.av) + ' ' + o.ad : (renk === benimRenk() ? O.t('sen') : '...');
+    }
     if (ai()) return renk === insan ? O.t('sen') : '🤖 ' + O.t('bilgisayar');
     return O.t(renk === 1 ? 'siyah' : 'beyaz');
   }
   function sayimda() { return d && d.bitti && d.neden === 'pas' && !sonuc; }
-  function insanSirasi() { return d && !d.bitti && !mesgul && (!ai() || d.sira === insan); }
+  function insanSirasi() {
+    if (!d || d.bitti || mesgul) return false;
+    if (cevrimici()) return !gonderildi && cv.benimSiram() && d.sira === benimRenk();
+    return !ai() || d.sira === insan;
+  }
+  function boyut() { return parseInt($('boyut').value, 10) || 9; }
+  // Sunucudan gelen durumu yerel duruma çevirir; çevrim içi oyunda iki pas sonunda bütün taşlar sayılır
+  function cvDurum() {
+    var o = od();
+    if (!o) { d = G.baslangic(boyut(), 7.5); return; }
+    var N0 = d ? d.N : 0;
+    d = G.kopya(o.g);
+    if (N0 !== d.N) tahtaKur();
+    var sn = cv.son.sonuc;
+    if (sn && (sn.neden === 'teslim' || sn.neden === 'anlasma')) { d.bitti = true; return; }
+    if (d.bitti && d.neden === 'pas') { olu = {}; var t = G.say(d, olu); sonuc = { s: t.siyah, b: t.beyaz, cv: true }; }
+  }
 
   function yeniOyun() {
-    oyunNo++; mesgul = false; olu = null; sonuc = null; mesaj = ''; hayalet = -1;
-    d = G.baslangic(parseInt($('boyut').value, 10) || 9, 7.5);
+    oyunNo++; mesgul = false; olu = null; sonuc = null; mesaj = ''; hayalet = -1; gonderildi = false;
     gecmis = [];
+    cv.oyun = 'go' + boyut();
+    $('cevrimici').hidden = !cevrimici();
+    $('yeni').style.display = cevrimici() ? 'none' : '';
+    $('geriAl').style.display = cevrimici() ? 'none' : '';
+    $('teslimBtn').style.display = cevrimici() ? 'none' : '';
+    if (cevrimici()) { if (!cv.aktif) cv.ciz(); d = null; cvDurum(); tahtaKur(); ciz(); durum(); return; }
+    if (cv.aktif) cv.ayril();
+    d = G.baslangic(boyut(), 7.5);
     insan = $('renk').value === '2' ? 2 : 1;
     tahtaKur(); ciz(); siraKontrol();
   }
 
   function oyna(p) {
+    if (cevrimici()) {
+      if (!G.yasal(d, p)) return false;
+      gonderildi = true;
+      cv.gonder({ tip: 'hamle', i: p, hamleNo: cv.son.hamleNo });
+      var once0 = d.sira;
+      d = G.kopya(d); G.oyna(d, p);
+      mesaj = p === -1 ? bicim(O.t('pasGecti'), { ad: ad(once0) }) : '';
+      ciz(); durum();
+      return true;
+    }
     var once = d.sira;
     var yedek = G.kopya(d);
     if (G.oyna(d, p) === null) return false;
@@ -109,6 +151,14 @@
     if (d.bitti) { olu = Z.oluTahmin(d); }
     ciz(); siraKontrol();
     return true;
+  }
+
+  function cvMesaj(m) {
+    gonderildi = false; olu = null; sonuc = null; mesaj = '';
+    if (!m || !m.durum) { if (cevrimici()) { oyunNo++; d = null; cvDurum(); tahtaKur(); ciz(); durum(); } return; }
+    if (m.tip === 'hamle' && m.i === -1 && m.oynayan != null) mesaj = bicim(O.t('pasGecti'), { ad: ad(m.oynayan === koltukRenk(1) ? 1 : 2) });
+    cvDurum();
+    ciz(); durum();
   }
 
   function siraKontrol() {
@@ -250,15 +300,19 @@
   }
 
   function durum() {
-    var t;
-    if (sonuc && sonuc.teslim) t = bicim(O.t('teslimOldu'), { ad: ad(sonuc.teslim), kazanan: ad(3 - sonuc.teslim) });
+    var t, sn = cevrimici() && cv.son ? cv.son.sonuc : null;
+    if (sn && sn.neden === 'teslim') t = bicim(O.t('teslimOldu'), { ad: ad(sn.kazanan === koltukRenk(1) ? 2 : 1), kazanan: ad(sn.kazanan === koltukRenk(1) ? 1 : 2) });
+    else if (sn && sn.neden === 'anlasma') t = O.t('cvBeraberlikKabul');
+    else if (sonuc && sonuc.teslim) t = bicim(O.t('teslimOldu'), { ad: ad(sonuc.teslim), kazanan: ad(3 - sonuc.teslim) });
     else if (sonuc) {
       var fark = Math.abs(sonuc.s - sonuc.b);
       t = bicim(O.t('sonuc'), { ad: ad(sonuc.s > sonuc.b ? 1 : 2), fark: String(fark).replace('.', O.dil === 'en' ? '.' : ','), s: sonuc.s, b: String(sonuc.b).replace('.', O.dil === 'en' ? '.' : ',') });
     } else if (sayimda()) t = O.t('sayim');
     else if (mesgul) t = O.t('dusunuyor');
+    else if (cevrimici()) t = d.sira === benimRenk() ? O.t('siraSen') : bicim(O.t('cvSiraRakipte'), { ad: ad(d.sira) });
     else if (ai()) t = O.t('siraSen');
     else t = bicim(O.t('siraOyuncu'), { ad: ad(d.sira) });
+    if (sonuc && sonuc.cv) t += ' ' + O.t('cvSayim');
     $('durum').textContent = (mesaj && !d.bitti ? mesaj + ' ' : '') + t;
     ciz();
   }
@@ -270,7 +324,7 @@
   function ayarGoster() { $('seviyeKutu').hidden = !ai(); $('renkKutu').hidden = !ai(); }
   try {
     var ka = JSON.parse(localStorage.getItem('vmt-go-ayar') || '{}');
-    ['mod', 'seviye', 'renk', 'boyut'].forEach(function (id) { if (ka[id]) $(id).value = ka[id]; });
+    ['mod', 'seviye', 'renk', 'boyut'].forEach(function (id) { if (ka[id] && ka[id] !== 'cevrimici') $(id).value = ka[id]; });
   } catch (e) {}
   ['mod', 'seviye', 'renk', 'boyut'].forEach(function (id) {
     $(id).addEventListener('change', function () {
@@ -289,9 +343,18 @@
     if (!k.hidden) k.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   O.dilDegisince(function () { kurallariCiz(); if (d) durum(); });
+  cv.metinEkle(METIN);
+  cv.kur({ oyun: 'go' + boyut(), O: O, panel: $('cevrimici'), mesaj: cvMesaj, beraberlik: true });
   O.kur(METIN);
+  var davet = cv.davetKodu();
+  if (davet) $('mod').value = 'cevrimici';
   ayarGoster();
   yeniOyun();
+  if (davet) {
+    var adKutusu = document.getElementById('cvAd');
+    if (adKutusu && adKutusu.value) cv.katil(davet);
+    else { var kk = document.getElementById('cvKod'); if (kk) kk.value = davet; }
+  }
 
   window.GoOyun = { durum: function () { return d; }, tikla: tikla, pas: function () { oyna(-1); }, onayla: onayla, yeniOyun: yeniOyun, olu: function () { return olu; } };
 })();
