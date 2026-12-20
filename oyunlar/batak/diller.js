@@ -2,7 +2,7 @@
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
     "sayfaBasligi": "Батак", "baslik": "Батак", "anaSayfa": "Басты бет", "klasikler": "Әлем классикасы",
-    "altBaslik": "Тапсырыс айт, козырьді таңда, айтқан санда қол ал. Үш компьютер ойыншыға қарсы. Жарнамасыз және тегін.",
+    "altBaslik": "Тапсырыс айт, козырьді таңда, айтқан санда қол ал. Компьютерге қарсы немесе онлайн, достармен. Жарнамасыз және тегін.",
     "seviye": "Деңгей", "kolay": "Жеңіл", "orta": "Орташа", "zor": "Қиын", "yeniOyun": "Жаңа ойын", "kurallar": "Ережелер", "yeniEl": "Келесі қол", "el": "Қол",
     "sen": "Сіз", "rakipler": ["Айбек", "Гүлнар", "Нұрлан"], "pas": "Пас", "ihaleSor": "Тапсырысыңыз қанша?", "kozSor": "Козырьді таңдаңыз",
     "ihale": "Тапсырыс", "koz": "Козырь", "aldi": "Алғаны",
@@ -21,7 +21,7 @@
   },
   "uz": {
     "sayfaBasligi": "Batak", "baslik": "Batak", "anaSayfa": "Bosh sahifa", "klasikler": "Jahon klassikasi",
-    "altBaslik": "Buyurtma ayting, kozirni tanlang va aytganingizcha qoʻl oling. Uchta kompyuter oʻyinchiga qarshi. Reklamasiz va bepul.",
+    "altBaslik": "Buyurtma ayting, kozirni tanlang va aytganingizcha qoʻl oling. Kompyuterga qarshi yoki onlayn, doʻstlar bilan. Reklamasiz va bepul.",
     "seviye": "Daraja", "kolay": "Oson", "orta": "Oʻrta", "zor": "Qiyin", "yeniOyun": "Yangi oʻyin", "kurallar": "Qoidalar", "yeniEl": "Keyingi qoʻl", "el": "Qoʻl",
     "sen": "Siz", "rakipler": ["Oybek", "Gulnora", "Nurlon"], "pas": "Pas", "ihaleSor": "Buyurtmangiz nechta?", "kozSor": "Kozirni tanlang",
     "ihale": "Buyurtma", "koz": "Kozir", "aldi": "Olgani",
@@ -40,7 +40,7 @@
   },
   "az": {
     "sayfaBasligi": "Batak", "baslik": "Batak", "anaSayfa": "Ana səhifə", "klasikler": "Dünya klassikləri",
-    "altBaslik": "Hərracda iştirak et, kozırı seç, dediyin qədər əl götür. Üç kompüter oyunçuya qarşı. Reklamsız və pulsuz.",
+    "altBaslik": "Hərracda iştirak et, kozırı seç, dediyin qədər əl götür. Kompüterə qarşı və ya onlayn, dostlarla. Reklamsız və pulsuz.",
     "seviye": "Səviyyə", "kolay": "Asan", "orta": "Orta", "zor": "Çətin", "yeniOyun": "Yeni oyun", "kurallar": "Qaydalar", "yeniEl": "Növbəti əl", "el": "Əl",
     "sen": "Sən", "rakipler": ["Aybəy", "Gülnarə", "Nurlan"], "pas": "Pas", "ihaleSor": "Təklifin neçədir?", "kozSor": "Kozırı seç",
     "ihale": "Təklif", "koz": "Kozır", "aldi": "Götürdüyü",
@@ -59,7 +59,7 @@
   },
   "tk": {
     "sayfaBasligi": "Batak", "baslik": "Batak", "anaSayfa": "Baş sahypa", "klasikler": "Dünýä nusgawylary",
-    "altBaslik": "Bäsleşige gatnaş, kozyry saýla, aýdan sanyňça el al. Üç kompýuter oýunçysyna garşy. Mahabatsyz we mugt.",
+    "altBaslik": "Bäsleşige gatnaş, kozyry saýla, aýdan sanyňça el al. Kompýutere garşy ýa-da onlaýn, dostlar bilen. Mahabatsyz we mugt.",
     "seviye": "Dereje", "kolay": "Aňsat", "orta": "Orta", "zor": "Kyn", "yeniOyun": "Täze oýun", "kurallar": "Düzgünler", "yeniEl": "Indiki el", "el": "El",
     "sen": "Sen", "rakipler": ["Aýbek", "Gülnara", "Nurlan"], "pas": "Pas", "ihaleSor": "Teklibiň näçe?", "kozSor": "Kozyry saýla",
     "ihale": "Teklip", "koz": "Kozyr", "aldi": "Alany",

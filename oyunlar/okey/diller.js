@@ -1,13 +1,13 @@
 /* Okey: Kazakça, Özbekçe, Azerbaycanca ve Türkmence metinler */
 (window.EkMetin = window.EkMetin || []).push({
   "kk": {
-    "altBaslik": "Тастарды қатар және топ етіп тізіп, қолыңызды бірінші аяқтаңыз. Үш компьютер ойыншыға қарсы. Жарнамасыз және тегін.",
+    "altBaslik": "Тастарды қатар және топ етіп тізіп, қолыңызды бірінші аяқтаңыз. Компьютерге қарсы немесе онлайн, достармен. Жарнамасыз және тегін.",
     "seriDiz": "Қатар бойынша тізу", "ciftDiz": "Жұп бойынша тізу", "at": "Тастау", "yeniEl": "Келесі қол",
     "sen": "Сіз", "rakipler": ["Айбек", "Гүлнар", "Нұрлан"], "deste": "Ортада", "gosterge": "Көрсеткіш", "okey": "Окей",
     "puanlar": "Ұпайлар", "el": "Қол",
     "cek": "Ортадан немесе сол жақтағы ойыншы тастаған тастан алыңыз.", "atSec": "Тасты таңдап, «Тастау» батырмасын басыңыз.",
     "oynuyor": "{ad} жүріп жатыр...", "kazandi": "{ad} қолын аяқтады! +{p} ұпай.", "kazandiCift": "{ad} жұптармен аяқтады! +{p} ұпай.",
-    "okeyle": " Соңғы тас окей болды, ұпай екі есе.", "bitmedi": "Ортада тас қалмады: қол тең аяқталды.", "sen_kazandin": "Құттықтаймыз! Сіз аяқтадыңыз. +{p} ұпай.",
+    "okeyle": " Соңғы тас окей болды, ұпай екі есе.", "bitmedi": "Ортада тас қалмады: қол тең аяқталды.", "oyunBitti": "Ойын аяқталды! Жеңімпаз: {ad}.", "sen_kazandin": "Құттықтаймыз! Сіз аяқтадыңыз. +{p} ұпай.",
     "diz": "Тасты басып таңдаңыз, содан кейін басқа орынды басып жылжытыңыз.",
     "kural": [
       "Ойында 106 тас бар: төрт түс, 1-ден 13-ке дейін, әрқайсысынан екеуден және екі жалған окей.",
@@ -18,13 +18,13 @@
     ]
   },
   "uz": {
-    "altBaslik": "Toshlarni qator va guruh qilib tering, qoʻlingizni birinchi tugating. Uchta kompyuter oʻyinchiga qarshi. Reklamasiz va bepul.",
+    "altBaslik": "Toshlarni qator va guruh qilib tering, qoʻlingizni birinchi tugating. Kompyuterga qarshi yoki onlayn, doʻstlar bilan. Reklamasiz va bepul.",
     "seriDiz": "Qator boʻyicha terish", "ciftDiz": "Juft boʻyicha terish", "at": "Tashlash", "yeniEl": "Keyingi qoʻl",
     "sen": "Siz", "rakipler": ["Oybek", "Gulnora", "Nurlon"], "deste": "Oʻrtada", "gosterge": "Koʻrsatkich", "okey": "Okey",
     "puanlar": "Ochkolar", "el": "Qoʻl",
     "cek": "Oʻrtadan yoki chapdagi oʻyinchi tashlagan toshdan oling.", "atSec": "Toshni tanlang va «Tashlash» tugmasini bosing.",
     "oynuyor": "{ad} oʻynamoqda...", "kazandi": "{ad} qoʻlini tugatdi! +{p} ochko.", "kazandiCift": "{ad} juftlar bilan tugatdi! +{p} ochko.",
-    "okeyle": " Oxirgi tosh okey boʻldi, ochko ikki baravar.", "bitmedi": "Oʻrtada tosh qolmadi: qoʻl durang bilan tugadi.", "sen_kazandin": "Tabriklaymiz! Siz qoʻlni tugatdingiz. +{p} ochko.",
+    "okeyle": " Oxirgi tosh okey boʻldi, ochko ikki baravar.", "bitmedi": "Oʻrtada tosh qolmadi: qoʻl durang bilan tugadi.", "oyunBitti": "Oʻyin tugadi! Gʻolib: {ad}.", "sen_kazandin": "Tabriklaymiz! Siz qoʻlni tugatdingiz. +{p} ochko.",
     "diz": "Toshni bosib tanlang, soʻng boshqa joyni bosib koʻchiring.",
     "kural": [
       "Oʻyinda 106 ta tosh bor: toʻrt rang, 1 dan 13 gacha, har biridan ikkitadan va ikkita soxta okey.",
@@ -35,13 +35,13 @@
     ]
   },
   "az": {
-    "altBaslik": "Daşlarını seriya və qrup kimi düz, əlini ilk sən bitir. Üç kompüter oyunçuya qarşı. Reklamsız və pulsuz.",
+    "altBaslik": "Daşlarını seriya və qrup kimi düz, əlini ilk sən bitir. Kompüterə qarşı və ya onlayn, dostlarla. Reklamsız və pulsuz.",
     "seriDiz": "Seriya ilə düz", "ciftDiz": "Cüt ilə düz", "at": "Daş at", "yeniEl": "Növbəti əl",
     "sen": "Sən", "rakipler": ["Aybəy", "Gülnarə", "Nurlan"], "deste": "Ortada", "gosterge": "Göstərici", "okey": "Okey",
     "puanlar": "Xallar", "el": "Əl",
     "cek": "Ortadan və ya solundakı oyunçunun atdığı daşdan çək.", "atSec": "Atacağın daşı seç və «Daş at» düyməsinə bas.",
     "oynuyor": "{ad} oynayır...", "kazandi": "{ad} əlini bitirdi! +{p} xal.", "kazandiCift": "{ad} cütlərlə bitirdi! +{p} xal.",
-    "okeyle": " Son daş okey atıldı, xal iki qat.", "bitmedi": "Ortada daş qalmadı: əl heç-heçə bitdi.", "sen_kazandin": "Təbriklər! Əlini bitirdin. +{p} xal.",
+    "okeyle": " Son daş okey atıldı, xal iki qat.", "bitmedi": "Ortada daş qalmadı: əl heç-heçə bitdi.", "oyunBitti": "Oyun bitdi! Qalib: {ad}.", "sen_kazandin": "Təbriklər! Əlini bitirdin. +{p} xal.",
     "diz": "Bir daşa toxunub seç, sonra başqa yerə toxunaraq onu köçür.",
     "kural": [
       "Oyunda 106 daş var: dörd rəng, 1-dən 13-ə qədər, hər birindən ikisi və iki saxta okey.",
@@ -52,13 +52,13 @@
     ]
   },
   "tk": {
-    "altBaslik": "Daşlaryňy hatar we topar edip düz, eliňi ilki sen tamamla. Üç kompýuter oýunçysyna garşy. Mahabatsyz we mugt.",
+    "altBaslik": "Daşlaryňy hatar we topar edip düz, eliňi ilki sen tamamla. Kompýutere garşy ýa-da onlaýn, dostlar bilen. Mahabatsyz we mugt.",
     "seriDiz": "Hatar boýunça düz", "ciftDiz": "Jübüt boýunça düz", "at": "Daş at", "yeniEl": "Indiki el",
     "sen": "Sen", "rakipler": ["Aýbek", "Gülnara", "Nurlan"], "deste": "Ortada", "gosterge": "Görkeziji", "okey": "Okeý",
     "puanlar": "Utuklar", "el": "El",
     "cek": "Ortadan ýa-da çepiňdäki oýunçynyň taşlan daşyndan al.", "atSec": "Taşlajak daşyňy saýla we «Daş at» düwmesine bas.",
     "oynuyor": "{ad} oýnaýar...", "kazandi": "{ad} elini tamamlady! +{p} utuk.", "kazandiCift": "{ad} jübütler bilen tamamlady! +{p} utuk.",
-    "okeyle": " Soňky daş okeý boldy, utuk iki esse.", "bitmedi": "Ortada daş galmady: el deňme-deň gutardy.", "sen_kazandin": "Gutlaýarys! Eliňi tamamladyň. +{p} utuk.",
+    "okeyle": " Soňky daş okeý boldy, utuk iki esse.", "bitmedi": "Ortada daş galmady: el deňme-deň gutardy.", "oyunBitti": "Oýun gutardy! Ýeňiji: {ad}.", "sen_kazandin": "Gutlaýarys! Eliňi tamamladyň. +{p} utuk.",
     "diz": "Daşa basyp saýla, soňra başga ýere basyp göçür.",
     "kural": [
       "Oýunda 106 daş bar: dört reňk, 1-den 13-e çenli, her birinden ikiden we iki galp okeý.",

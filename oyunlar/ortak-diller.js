@@ -48,7 +48,11 @@
     "cvBeraberlikKabul": "Тең ойынға келісу",
     "cvBeraberlikGitti": "Тең ойын ұсынылды...",
     "cvRakipTeklif": "Қарсылас тең ойын ұсынып жатыр.",
-    "cvBos": "Атыңызды жазыңыз."
+    "cvBos": "Атыңызды жазыңыз.",
+    "cvBerabere": "Ойын аяқталды: тең.",
+    "cvOyuncular": "Ойыншылар: {n}/{t}",
+    "cvBotEkle": "Бос орындарға компьютер ойыншы отырғызу",
+    "cvBotKoptu": "{ad} шығып кетті: 20 секундта қайтпаса, оның орнына компьютер ойнайды."
   },
   "uz": {
     "anaSayfa": "Bosh sahifa",
@@ -98,7 +102,11 @@
     "cvBeraberlikKabul": "Durangga rozi boʻlish",
     "cvBeraberlikGitti": "Durang taklif qilindi...",
     "cvRakipTeklif": "Raqib durang taklif qilmoqda.",
-    "cvBos": "Ismingizni yozing."
+    "cvBos": "Ismingizni yozing.",
+    "cvBerabere": "Oʻyin tugadi: durang.",
+    "cvOyuncular": "O'yinchilar: {n}/{t}",
+    "cvBotEkle": "Bo'sh o'rinlarga kompyuter o'yinchi qo'yish",
+    "cvBotKoptu": "{ad} chiqib ketdi: 20 soniyada qaytmasa, uning o'rniga kompyuter o'ynaydi."
   },
   "az": {
     "anaSayfa": "Ana səhifə",
@@ -148,7 +156,11 @@
     "cvBeraberlikKabul": "Heç-heçəni qəbul et",
     "cvBeraberlikGitti": "Heç-heçə təklif olundu...",
     "cvRakipTeklif": "Rəqib heç-heçə təklif edir.",
-    "cvBos": "Adını yaz."
+    "cvBos": "Adını yaz.",
+    "cvBerabere": "Oyun bitdi: heç-heçə.",
+    "cvOyuncular": "Oyunçular: {n}/{t}",
+    "cvBotEkle": "Boş yerlərə kompüter oyunçu qoy",
+    "cvBotKoptu": "{ad} ayrıldı: 20 saniyəyə qayıtmasa, onun yerinə kompüter oynayacaq."
   },
   "tk": {
     "anaSayfa": "Baş sahypa",
@@ -198,6 +210,10 @@
     "cvBeraberlikKabul": "Deňligi kabul et",
     "cvBeraberlikGitti": "Deňlik teklip edildi...",
     "cvRakipTeklif": "Garşydaş deňlik teklip edýär.",
-    "cvBos": "Adyňyzy ýazyň."
+    "cvBos": "Adyňyzy ýazyň.",
+    "cvBerabere": "Oýun gutardy: deňme-deň.",
+    "cvOyuncular": "Oýunçylar: {n}/{t}",
+    "cvBotEkle": "Boş ýerlere kompýuter oýunçy goý",
+    "cvBotKoptu": "{ad} çykdy: 20 sekuntda gaýtmasa, onuň ýerine kompýuter oýnar."
   }
 });

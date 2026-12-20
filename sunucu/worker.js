@@ -14,6 +14,10 @@ import '../oyunlar/xox/kurallar.js';
 import '../oyunlar/kart.js';
 import '../oyunlar/pisti/kurallar.js';
 import '../oyunlar/pis-yedili/kurallar.js';
+import '../oyunlar/batak/kurallar.js';
+import '../oyunlar/batak/zeka.js';
+import '../oyunlar/okey/kurallar.js';
+import '../oyunlar/okey/zeka.js';
 import { Sayac, canliIstek } from './sayac.js';
 
 const SK = globalThis.SatrancKural;
@@ -27,9 +31,13 @@ const TMK = globalThis.TimurKural;
 const XK = globalThis.XoxKural;
 const PK = globalThis.PistiKural;
 const PYK = globalThis.PisKural;
+const BK = globalThis.BatakKural;
+const BZ = globalThis.BatakZeka;
+const OK = globalThis.OkeyKural;
+const OZ = globalThis.OkeyZeka;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur', 'xox3', 'xox5', 'xox7', 'pisti', 'yedili'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas', 'reversi', 'go9', 'go13', 'go19', 'timur', 'xox3', 'xox5', 'xox7', 'pisti', 'yedili', 'batak', 'okey'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -315,8 +323,134 @@ const YEDILI = {
   }
 };
 
+/* ---------------- Dört kişilik oyunlar ----------------
+   koltuk: 4 olan oyunlarda boş yerlere bilgisayar oyuncu oturabilir; bot(d, koltuk) onun hamlesini seçer. */
+
+function enYuksekKoltuk(t) {
+  const en = Math.max(...t);
+  return t.filter((x) => x === en).length === 1 ? t.indexOf(en) : -1;
+}
+const gizle = (a) => a.map(() => null);
+
+// Batak: hamle { t: 'teklif', n } | { t: 'koz', r } | { t: 'kart', k }. On el oynanır, en çok puan kazanır.
+function batakSira(m) { return m.asama === 'ihale' ? m.ihaleSira : m.asama === 'koz' ? m.alici : m.sira; }
+function batakUygula(m, s, h) {
+  if (h.t === 'teklif') return Number.isInteger(h.n) && h.n >= 0 && h.n <= 13 && BK.teklif(m, s, h.n);
+  if (h.t === 'koz') return Number.isInteger(h.r) && BK.kozSec(m, s, h.r);
+  if (h.t === 'kart') return Number.isInteger(h.k) && BK.oyna(m, s, h.k);
+  return false;
+}
+const BATAK = {
+  koltuk: 4,
+  kendiSirasi: true,
+  baslangic() {
+    const dagitan = Math.floor(rastgele() * 4), m = BK.yeniEl(dagitan, rastgele);
+    return { m, toplam: [0, 0, 0, 0], dagitan, elNo: 1, sonEl: null, sira: batakSira(m), bitti: false, kazanan: null };
+  },
+  yasal(d, h) {
+    if (!h || typeof h !== 'object' || !['teklif', 'koz', 'kart'].includes(h.t)) return false;
+    return !!batakUygula(JSON.parse(JSON.stringify(d.m)), d.sira, h);
+  },
+  oyna(d, h) {
+    batakUygula(d.m, d.sira, h);
+    const m = d.m;
+    if (m.bitti) {
+      for (let s = 0; s < 4; s++) d.toplam[s] += m.puan[s];
+      d.sonEl = { elNo: d.elNo, puan: m.puan, alici: m.alici, ihale: m.enYuksek, tuttu: m.tuttu, sonLevye: m.sonLevye };
+      if (d.elNo >= BK.EL_SAYISI) { d.bitti = true; d.kazanan = enYuksekKoltuk(d.toplam); d.sira = -1; return; }
+      d.elNo++; d.dagitan = (d.dagitan + 1) % 4;
+      d.m = BK.yeniEl(d.dagitan, rastgele);
+    }
+    d.sira = batakSira(d.m);
+  },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; },
+  gorunum(d, koltuk) {
+    const m = d.m;
+    return { ...d, m: { ...m, eller: m.eller.map((e, s) => (s === koltuk || m.bitti ? e : gizle(e))) } };
+  },
+  bot(d, s) {
+    const m = d.m;
+    if (m.asama === 'ihale') return { t: 'teklif', n: BZ.teklifSec(m, s, 2) };
+    if (m.asama === 'koz') return { t: 'koz', r: BZ.kozSecimi(m, s) };
+    return { t: 'kart', k: BZ.kartSec(m, s, 2) };
+  },
+  // Levye bitince ya da yeni el dağıtılınca bilgisayar biraz daha bekler
+  botBekle(d) { return d.m.masa.length === 0 && d.m.oynanan.length === 0 ? 2600 : d.m.masa.length === 0 && d.m.sonLevye ? 1700 : 850; }
+};
+
+// Okey: hamle { t: 'cek', k: 'deste' | 'sol' } | { t: 'at', k: taş }. Elini bitiren el puanını alır; dört el oynanır.
+const OKEY_EL = 4;
+const OKEY = {
+  koltuk: 4,
+  kendiSirasi: true,
+  baslangic() {
+    const baslayan = Math.floor(rastgele() * 4), m = OK.yeniEl(baslayan, rastgele);
+    return { m, toplam: [0, 0, 0, 0], baslayan, elNo: 1, sonEl: null, alinan: [[], [], [], []], sira: m.sira, bitti: false, kazanan: null };
+  },
+  yasal(d, h) {
+    if (!h || typeof h !== 'object') return false;
+    const m = d.m, s = d.sira;
+    if (h.t === 'cek') {
+      if (m.cekti) return false;
+      if (h.k === 'deste') return true;
+      return h.k === 'sol' && m.atilan[(s + 3) % 4].length > 0;
+    }
+    return h.t === 'at' && m.cekti && Number.isInteger(h.k) && m.eller[s].includes(h.k);
+  },
+  oyna(d, h) {
+    const m = d.m, s = d.sira;
+    if (h.t === 'cek') {
+      if (h.k === 'sol') { const t = m.atilan[(s + 3) % 4].pop(); m.eller[s].push(t); d.alinan[s].push(t); }
+      else if (!m.deste.length) { m.bitti = true; m.kazanan = -1; m.puan = 0; return this.elSonu(d); }
+      else m.eller[s].push(m.deste.pop());
+      m.cekti = true;
+      return;
+    }
+    const el = m.eller[s];
+    el.splice(el.indexOf(h.k), 1);
+    m.atilan[s].push(h.k);
+    const bitti = OK.bitmis(el, m.okey);
+    if (bitti) {
+      let p = bitti === 'cift' ? 4 : 2;
+      if (h.k === m.okey) p *= 2;
+      m.bitti = true; m.kazanan = s; m.puan = p; m.tur = bitti;
+      d.toplam[s] += p;
+      return this.elSonu(d, h.k === m.okey);
+    }
+    m.sira = (s + 1) % 4; m.cekti = false;
+    d.sira = m.sira;
+  },
+  elSonu(d, okeyle) {
+    const m = d.m;
+    d.sonEl = { elNo: d.elNo, kazanan: m.kazanan, puan: m.puan, tur: m.tur, okeyle: !!okeyle, el: m.kazanan >= 0 ? m.eller[m.kazanan] : null };
+    if (d.elNo >= OKEY_EL) { d.bitti = true; d.kazanan = enYuksekKoltuk(d.toplam); d.sira = -1; return; }
+    d.elNo++; d.baslayan = (d.baslayan + 1) % 4; d.alinan = [[], [], [], []];
+    d.m = OK.yeniEl(d.baslayan, rastgele);
+    d.sira = d.m.sira;
+  },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; },
+  gorunum(d, koltuk) {
+    const m = d.m;
+    return { ...d, alinan: undefined, m: { ...m, deste: gizle(m.deste), eller: m.eller.map((e, s) => (s === koltuk ? e : gizle(e))) } };
+  },
+  bot(d, s) {
+    const m = d.m, el = m.eller[s];
+    if (!m.cekti) {
+      const sol = m.atilan[(s + 3) % 4], tas = sol.length ? sol[sol.length - 1] : null;
+      return { t: 'cek', k: OZ.alsinMi(el, tas, m.okey, 2) ? 'sol' : 'deste' };
+    }
+    const sonraki = (s + 1) % 4;
+    const tehlike = (k) => d.alinan[sonraki].some((a) => {
+      if (a === OK.SAHTE || k === OK.SAHTE) return false;
+      return a % 13 === k % 13 || (((a / 13) | 0) === ((k / 13) | 0) && Math.abs((a % 13) - (k % 13)) <= 1);
+    });
+    return { t: 'at', k: el[OZ.atilacak(el, m.okey, 3, tehlike).i] };
+  },
+  botBekle(d) { return d.m.atilan.every((a) => !a.length) ? 2600 : d.m.cekti ? 600 : 900; }
+};
+
 const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS, reversi: REVERSI, go9: goKurali(9), go13: goKurali(13), go19: goKurali(19), timur: TIMUR,
-  xox3: xoxKurali(3), xox5: xoxKurali(5), xox7: xoxKurali(7), pisti: PISTI, yedili: YEDILI };
+  xox3: xoxKurali(3), xox5: xoxKurali(5), xox7: xoxKurali(7), pisti: PISTI, yedili: YEDILI, batak: BATAK, okey: OKEY };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;
@@ -352,6 +486,8 @@ function yeniKod() {
   return s;
 }
 
+const BOT_ADLARI = ['Aybek', 'Gülnara', 'Nurlan'];
+
 function temizAd(ad) {
   return String(ad || '').replace(/[<>&"'`]/g, '').trim().slice(0, 24) || 'Oyuncu';
 }
@@ -383,7 +519,8 @@ export class Oda extends DurableObject {
     if (url.pathname === '/kur') {
       const oyun = url.searchParams.get('oyun');
       if (!this.kayit) {
-        this.kayit = { oyun, kod: url.searchParams.get('kod'), oyuncular: [null, null], durum: null, hamleNo: 0, olusma: Date.now(), rovans: [false, false] };
+        const n = (KURALLAR[oyun] && KURALLAR[oyun].koltuk) || 2;
+        this.kayit = { oyun, kod: url.searchParams.get('kod'), oyuncular: Array(n).fill(null), durum: null, hamleNo: 0, olusma: Date.now(), rovans: Array(n).fill(false) };
         if (oyun === 'satranc') this.kayit.tempo = tempoCoz(url.searchParams.get('tempo') || '10+0');
         await this.kaydet();
       }
@@ -397,18 +534,22 @@ export class Oda extends DurableObject {
     const ad = temizAd(url.searchParams.get('ad'));
     const av = Math.max(0, Math.min(15, parseInt(url.searchParams.get('av'), 10) || 0));
 
-    let koltuk = this.kayit.oyuncular.findIndex((o) => o && o.id === id);
+    const k = this.kayit;
+    let koltuk = k.oyuncular.findIndex((o) => o && o.id === id);
     if (koltuk === -1) {
-      koltuk = this.kayit.oyuncular.findIndex((o) => !o);
+      koltuk = k.oyuncular.findIndex((o) => !o);
+      // Dört kişilik masada sonradan gelen, bilgisayarın yerine oturur
+      if (koltuk === -1) koltuk = k.oyuncular.findIndex((o) => o.bot);
       if (koltuk === -1) return new Response('Oda dolu', { status: 409 });
-      this.kayit.oyuncular[koltuk] = { id, ad, av };
+      k.oyuncular[koltuk] = { id, ad, av };
     } else {
-      this.kayit.oyuncular[koltuk].ad = ad;
-      this.kayit.oyuncular[koltuk].av = av;
+      k.oyuncular[koltuk].ad = ad;
+      k.oyuncular[koltuk].av = av;
     }
-    if (!this.kayit.durum && this.kayit.oyuncular[0] && this.kayit.oyuncular[1]) {
-      this.kayit.durum = this.yeniDurum(0);
-      this.kayit.hamleNo = 0;
+    if (k.kopuk) delete k.kopuk[koltuk];
+    if (!k.durum && k.oyuncular.every(Boolean)) {
+      k.durum = this.yeniDurum(0);
+      k.hamleNo = 0;
     }
     await this.kaydet();
 
@@ -420,6 +561,7 @@ export class Oda extends DurableObject {
     this.ctx.acceptWebSocket(sunucu, ['k' + koltuk]);
     sunucu.serializeAttachment({ koltuk });
     this.yayinla({ tip: 'oda' });
+    await this.botPlanla();
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
@@ -432,15 +574,15 @@ export class Oda extends DurableObject {
     return d;
   }
 
-  bagliMi(koltuk) { return this.ctx.getWebSockets('k' + koltuk).length > 0; }
+  bagliMi(koltuk, haric = this.kapanan) { return this.ctx.getWebSockets('k' + koltuk).some((ws) => ws !== haric); }
 
   odaMesaji(koltuk, ekstra) {
     const k = this.kayit;
     return {
       tip: 'oda', oyun: k.oyun, kod: k.kod, koltuk,
-      oyuncular: k.oyuncular.map((o, i) => (o ? { ad: o.ad, av: o.av || 0, bagli: this.bagliMi(i) } : null)),
+      oyuncular: k.oyuncular.map((o, i) => (o ? { ad: o.ad, av: o.av || 0, bagli: o.bot ? true : this.bagliMi(i), bot: !!o.bot } : null)),
       durum: k.durum && KURALLAR[k.oyun].gorunum ? KURALLAR[k.oyun].gorunum(k.durum, koltuk) : k.durum, hamleNo: k.hamleNo, rovans: k.rovans, sonuc: k.sonuc || null,
-      teklif: k.teklif ?? null, skor: k.skor || [0, 0], tempo: k.tempo || null, simdi: Date.now(), ...ekstra
+      teklif: k.teklif ?? null, skor: k.skor || k.oyuncular.map(() => 0), tempo: k.tempo || null, simdi: Date.now(), ...ekstra
     };
   }
 
@@ -451,12 +593,67 @@ export class Oda extends DurableObject {
     }
   }
 
+  // Doğrulanmış hamleyi uygular, kaydeder ve herkese duyurur
+  async hamleUygula(koltuk, i) {
+    const k = this.kayit, d = k.durum;
+    // Satranç saati: her iki tarafın ilk hamlesi süreden düşmez
+    if (d.saat) {
+      const simdi = Date.now();
+      if (d.hamleler.length >= 2) {
+        d.saat[koltuk] -= simdi - d.sonZaman;
+        if (d.saat[koltuk] <= 0) { await this.sureBitti(koltuk); return; }
+        d.saat[koltuk] += k.tempo.ek;
+      }
+      d.sonZaman = simdi;
+    }
+    KURALLAR[k.oyun].oyna(d, i);
+    k.hamleNo++;
+    if (k.teklif != null && k.teklif !== koltuk) k.teklif = null; // hamle yapmak teklifi reddetmektir
+    if (d.bitti) {
+      k.sonuc = { kazanan: KURALLAR[k.oyun].kazanan(d), neden: 'oyun' };
+      k.skor = k.skor || k.oyuncular.map(() => 0);
+      if (k.sonuc.kazanan >= 0) k.skor[k.sonuc.kazanan] += d.puan || 1;
+    }
+    else if (d.saat && d.hamleler.length >= 2) await this.ctx.storage.setAlarm(Date.now() + d.saat[d.sira] + 100);
+    await this.kaydet();
+    this.yayinla({ tip: 'hamle', i, oynayan: koltuk });
+    await this.botPlanla();
+  }
+
+  // Sıra bilgisayardaysa ya da bağlantısı kopan oyuncudaysa (20 sn sonra) bilgisayar oynar
+  async botPlanla() {
+    const k = this.kayit, d = k && k.durum, kr = k && KURALLAR[k.oyun];
+    if (!kr || !kr.bot || !d || d.bitti || !(d.sira >= 0)) return;
+    const o = k.oyuncular[d.sira];
+    if (!o) return;
+    let zaman;
+    if (o.bot) zaman = Date.now() + (kr.botBekle ? kr.botBekle(d) : 800);
+    else if (!this.bagliMi(d.sira)) zaman = Math.max(Date.now() + 900, ((k.kopuk && k.kopuk[d.sira]) || Date.now()) + 20000);
+    else return;
+    await this.ctx.storage.setAlarm(zaman);
+  }
+
+  async botOyna() {
+    const k = this.kayit, d = k.durum, kr = KURALLAR[k.oyun];
+    if (!d || d.bitti || !(d.sira >= 0)) return;
+    const s = d.sira, o = k.oyuncular[s];
+    if (!o) return;
+    if (!o.bot) {
+      if (this.bagliMi(s)) return;
+      if (Date.now() < ((k.kopuk && k.kopuk[s]) || 0) + 19500) { await this.botPlanla(); return; }
+    }
+    const h = kr.bot(d, s);
+    if (!kr.yasal(d, h)) return;
+    await this.hamleUygula(s, h);
+  }
+
   async webSocketMessage(ws, veri) {
     let m;
     try { m = JSON.parse(veri); } catch (e) { return; }
     const { koltuk } = ws.deserializeAttachment() || {};
     const k = this.kayit;
     if (!k) return;
+    const n = k.oyuncular.length;
 
     if (m.tip === 'hamle') {
       const d = k.durum;
@@ -464,29 +661,19 @@ export class Oda extends DurableObject {
         ws.send(JSON.stringify(this.odaMesaji(koltuk, { tip: 'oda', hata: 'gecersiz-hamle' })));
         return;
       }
-      // Satranç saati: her iki tarafın ilk hamlesi süreden düşmez
-      if (d.saat) {
-        const simdi = Date.now();
-        if (d.hamleler.length >= 2) {
-          d.saat[koltuk] -= simdi - d.sonZaman;
-          if (d.saat[koltuk] <= 0) { await this.sureBitti(koltuk); return; }
-          d.saat[koltuk] += k.tempo.ek;
-        }
-        d.sonZaman = simdi;
-      }
-      KURALLAR[k.oyun].oyna(d, m.i);
-      k.hamleNo++;
-      if (k.teklif != null && k.teklif !== koltuk) k.teklif = null; // hamle yapmak teklifi reddetmektir
-      if (d.bitti) {
-        k.sonuc = { kazanan: KURALLAR[k.oyun].kazanan(d), neden: 'oyun' };
-        k.skor = k.skor || [0, 0];
-        if (k.sonuc.kazanan >= 0) k.skor[k.sonuc.kazanan] += d.puan || 1;
-      }
-      else if (d.saat && d.hamleler.length >= 2) await this.ctx.storage.setAlarm(Date.now() + d.saat[d.sira] + 100);
+      await this.hamleUygula(koltuk, m.i);
+    } else if (m.tip === 'botEkle') {
+      // Dört kişilik masada boş yerlere bilgisayar oyuncu oturt ve oyunu başlat
+      if (k.durum || n === 2 || !k.oyuncular[koltuk]) return;
+      let b = 0;
+      k.oyuncular = k.oyuncular.map((o) => o || { id: null, bot: true, ad: BOT_ADLARI[b++ % BOT_ADLARI.length], av: 0 });
+      k.durum = this.yeniDurum(0);
+      k.hamleNo = 0;
       await this.kaydet();
-      this.yayinla({ tip: 'hamle', i: m.i, oynayan: koltuk });
+      this.yayinla({ tip: 'oda' });
+      await this.botPlanla();
     } else if (m.tip === 'teslim') {
-      if (!k.durum || k.durum.bitti) return;
+      if (!k.durum || k.durum.bitti || n !== 2) return;
       k.durum.bitti = true;
       k.sonuc = { kazanan: 1 - koltuk, neden: 'teslim' };
       k.skor = k.skor || [0, 0];
@@ -496,19 +683,22 @@ export class Oda extends DurableObject {
     } else if (m.tip === 'rovans') {
       if (!k.durum || !k.durum.bitti) return;
       k.rovans[koltuk] = true;
-      if (k.rovans[0] && k.rovans[1]) {
+      // Bilgisayarlar ve dört kişilik masada ayrılmış oyuncular hazır sayılır
+      const hazir = k.oyuncular.every((o, i) => k.rovans[i] || (o && o.bot) || (n > 2 && !this.bagliMi(i)));
+      if (hazir) {
         // Rövanşta ilk hamle sırası el değiştirir
-        k.baslayan = 1 - (k.baslayan || 0);
+        k.baslayan = ((k.baslayan || 0) + 1) % n;
         k.durum = this.yeniDurum(k.baslayan);
-        k.hamleNo = 0; k.rovans = [false, false]; k.sonuc = null;
+        k.hamleNo = 0; k.rovans = Array(n).fill(false); k.sonuc = null;
         await this.kaydet();
         this.yayinla({ tip: 'oda', yeniOyun: true });
+        await this.botPlanla();
         return;
       }
       await this.kaydet();
       this.yayinla({ tip: 'oda' });
     } else if (m.tip === 'beraberlik') {
-      if (!k.durum || k.durum.bitti || k.teklif === koltuk) return;
+      if (!k.durum || k.durum.bitti || k.teklif === koltuk || n !== 2) return;
       if (k.teklif === 1 - koltuk) {
         k.durum.bitti = true;
         k.sonuc = { kazanan: -1, neden: 'anlasma' };
@@ -536,14 +726,30 @@ export class Oda extends DurableObject {
 
   async alarm() {
     const k = this.kayit;
-    if (!k || !k.durum || k.durum.bitti || !k.durum.saat || k.durum.hamleler.length < 2) return;
+    if (!k || !k.durum || k.durum.bitti) return;
+    if (KURALLAR[k.oyun].bot) { await this.botOyna(); return; }
+    if (!k.durum.saat || k.durum.hamleler.length < 2) return;
     const d = k.durum, kalan = d.saat[d.sira] - (Date.now() - d.sonZaman);
     if (kalan > 0) { await this.ctx.storage.setAlarm(Date.now() + kalan + 100); return; }
     await this.sureBitti(d.sira);
   }
 
-  async webSocketClose() { this.yayinla({ tip: 'oda' }); }
-  async webSocketError() { this.yayinla({ tip: 'oda' }); }
+  async kopma(ws) {
+    const { koltuk } = ws.deserializeAttachment() || {};
+    const k = this.kayit;
+    this.kapanan = ws;
+    try {
+      if (k && KURALLAR[k.oyun] && KURALLAR[k.oyun].bot && koltuk != null && !this.bagliMi(koltuk)) {
+        k.kopuk = k.kopuk || {};
+        k.kopuk[koltuk] = Date.now();
+        await this.kaydet();
+        await this.botPlanla();
+      }
+      this.yayinla({ tip: 'oda' });
+    } finally { this.kapanan = null; }
+  }
+  async webSocketClose(ws) { await this.kopma(ws); }
+  async webSocketError(ws) { await this.kopma(ws); }
 }
 
 /* ---------------- Lobi: rastgele rakip eşleştirme (oyun başına bir tane) ---------------- */

@@ -5,18 +5,19 @@
 
   var SAHTE = 52;
 
-  function karistir(a) {
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  function karistir(a, rnd) {
+    rnd = rnd || Math.random;
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
 
   function okeyOf(gosterge) { var r = (gosterge / 13) | 0, n = gosterge % 13; return r * 13 + (n + 1) % 13; }
 
   // Yeni el: baslayan 15, diğerleri 14 taş alır
-  function yeniEl(baslayan) {
+  function yeniEl(baslayan, rnd) {
     var t = [];
     for (var k = 0; k < 2; k++) { for (var i = 0; i < 52; i++) t.push(i); t.push(SAHTE); }
-    karistir(t);
+    karistir(t, rnd);
     var gi = 0; while (t[gi] === SAHTE) gi++;
     var gosterge = t.splice(gi, 1)[0];
     var eller = [[], [], [], []];
