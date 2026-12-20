@@ -196,6 +196,7 @@
     odayaGir: function (kod) {
       this.kod = kod; this.aktif = true; this.son = null; this.denemeler = 0; this.rovansIstendi = false;
       history.replaceState(null, '', location.pathname + '?oda=' + kod);
+      if (window.Canli) window.Canli.mac(true);
       this.baglan();
       this.ciz();
     },
@@ -235,6 +236,7 @@
       try { if (w) w.close(); } catch (e) {}
       try { if (l) l.close(); } catch (e) {}
       history.replaceState(null, '', location.pathname);
+      if (window.Canli) window.Canli.mac(false);
       this.mesajFn(null, null);
       this.ciz();
     },

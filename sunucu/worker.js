@@ -10,6 +10,7 @@ import '../oyunlar/uc-tas/kurallar.js';
 import '../oyunlar/reversi/kurallar.js';
 import '../oyunlar/go/kurallar.js';
 import '../oyunlar/timur/kurallar.js';
+import { Sayac, canliIstek } from './sayac.js';
 
 const SK = globalThis.SatrancKural;
 const TK = globalThis.TavlaKural;
@@ -473,6 +474,8 @@ export class Lobi extends DurableObject {
   async webSocketMessage(ws, veri) { if (veri === 'ping') ws.send('pong'); }
 }
 
+export { Sayac };
+
 /* ---------------- Giriş noktası ---------------- */
 
 export default {
@@ -484,6 +487,9 @@ export default {
     const parca = url.pathname.split('/').filter(Boolean);
 
     if (parca[0] === 'durum') return json(istek, { ok: true, oyunlar: OYUNLAR });
+
+    // Şu an sitedekiler (/canli) ve yönetim sayfası (/yonetim): sayac.js
+    if (parca[0] === 'canli' || parca[0] === 'yonetim') return canliIstek(istek, env, url, parca);
 
     // POST /oda?oyun=toguz : yeni oda kodu
     if (parca[0] === 'oda' && parca.length === 1 && istek.method === 'POST') {
