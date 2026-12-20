@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Батак | Түрк дүйнөсүнүн салттуу оюндары</title>
+  <meta name="description" content="Батак: тендер айтып, козырь тандап, айткан колуңду ал. Үч компьютер оюнчуга каршы, жарнамасыз жана акысыз. İhaleli batak: üç bilgisayar oyuncuya karşı, reklamsız ve ücretsiz batak oyna.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:title" content="Батак | Түрк дүйнөсүнүн салттуу оюндары">
+  <meta property="og:description" content="Үч компьютер оюнчуга каршы батак. Жарнамасыз, акысыз.">
+  <meta property="og:url" content="https://game.vumatech.net/oyunlar/batak/">
+  <link rel="canonical" href="https://game.vumatech.net/oyunlar/batak/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('vmt-tema');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/oyunlar/ortak.css?v=3">
+  <link rel="stylesheet" href="/oyunlar/toguz-korgool/stil.css?v=1">
+  <link rel="stylesheet" href="/oyunlar/kart.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="oy-ust">
+  <a class="oy-logo" href="/"><span class="vu">Vu</span><span class="ma">Ma</span><span class="tech">Tech</span><span class="rozet">GAME</span></a>
+  <div class="oy-ust-sag">
+    <select id="dil" aria-label="Тил">
+      <option value="ky">KY</option><option value="kk">KK</option><option value="uz">UZ</option><option value="az">AZ</option><option value="tk">TK</option><option value="tr">TR</option><option value="ru">RU</option><option value="en">EN</option>
+    </select>
+    <button id="tema" class="oy-ikon" aria-label="Тема">◐</button>
+  </div>
+</header>
+
+<main class="oy-sayfa">
+  <nav class="oy-yol"><a href="/" data-t="anaSayfa">Башкы бет</a> <span>›</span> <span data-t="klasikler">Дүйнөлүк классикалар</span></nav>
+  <h1 data-t="baslik">Батак</h1>
+  <p class="oy-alt" data-t="altBaslik">Тендер айт, козырды тандап, айткан сандагы колду ал. Үч компьютер оюнчуга каршы. Жарнамасыз жана акысыз.</p>
+
+  <section class="tk-ayar">
+    <label><span data-t="seviye">Деңгээл</span>
+      <select id="seviye">
+        <option value="1" data-t="kolay">Жеңил</option>
+        <option value="2" data-t="orta" selected>Орто</option>
+        <option value="3" data-t="zor">Оор</option>
+      </select>
+    </label>
+    <button id="yeni" class="oy-dugme ana" data-t="yeniOyun">Жаңы оюн</button>
+    <button id="kurallarBtn" class="oy-dugme" data-t="kurallar">Эрежелер</button>
+  </section>
+
+  <section class="bt-alan">
+    <div class="kt-masa bt-masa">
+      <div class="bt-koltuk bt-k2"><span class="kt-oyuncu" id="oy2"><span id="ad2"></span><small id="bilgi2"></small></span></div>
+      <div class="bt-koltuk bt-k3"><span class="kt-oyuncu" id="oy3"><span id="ad3"></span><small id="bilgi3"></small></span></div>
+      <div class="bt-orta" id="orta">
+        <div class="bt-levye" id="levye"></div>
+        <div class="bt-panel" id="panel"></div>
+      </div>
+      <div class="bt-koltuk bt-k1"><span class="kt-oyuncu" id="oy1"><span id="ad1"></span><small id="bilgi1"></small></span></div>
+      <div class="bt-ben"><span class="kt-oyuncu" id="oy0"><span id="ad0"></span><small id="bilgi0"></small></span></div>
+    </div>
+    <div class="kt-el" id="el"></div>
+    <p class="tk-durum" id="durum" aria-live="polite"></p>
+    <div class="kt-alt"><button class="oy-dugme ana" id="yeniElBtn" data-t="yeniEl" hidden>Кийинки кол</button></div>
+    <ul class="kt-puan" id="puanListe"></ul>
+    <p class="bt-elno"><span data-t="el">Кол</span>: <b id="elNo"></b></p>
+  </section>
+
+  <section class="oy-kart" id="kurallar" hidden>
+    <h2 data-t="kurallar">Эрежелер</h2>
+    <div id="kuralMetni"></div>
+  </section>
+</main>
+
+<footer class="oy-alt-bilgi">
+  © 2026 VuMaTech · <span data-site-adi>Түрк дүйнөсүнүн салттуу оюндары</span> · <a href="https://vumatech.net" target="_blank" rel="noopener">vumatech.net</a>
+</footer>
+
+<script src="/oyunlar/kart.js?v=1"></script>
+<script src="kurallar.js?v=1"></script>
+<script src="zeka.js?v=1"></script>
+<script src="/oyunlar/ortak-diller.js?v=1"></script>
+<script src="diller.js?v=1"></script>
+<script src="/oyunlar/ortak.js?v=3"></script>
+<script src="oyun.js?v=1"></script>
+<script data-site="game" defer src="https://sayac.vumatech.net/v1/t.js"></script>
+</body>
+</html>

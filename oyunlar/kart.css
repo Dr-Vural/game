@@ -1,0 +1,49 @@
+/* İskambil oyunları için ortak kart görünümü (özgün tasarım) */
+:root { --kt-g: 64px; }
+.kt {
+  width: var(--kt-g); aspect-ratio: 5 / 7; border-radius: calc(var(--kt-g) * .1);
+  display: inline-flex; flex-direction: column; justify-content: space-between; position: relative; flex: none;
+  background: linear-gradient(160deg, #fffefa, #f1ebde); box-shadow: 0 1px 0 #d6ccb8, 0 3px 6px rgba(0, 0, 0, .3);
+  padding: calc(var(--kt-g) * .06); font-family: 'Inter', system-ui, sans-serif; user-select: none; -webkit-user-select: none; color: #1f2937;
+}
+.kt b { font-weight: 900; font-size: calc(var(--kt-g) * .24); line-height: .95; display: flex; flex-direction: column; align-items: center; width: max-content; letter-spacing: -.04em; }
+.kt b i { font-style: normal; font-size: .8em; }
+.kt .kt-alt { align-self: flex-end; transform: rotate(180deg); }
+.kt em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: calc(var(--kt-g) * .46); opacity: .9; pointer-events: none; }
+.kt-r1, .kt-r2 { color: #c81e1e; }
+.kt-r2 em { color: #e0533a; }
+.kt-sirt {
+  background: #7c2d12; background-image: radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(255, 237, 213, .25) 23% 26%, transparent 27%),
+    repeating-linear-gradient(45deg, rgba(255, 237, 213, .18) 0 3px, transparent 3px 8px), repeating-linear-gradient(-45deg, rgba(255, 237, 213, .18) 0 3px, transparent 3px 8px);
+  box-shadow: inset 0 0 0 calc(var(--kt-g) * .05) #fde68a, 0 3px 6px rgba(0, 0, 0, .3);
+}
+button.kt-dugme { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .12s; }
+button.kt-dugme:disabled { cursor: default; }
+button.kt-dugme.oynanir:hover, button.kt-dugme.oynanir:focus-visible { transform: translateY(-8px); }
+button.kt-dugme:not(.oynanir):not(:disabled) .kt { filter: none; }
+button.kt-dugme.soluk .kt { filter: brightness(.72) saturate(.6); }
+button.kt-dugme.secili { transform: translateY(-12px); }
+
+.kt-masa {
+  background: radial-gradient(ellipse at 50% 40%, #1f6f6b, #134744 75%); border-radius: 22px; padding: 14px; color: #ecfeff;
+  box-shadow: var(--golge), inset 0 0 0 6px #5b3a1e; user-select: none; -webkit-user-select: none;
+}
+.kt-el { display: flex; justify-content: center; flex-wrap: nowrap; padding: 14px 6px 4px; }
+.kt-el > * + * { margin-left: calc(var(--kt-g, 64px) * -.32); }
+.kt-el.genis > * + * { margin-left: 4px; }
+.kt-oyuncu { text-align: center; font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 12px; background: rgba(0, 0, 0, .2); display: inline-block; }
+.kt-oyuncu.aktif { background: rgba(251, 191, 36, .92); color: #3b2a14; }
+.kt-oyuncu small { display: block; font-weight: 700; opacity: .85; font-size: 12px; }
+.kt-sirtlar { display: flex; justify-content: center; --kt-g: 30px; margin-top: 4px; }
+.kt-sirtlar > * + * { margin-left: -21px; }
+.kt-sirtlar .kt { box-shadow: inset 0 0 0 2px #fde68a, 0 2px 3px rgba(0, 0, 0, .3); }
+.kt-puan { list-style: none; margin: 12px auto 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 14px; }
+.kt-puan li { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 5px 10px; display: flex; gap: 8px; }
+.kt-puan li.lider { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, .25); }
+.kt-alt { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.oy-dugme:disabled { opacity: .45; cursor: default; }
+@media (max-width: 600px) {
+  .oy-sayfa { padding-left: 6px; padding-right: 6px; }
+  :root { --kt-g: 48px; }
+  .kt-masa { padding: 10px 6px; }
+}

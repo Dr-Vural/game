@@ -1,0 +1,25 @@
+/* Pişti sayfası */
+.ps-alan { width: min(760px, 100%); margin: 0 auto; }
+.ps-masa { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.ps-rakip, .ps-ben { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ps-orta { display: flex; gap: 26px; align-items: flex-end; justify-content: center; min-height: 130px; }
+.ps-kutu { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.ps-kutu > div { margin-top: 6px; }
+.ps-deste { position: relative; display: flex; justify-content: center; }
+.ps-deste .ps-say { position: absolute; right: -10px; bottom: -8px; font-style: normal; font-size: 12px; font-weight: 800; background: #0f172a; color: #fff; border-radius: 9px; padding: 1px 6px; }
+.ps-yer { position: relative; width: calc(64px + 30px); height: calc(64px * 1.4 + 6px); display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(255, 255, 255, .3); border-radius: 10px; }
+.ps-yer > span:not(.ps-say):not(.ps-patla) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.ps-yer .ps-say { position: absolute; right: -10px; bottom: -8px; font-style: normal; font-size: 12px; font-weight: 800; background: #0f172a; color: #fff; border-radius: 9px; padding: 1px 6px; z-index: 5; }
+.ps-yer .kt.yeni { animation: ps-gel .25s ease-out; }
+@keyframes ps-gel { from { transform: translateY(40px) scale(.9); opacity: .2; } }
+.ps-patla { position: absolute; z-index: 6; font-weight: 900; font-size: 22px; color: #fde047; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); animation: ps-patla 1.2s ease-out forwards; }
+@keyframes ps-patla { from { transform: scale(.4); opacity: 0; } 30% { transform: scale(1.2); opacity: 1; } to { transform: scale(1) translateY(-26px); opacity: 0; } }
+.ps-ozet { margin: 10px auto 0; max-width: 520px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.ps-ozet table { width: 100%; border-collapse: collapse; }
+.ps-ozet td, .ps-ozet th { padding: 3px 6px; text-align: right; }
+.ps-ozet td:first-child, .ps-ozet th:first-child { text-align: left; }
+.ps-ozet tr:last-child td { font-weight: 900; border-top: 1px solid var(--cizgi); }
+@media (max-width: 600px) {
+  .ps-yer { width: calc(48px + 24px); height: calc(48px * 1.4 + 6px); }
+  .ps-orta { min-height: 100px; }
+}

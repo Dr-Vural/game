@@ -1,0 +1,29 @@
+/* Batak sayfası */
+.bt-alan { width: min(820px, 100%); margin: 0 auto; }
+.bt-masa { display: grid; grid-template-columns: 1fr 2.2fr 1fr; grid-template-areas: ". k2 ." "k3 orta k1" ". ben ."; gap: 8px; align-items: center; justify-items: center; min-height: 340px; }
+.bt-k2 { grid-area: k2; } .bt-k3 { grid-area: k3; } .bt-k1 { grid-area: k1; } .bt-ben { grid-area: ben; } .bt-orta { grid-area: orta; }
+.bt-orta { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bt-levye { position: relative; width: 210px; height: 190px; }
+.bt-levye > span { position: absolute; left: 50%; top: 50%; transition: transform .2s; }
+.bt-levye .y0 { transform: translate(-50%, -12%); } .bt-levye .y1 { transform: translate(5%, -50%); } .bt-levye .y2 { transform: translate(-50%, -88%); } .bt-levye .y3 { transform: translate(-105%, -50%); }
+.bt-levye .kazanan .kt { box-shadow: 0 0 0 3px #fbbf24, 0 3px 6px rgba(0, 0, 0, .3); }
+.bt-panel { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 340px; }
+.bt-panel:empty { display: none; }
+.bt-panel p { width: 100%; margin: 0 0 2px; text-align: center; font-weight: 800; font-size: 14px; }
+.bt-panel button { min-width: 42px; border: 0; border-radius: 9px; padding: 8px 10px; font: inherit; font-weight: 900; cursor: pointer; background: #fffefa; color: #1f2937; box-shadow: 0 2px 0 #b9ad95; }
+.bt-panel button.pas { background: #fca5a5; }
+.bt-panel button.koz { font-size: 26px; padding: 4px 12px; }
+.bt-panel button.koz.r1, .bt-panel button.koz.r2 { color: #c81e1e; }
+.bt-bilgi { font-size: 13px; font-weight: 800; background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 4px 10px; }
+.bt-bilgi .kz { font-size: 18px; vertical-align: -2px; }
+.bt-bilgi .kz.r1, .bt-bilgi .kz.r2 { color: #fca5a5; }
+#el { margin-top: 8px; min-height: 100px; }
+.bt-elno { text-align: center; font-size: 13px; color: var(--soluk); margin: 6px 0 0; }
+.kt-puan li small { color: var(--soluk); }
+@media (max-width: 600px) {
+  .bt-masa { grid-template-columns: .8fr 2fr .8fr; min-height: 280px; }
+  .bt-levye { width: 160px; height: 150px; }
+  #el .kt { --kt-g: 44px; }
+  #el > * + * { margin-left: -22px; }
+  .kt-oyuncu { font-size: 12px; padding: 4px 6px; }
+}
