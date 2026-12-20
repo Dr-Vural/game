@@ -118,3 +118,18 @@ a.oyun-kart:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(60
 .sosyal .fb { background: #1877f2; }
 .site-alt-son { text-align: center; font-size: 13px; color: var(--soluk); padding: 14px; border-top: 1px solid var(--cizgi); }
 @media (max-width: 520px) { .ust-link { display: none; } }
+
+/* İskambil oyunları ve XOX kart görselleri */
+.oyun-gorsel.kartlar { background: radial-gradient(ellipse at 50% 40%, #1f6f6b, #134744 75%); gap: 0; }
+.oyun-gorsel.kartlar.pisti { background: radial-gradient(ellipse at 50% 40%, #2f7d55, #14532d 75%); }
+.oyun-gorsel.kartlar.yedili { background: radial-gradient(ellipse at 50% 40%, #6d3b8f, #3f1d5c 75%); }
+.oyun-gorsel.kartlar i { width: 62px; height: 88px; border-radius: 7px; background: linear-gradient(160deg, #fffefa, #f1ebde); box-shadow: 0 3px 6px rgba(0, 0, 0, .35); font-style: normal; font-weight: 900; font-size: 20px; color: #1f2937; padding: 5px 7px; line-height: 1; margin: 0 -10px; }
+.oyun-gorsel.kartlar i:nth-child(1) { transform: rotate(-12deg) translateY(6px); }
+.oyun-gorsel.kartlar i:nth-child(2) { transform: translateY(-4px); }
+.oyun-gorsel.kartlar i:nth-child(3) { transform: rotate(12deg) translateY(6px); }
+.oyun-gorsel.kartlar.pisti i:nth-child(2) { transform: rotate(10deg) translateY(2px); }
+.oyun-gorsel.kartlar i:nth-child(2):not(:last-child), .oyun-gorsel.kartlar.pisti i:nth-child(1), .oyun-gorsel.kartlar.yedili i:nth-child(1) { color: #c81e1e; }
+.oyun-gorsel.kartlar.yedili i:nth-child(2) { color: #1f2937; }
+.oyun-gorsel.xox { background: linear-gradient(135deg, #1e293b, #0f172a); }
+.oyun-gorsel.xox i { width: 108px; height: 108px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cg stroke='%23f8f5ee' stroke-width='3'%3E%3Cpath d='M36 4v100M72 4v100M4 36h100M4 72h100'/%3E%3C/g%3E%3Cg stroke='%232563eb' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M10 10l16 16M26 10L10 26M46 46l16 16M62 46L46 62M82 82l16 16M98 82L82 98'/%3E%3C/g%3E%3Cg stroke='%23ea580c' stroke-width='5' fill='none'%3E%3Ccircle cx='90' cy='18' r='9'/%3E%3Ccircle cx='18' cy='90' r='9'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }

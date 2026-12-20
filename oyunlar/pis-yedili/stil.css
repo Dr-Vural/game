@@ -1,0 +1,32 @@
+/* Pis yedili sayfası */
+.py-alan { width: min(820px, 100%); margin: 0 auto; }
+.py-masa { background: radial-gradient(ellipse at 50% 40%, #6d3b8f, #3f1d5c 75%); display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-areas: ". k2 ." "k1 orta k3" ". ben ."; gap: 8px; align-items: center; justify-items: center; min-height: 320px; }
+.py-k1 { grid-area: k1; } .py-k2 { grid-area: k2; } .py-k3 { grid-area: k3; } .py-ben { grid-area: ben; } .py-orta { grid-area: orta; }
+.py-koltuk { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.py-koltuk:empty { display: none; }
+.py-orta { display: flex; gap: 22px; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+.py-kutu { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.py-deste { border: 0; padding: 0; background: none; cursor: pointer; position: relative; border-radius: 8px; }
+.py-deste:disabled { cursor: default; }
+.py-deste.alinir .kt { box-shadow: 0 0 0 3px #fbbf24, 0 3px 6px rgba(0, 0, 0, .3); animation: py-nabiz 1.4s infinite; }
+@keyframes py-nabiz { 50% { box-shadow: 0 0 0 7px rgba(251, 191, 36, .25), 0 3px 6px rgba(0, 0, 0, .3); } }
+.py-say { position: absolute; right: -10px; bottom: -8px; font-size: 12px; font-weight: 800; background: #0f172a; color: #fff; border-radius: 9px; padding: 1px 6px; }
+.py-yigin .kt.yeni { animation: py-gel .25s ease-out; }
+@keyframes py-gel { from { transform: translateY(30px) scale(.9); opacity: .2; } }
+.py-durumlar { display: flex; flex-direction: column; gap: 6px; align-items: center; align-self: center; }
+.py-renk { font-size: 30px; line-height: 1; background: #fffefa; color: #1f2937; border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
+.py-renk.r1, .py-renk.r2 { color: #c81e1e; }
+.py-yon { font-size: 22px; font-weight: 900; }
+.py-ceza { background: #dc2626; color: #fff; font-weight: 900; border-radius: 10px; padding: 3px 8px; }
+.py-panel { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.py-panel:empty { display: none; }
+.py-panel p { width: 100%; margin: 0; text-align: center; font-weight: 800; }
+.py-panel button { border: 1px solid var(--cizgi); background: var(--kart); border-radius: 10px; font-size: 30px; padding: 4px 16px; cursor: pointer; color: #1f2937; }
+.py-panel button.r1, .py-panel button.r2 { color: #c81e1e; }
+[data-theme="dark"] .py-panel button.r0, [data-theme="dark"] .py-panel button.r3 { color: #f3ede3; }
+#el { margin-top: 6px; flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 600px) {
+  .py-masa { grid-template-columns: .8fr 2fr .8fr; min-height: 260px; }
+  .py-orta { gap: 12px; }
+  .py-renk { width: 38px; height: 38px; font-size: 24px; }
+}

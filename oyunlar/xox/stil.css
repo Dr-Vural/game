@@ -1,0 +1,21 @@
+/* XOX sayfası */
+.xo-alan { width: min(560px, 100%); margin: 0 auto; }
+.xo-skor { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; font-size: 14px; flex-wrap: wrap; }
+.xo-skor span { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 5px 12px; font-weight: 700; }
+.xo-skor span.aktif { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, .25); }
+.xo-tahta { display: grid; gap: 6px; padding: 10px; border-radius: 18px; background: linear-gradient(135deg, #1e293b, #0f172a); box-shadow: var(--golge); aspect-ratio: 1; }
+.xo-hucre { border: 0; border-radius: 12px; background: #f8f5ee; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; container-type: inline-size; transition: background .15s; }
+[data-theme="dark"] .xo-hucre { background: #2a2620; }
+.xo-hucre:hover:empty { background: #fdf0d5; }
+[data-theme="dark"] .xo-hucre:hover:empty { background: #3a3326; }
+.xo-hucre:disabled { cursor: default; }
+.xo-hucre svg { width: 70%; height: 70%; display: block; }
+.xo-hucre { min-width: 0; min-height: 0; }
+.xo-hucre .x { stroke: #2563eb; stroke-width: 15; stroke-linecap: round; fill: none; }
+.xo-hucre .o { stroke: #ea580c; stroke-width: 14; fill: none; }
+.xo-hucre.yeni svg { animation: xo-ciz .25s ease-out; }
+@keyframes xo-ciz { from { transform: scale(.3); opacity: 0; } }
+.xo-hucre.kazanan { background: #fde68a; }
+[data-theme="dark"] .xo-hucre.kazanan { background: #78591a; }
+.xo-tahta.n5 { gap: 5px; } .xo-tahta.n7 { gap: 4px; }
+.xo-tahta.n7 .xo-hucre { border-radius: 8px; }
