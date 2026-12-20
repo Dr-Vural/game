@@ -15,7 +15,8 @@
       cvRakipKoptu: 'Каршылаштын байланышы үзүлдү.', cvTeslim: 'Багынуу', cvRovans: 'Реванш', cvRovansBekle: 'Каршылаштын жообу күтүлүүдө...',
       cvAyril: 'Бөлмөдөн чыгуу', cvTeslimOldu: '{ad} багынды.', cvSiraRakipte: '{ad} жүрөт...', cvHata: 'Бөлмө табылган жок же толгон.',
       cvBeraberlik: 'Тең чыгууну сунуштоо', cvBeraberlikKabul: 'Тең чыгууга макул болуу', cvBeraberlikGitti: 'Тең чыгуу сунушталды...', cvRakipTeklif: 'Каршылаш тең чыгууну сунуштап жатат.',
-      cvBos: 'Атыңызды жазыңыз.'
+      cvBos: 'Атыңызды жазыңыз.',
+      cvBerabere: 'Оюн бүттү: тең.', cvOyuncular: 'Оюнчулар: {n}/{t}', cvBotEkle: 'Бош орундарга компьютер оюнчу коюу', cvBotKoptu: '{ad} чыгып кетти: 20 секундда кайтпаса, анын ордуна компьютер ойнойт.'
     },
     ru: {
       cvBaslik: 'Онлайн-игра', cvAd: 'Ваше имя', cvAvatar: 'Выберите аватар', cvRakipBul: 'Найти соперника', cvOdaKur: 'Создать комнату',
@@ -25,7 +26,8 @@
       cvRakipKoptu: 'Соперник отключился.', cvTeslim: 'Сдаться', cvRovans: 'Реванш', cvRovansBekle: 'Ждём ответа соперника...',
       cvAyril: 'Выйти из комнаты', cvTeslimOldu: '{ad} сдался.', cvSiraRakipte: 'Ходит {ad}...', cvHata: 'Комната не найдена или заполнена.',
       cvBeraberlik: 'Предложить ничью', cvBeraberlikKabul: 'Принять ничью', cvBeraberlikGitti: 'Ничья предложена...', cvRakipTeklif: 'Соперник предлагает ничью.',
-      cvBos: 'Введите имя.'
+      cvBos: 'Введите имя.',
+      cvBerabere: 'Игра окончена: ничья.', cvOyuncular: 'Игроки: {n}/{t}', cvBotEkle: 'Посадить компьютер на свободные места', cvBotKoptu: '{ad} отключился: если не вернётся за 20 секунд, за него сыграет компьютер.'
     },
     tr: {
       cvBaslik: 'Çevrim içi oyun', cvAd: 'Adın', cvAvatar: 'Avatarını seç', cvRakipBul: 'Rakip bul', cvOdaKur: 'Oda kur',
@@ -35,7 +37,8 @@
       cvRakipKoptu: 'Rakibin bağlantısı koptu.', cvTeslim: 'Teslim ol', cvRovans: 'Rövanş', cvRovansBekle: 'Rakibin yanıtı bekleniyor...',
       cvAyril: 'Odadan çık', cvTeslimOldu: '{ad} teslim oldu.', cvSiraRakipte: 'Sıra {ad} oyuncusunda...', cvHata: 'Oda bulunamadı ya da dolu.',
       cvBeraberlik: 'Beraberlik teklif et', cvBeraberlikKabul: 'Beraberliği kabul et', cvBeraberlikGitti: 'Beraberlik teklif edildi...', cvRakipTeklif: 'Rakip beraberlik teklif ediyor.',
-      cvBos: 'Adını yaz.'
+      cvBos: 'Adını yaz.',
+      cvBerabere: 'Oyun bitti: berabere.', cvOyuncular: 'Oyuncular: {n}/{t}', cvBotEkle: 'Boş yerlere bilgisayar oyuncu koy', cvBotKoptu: '{ad} ayrıldı: 20 saniyede dönmezse yerine bilgisayar oynar.'
     },
     en: {
       cvBaslik: 'Online game', cvAd: 'Your name', cvAvatar: 'Choose an avatar', cvRakipBul: 'Find an opponent', cvOdaKur: 'Create a room',
@@ -45,7 +48,8 @@
       cvRakipKoptu: 'Your opponent disconnected.', cvTeslim: 'Resign', cvRovans: 'Rematch', cvRovansBekle: 'Waiting for your opponent...',
       cvAyril: 'Leave room', cvTeslimOldu: '{ad} resigned.', cvSiraRakipte: '{ad} to move...', cvHata: 'Room not found or full.',
       cvBeraberlik: 'Offer a draw', cvBeraberlikKabul: 'Accept the draw', cvBeraberlikGitti: 'Draw offered...', cvRakipTeklif: 'Your opponent offers a draw.',
-      cvBos: 'Enter your name.'
+      cvBos: 'Enter your name.',
+      cvBerabere: 'Game over: a draw.', cvOyuncular: 'Players: {n}/{t}', cvBotEkle: 'Fill empty seats with computer players', cvBotKoptu: '{ad} left: if they are not back within 20 seconds, the computer plays for them.'
     }
   };
 
@@ -86,6 +90,7 @@
         else if (is === 'katil') self.katil(self.panel.querySelector('#cvKod').value);
         else if (is === 'iptal' || is === 'ayril') self.ayril();
         else if (is === 'teslim') self.gonder({ tip: 'teslim' });
+        else if (is === 'bot') self.gonder({ tip: 'botEkle' });
         else if (is === 'beraberlik') self.gonder({ tip: 'beraberlik' });
         else if (is === 'rovans') { self.rovansIstendi = true; self.gonder({ tip: 'rovans' }); self.ciz(); }
         else if (is === 'av') {
@@ -141,13 +146,28 @@
         h = '<div class="cv-satir"><span class="cv-donen"></span> ' + t('cvBekle') +
           ' <button class="oy-dugme" data-cv="iptal">' + t('cvIptal') + '</button></div>';
       } else {
+        var n = s && s.oyuncular ? s.oyuncular.length : 2, self2 = this;
         var rakip = s && s.oyuncular ? s.oyuncular[1 - s.koltuk] : null;
-        if (!s || !rakip) {
+        var eksik = !s || !s.oyuncular || s.oyuncular.some(function (o) { return !o; });
+        if (eksik) {
           var link = location.origin + location.pathname + '?oda=' + this.kod;
+          var dolu = s && s.oyuncular ? s.oyuncular.filter(Boolean) : [];
           h = '<div class="cv-satir"><span class="cv-donen"></span> ' + t(s ? 'cvRakipBekleniyor' : 'cvBaglaniyor') + '</div>' +
+            (n > 2 && s ? '<div class="cv-satir"><span>' + t('cvOyuncular').replace('{n}', dolu.length).replace('{t}', n) + ': ' +
+              dolu.map(function (o) { return self2.oyuncuAdi(o); }).join(', ') + '</span>' +
+              '<button class="oy-dugme ana" data-cv="bot">' + t('cvBotEkle') + '</button></div>' : '') +
             '<div class="cv-satir cv-davet"><span>' + t('cvDavet') + '</span><input id="cvLink" readonly value="' + link + '">' +
             '<button class="oy-dugme" data-cv="kopyala">' + t('cvKopyala') + '</button></div>' +
             '<div class="cv-satir"><b class="cv-kod">' + this.kod + '</b><button class="oy-dugme" data-cv="ayril">' + t('cvAyril') + '</button></div>';
+        } else if (n > 2) {
+          var bitti4 = s.durum && s.durum.bitti;
+          h = '<div class="cv-satir">' +
+            (bitti4 ? (this.rovansIstendi ? '<span>' + t('cvRovansBekle') + '</span>' : '<button class="oy-dugme ana" data-cv="rovans">' + t('cvRovans') + '</button>') : '') +
+            '<button class="oy-dugme" data-cv="ayril">' + t('cvAyril') + '</button>' +
+            '<span class="cv-kod-kucuk">' + this.kod + '</span></div>';
+          if (!bitti4) s.oyuncular.forEach(function (o, i) {
+            if (i !== s.koltuk && !o.bagli) h += '<div class="cv-satir cv-uyari">' + t('cvBotKoptu').replace('{ad}', self2.oyuncuAdi(o)) + '</div>';
+          });
         } else {
           var bitti = s.durum && s.durum.bitti;
           h = '<div class="cv-satir">' +
@@ -243,8 +263,9 @@
 
     benimSiram: function () {
       var s = this.son;
-      return !!(s && s.durum && !s.durum.bitti && s.durum.sira === s.koltuk && s.oyuncular[0] && s.oyuncular[1]);
-    }
+      return !!(s && s.durum && !s.durum.bitti && s.durum.sira === s.koltuk && s.oyuncular.every(Boolean));
+    },
+    oyuncuAdi: function (o) { return o ? (o.bot ? '🤖' : AVATARLAR[o.av] || AVATARLAR[0]) + ' ' + o.ad : '...'; }
   };
 
   C.avatar = function (i) { return AVATARLAR[i] || AVATARLAR[0]; };
