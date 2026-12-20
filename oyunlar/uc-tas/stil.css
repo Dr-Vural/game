@@ -1,0 +1,4 @@
+/* Üç Taş sayfası: tahta ve taşlar Dokuz Taş stilini kullanır, burada yalnız farklar var */
+.ut-tahta .dt-cizgi { stroke-width: 9; }
+.ut-tahta .dt-dizi { stroke-width: 22; }
+.ut-tahta .dt-hedef { fill: rgba(22, 120, 74, .8); }

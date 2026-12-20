@@ -6,14 +6,16 @@ import '../oyunlar/satranc/kurallar.js';
 import '../oyunlar/tavla/kurallar.js';
 import '../oyunlar/dama/kurallar.js';
 import '../oyunlar/dokuz-tas/kurallar.js';
+import '../oyunlar/uc-tas/kurallar.js';
 
 const SK = globalThis.SatrancKural;
 const TK = globalThis.TavlaKural;
 const DK = globalThis.DamaKural;
 const DTK = globalThis.DokuzKural;
+const UTK = globalThis.UcKural;
 
 const IZINLI_KOKENLER = ['https://game.vumatech.net', 'https://game-5d5.pages.dev', 'http://localhost:8765'];
-const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz'];
+const OYUNLAR = ['toguz', 'mangala', 'satranc', 'tavla', 'dama', 'dokuz', 'uctas'];
 const TEMPOLAR = ['0', '1+0', '3+2', '5+0', '10+0', '15+10', '30+0'];
 
 /* ---------------- Oyun kuralları (istemcideki kurallarla birebir) ---------------- */
@@ -154,7 +156,15 @@ const DOKUZ = {
   kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
 };
 
-const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ };
+// Üç Taş: hamle { f: kaynak (-1 elden), t: hedef }.
+const UCTAS = {
+  baslangic() { return UTK.baslangic(); },
+  yasal(d, h) { return !!h && typeof h === 'object' && Number.isInteger(h.f) && Number.isInteger(h.t) && !!UTK.bul(d, h); },
+  oyna(d, h) { UTK.oyna(d, { f: h.f, t: h.t }); },
+  kazanan(d) { return d.bitti && d.kazanan != null ? d.kazanan : -1; }
+};
+
+const KURALLAR = { toguz: TOGUZ, mangala: MANGALA, satranc: SATRANC, tavla: TAVLA, dama: DAMA, dokuz: DOKUZ, uctas: UCTAS };
 
 function tempoCoz(v) {
   if (!TEMPOLAR.includes(v) || v === '0') return null;

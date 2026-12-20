@@ -46,6 +46,14 @@ a.oyun-kart:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(60
   background: linear-gradient(#e0e7ff, #e0e7ff) center / 3px 100% no-repeat, linear-gradient(#e0e7ff, #e0e7ff) center / 100% 3px no-repeat;
   opacity: .85; transform: scale(.75);
 }
+.oyun-gorsel.uctas { background: linear-gradient(135deg, #9a3412, #431407); }
+.oyun-gorsel.uctas i {
+  width: 100px; height: 100px; border: 3px solid #ffedd5; opacity: .9; transform: scale(.8);
+  background:
+    linear-gradient(#ffedd5, #ffedd5) center / 3px 100% no-repeat, linear-gradient(#ffedd5, #ffedd5) center / 100% 3px no-repeat,
+    linear-gradient(45deg, transparent calc(50% - 1.5px), #ffedd5 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), #ffedd5 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
 .oyun-gorsel.ordo { background: radial-gradient(circle, #d6b98c 0 48px, #8b6b3e 49px 52px, #6b8e3a 53px); }
 .oyun-gorsel.ordo i { width: 14px; height: 20px; border-radius: 5px; background: #fff7ed; box-shadow: 0 2px 2px rgba(0, 0, 0, .35); }
 .oyun-gorsel.kokboru { background: linear-gradient(180deg, #7dd3fc 0 55%, #84cc16 55%); }
